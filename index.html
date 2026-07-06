@@ -1,0 +1,3340 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberVault - Crypto Exchange HTML Template Foundation</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- AOS Library CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link href="/assets/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <!-- --- Scroll Progress Indicator --- -->
+    <div id="scroll-progress" id="ui-scroll-progress"></div>
+
+    <!-- --- Page Loader Screen --- -->
+    <div id="app-loader" id="ui-loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">CYBERVAULT</div>
+    </div>
+
+    <!-- --- Global Header --- -->
+    <header class="main-header" id="ui-header">
+      <!-- TOP HEADER (Height 42px) -->
+      <div class="top-header-row d-none d-lg-flex">
+        <div class="container-fluid px-md-5">
+          <div class="d-flex align-items-center justify-content-end gap-3 w-100">
+            
+            <!-- Search Icon -->
+            <button class="theme-toggle-btn search-trigger-btn" id="header-search-btn" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;" data-tooltip="Search ecosystem">
+              <i class="bi bi-search" style="font-size: 0.85rem;"></i>
+            </button>
+
+            <!-- Language Selector -->
+            <div class="dropdown-trigger">
+              <button class="theme-toggle-btn dropdown-toggle-custom d-flex align-items-center gap-1 px-2" id="header-lang-btn" style="height: 32px; font-size: 0.75rem; font-weight: 700;">
+                <i class="bi bi-translate" style="font-size: 0.85rem;"></i>
+                <span>EN</span>
+              </button>
+              <div class="dropdown-menu-custom glass-card p-2" id="lang-dropdown" style="width: 120px;">
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Language Selected', 'Display language set to English.', 'bi-translate', 'bg-success')">
+                  English
+                </a>
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Sprache Geändert', 'Anzeigesprache auf Deutsch eingestellt.', 'bi-translate', 'bg-success')">
+                  Deutsch
+                </a>
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Idioma Seleccionado', 'Idioma cambiado a Español.', 'bi-translate', 'bg-success')">
+                  Español
+                </a>
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Langue Changée', 'Langue d\'affichage définie sur Français.', 'bi-translate', 'bg-success')">
+                  Français
+                </a>
+              </div>
+            </div>
+
+            <!-- Notifications Dropdown -->
+            <div class="dropdown-trigger">
+              <button class="theme-toggle-btn dropdown-toggle-custom position-relative" id="header-notify-btn" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-bell" style="font-size: 0.85rem;"></i>
+                <span class="badge-notify" style="top: 2px; right: 2px; width: 14px; height: 14px; font-size: 0.65rem;">3</span>
+              </button>
+              <div class="dropdown-menu-custom glass-card p-3" id="notify-dropdown" style="top: 100%; width: 280px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="mb-0 fw-bold">Notifications</h6>
+                  <span class="text-xs text-primary" style="cursor: pointer;">Mark all read</span>
+                </div>
+                <div class="d-flex gap-2 mb-2 pb-2 border-bottom border-light">
+                  <div class="text-success"><i class="bi bi-check-circle-fill"></i></div>
+                  <div>
+                    <p class="mb-0 text-xs fw-bold text-primary">Login detected from Tokyo</p>
+                    <p class="mb-0 text-2xs text-muted">IP: 102.32.1.9 • 2m ago</p>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 mb-2 pb-2 border-bottom border-light">
+                  <div class="text-info"><i class="bi bi-info-circle-fill"></i></div>
+                  <div>
+                    <p class="mb-0 text-xs fw-bold text-primary">System update scheduled</p>
+                    <p class="mb-0 text-2xs text-muted">Maintenance at 04:00 UTC</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User profile dropdown -->
+            <div class="dropdown-trigger">
+              <button class="theme-toggle-btn dropdown-toggle-custom" id="header-profile-btn" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                <i class="bi bi-person-circle" style="font-size: 0.95rem;"></i>
+              </button>
+              <div class="dropdown-menu-custom glass-card p-3" id="profile-dropdown" style="width: 240px; top: 100%;">
+                <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom border-light">
+                  <div class="avatar-circle header-avatar-preview" style="width: 36px; height: 36px; border-radius: 50%; background: var(--grad-primary); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 0.8rem;">
+                    JD
+                  </div>
+                  <div>
+                    <h6 class="mb-0 text-sm fw-bold header-name-preview">John Doe</h6>
+                    <p class="mb-0 text-xs text-muted">Verified User</p>
+                  </div>
+                </div>
+                <a href="/pages/profile.html" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-person"></i> My Profile
+                </a>
+                <a href="/pages/settings.html" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-gear"></i> Account Settings
+                </a>
+                <a href="/pages/settings.html?tab=security" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-shield-lock"></i> Security
+                </a>
+                <a href="/pages/settings.html?tab=notifications" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-bell"></i> Notifications
+                </a>
+                <a href="/pages/contact.html" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-question-circle"></i> Help Center
+                </a>
+                <a href="/pages/login.html" class="d-flex align-items-center gap-2 py-2 mt-2 pt-2 border-top border-light text-sm text-danger hover-danger text-decoration-none">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+              </div>
+            </div>
+
+            <!-- Theme switcher -->
+            <button class="theme-toggle-btn" id="theme-toggle-btn-header" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;">
+              <i class="bi bi-sun-fill" style="font-size: 0.85rem;"></i>
+              <i class="bi bi-moon-fill" style="font-size: 0.85rem;"></i>
+            </button>
+
+          </div>
+        </div>
+      </div>
+      
+      <!-- MAIN HEADER (Height 72px) -->
+      <div class="main-header-row">
+        <div class="container-fluid px-md-5">
+          <div class="d-flex align-items-center justify-content-between w-100">
+            
+            <!-- Logo -->
+            <a href="/index.html" class="brand-logo" id="logo-link">
+              <i class="bi bi-cpu-fill"></i>
+              <span>CYBERVAULT</span>
+            </a>
+
+            <!-- Main Navigation (Desktop) -->
+            <div class="d-none d-lg-block">
+              <nav class="d-flex align-items-center gap-2">
+                <a href="/index.html" class="nav-link-custom active" id="nav-home">Home</a>
+                
+                <!-- Mega Menu Link -->
+                <div class="mega-menu-trigger">
+                  <a href="#" class="nav-link-custom" id="nav-markets-mega">
+                    Markets <i class="bi bi-chevron-down ms-1 text-xs"></i>
+                  </a>
+                  <!-- Mega Dropdown -->
+                  <div class="mega-dropdown-custom glass-card" id="markets-mega-menu">
+                    <div class="row">
+                      <div class="col-6">
+                        <div class="mega-menu-col-title">Spot Trading</div>
+                        <a href="/pages/exchange.html" class="mega-menu-item">
+                          <div class="mega-menu-icon"><i class="bi bi-currency-bitcoin"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">BTC / USDT</div>
+                            <p class="mb-0 text-xs text-muted">Core market trading desk</p>
+                          </div>
+                        </a>
+                        <a href="/pages/exchange.html" class="mega-menu-item mt-2">
+                          <div class="mega-menu-icon"><i class="bi bi-currency-exchange"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">ETH / USDT</div>
+                            <p class="mb-0 text-xs text-muted">Ethereum spot ecosystem</p>
+                          </div>
+                        </a>
+                      </div>
+                      <div class="col-6">
+                        <div class="mega-menu-col-title">Derivative desk</div>
+                        <a href="/pages/markets.html" class="mega-menu-item">
+                          <div class="mega-menu-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">Perpetual Futures</div>
+                            <p class="mb-0 text-xs text-muted">Trade with up to 100x leverage</p>
+                          </div>
+                        </a>
+                        <a href="/pages/markets.html" class="mega-menu-item mt-2">
+                          <div class="mega-menu-icon"><i class="bi bi-shield-check"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">Options Vault</div>
+                            <p class="mb-0 text-xs text-muted">Structured options strategies</p>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <a href="/pages/exchange.html" class="nav-link-custom" id="nav-exchange">Exchange</a>
+                <a href="/pages/dashboard.html" class="nav-link-custom" id="nav-dashboard">Dashboard</a>
+                <a href="/pages/staking.html" class="nav-link-custom" id="nav-staking">Earn / Staking</a>
+                <a href="/pages/launchpad.html" class="nav-link-custom" id="nav-launchpad">Launchpad</a>
+                <a href="/pages/pricing.html" class="nav-link-custom" id="nav-pricing">Pricing</a>
+              </nav>
+            </div>
+
+            <!-- Login, Register & Mobile Menu Toggle -->
+            <div class="d-flex align-items-center gap-3">
+              
+              <!-- Join / CTA Buttons (Desktop) -->
+              <div class="d-none d-sm-flex align-items-center gap-2">
+                <a href="/pages/login.html" class="btn-premium btn-premium-outline px-3 py-2 text-xs" id="header-login-btn">Log In</a>
+                <a href="/pages/register.html" class="btn-premium btn-premium-primary px-3 py-2 text-xs" id="header-register-btn">Register</a>
+              </div>
+
+              <!-- Mobile controls (Theme, Notifications, Profile, Search, Hamburger) visible only below d-lg-none -->
+              <div class="d-flex d-lg-none align-items-center gap-2">
+                
+                <!-- Search Icon -->
+                <button class="theme-toggle-btn search-trigger-btn" id="header-search-btn-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                  <i class="bi bi-search" style="font-size: 0.95rem;"></i>
+                </button>
+
+                <!-- Notifications Dropdown -->
+                <div class="dropdown-trigger">
+                  <button class="theme-toggle-btn dropdown-toggle-custom position-relative" id="header-notify-btn-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-bell" style="font-size: 0.95rem;"></i>
+                    <span class="badge-notify">3</span>
+                  </button>
+                  <div class="dropdown-menu-custom glass-card p-3" id="notify-dropdown-mobile" style="top: 100%; right: 0; width: 280px;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <h6 class="mb-0 fw-bold text-xs">Notifications</h6>
+                      <span class="text-3xs text-primary" style="cursor: pointer;">Mark all read</span>
+                    </div>
+                    <div class="d-flex gap-2 mb-2 pb-2 border-bottom border-light">
+                      <div class="text-success"><i class="bi bi-check-circle-fill"></i></div>
+                      <div>
+                        <p class="mb-0 text-3xs fw-bold text-primary">Login detected from Tokyo</p>
+                        <p class="mb-0 text-4xs text-muted">IP: 102.32.1.9 • 2m ago</p>
+                      </div>
+                    </div>
+                    <div class="d-flex gap-2 pb-2">
+                      <div class="text-info"><i class="bi bi-info-circle-fill"></i></div>
+                      <div>
+                        <p class="mb-0 text-3xs fw-bold text-primary">System scheduled maintenance</p>
+                        <p class="mb-0 text-4xs text-muted">04:00 UTC</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- User profile dropdown -->
+                <div class="dropdown-trigger">
+                  <button class="theme-toggle-btn dropdown-toggle-custom" id="header-profile-btn-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                    <i class="bi bi-person-circle" style="font-size: 1.05rem;"></i>
+                  </button>
+                  <div class="dropdown-menu-custom glass-card p-3" id="profile-dropdown-mobile" style="width: 220px; top: 100%; right: 0;">
+                    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-light">
+                      <div class="avatar-circle header-avatar-preview" style="width: 32px; height: 32px; border-radius: 50%; background: var(--grad-primary); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 0.75rem;">
+                        JD
+                      </div>
+                      <div>
+                        <h6 class="mb-0 text-xs fw-bold header-name-preview">John Doe</h6>
+                        <p class="mb-0 text-4xs text-muted">Verified User</p>
+                      </div>
+                    </div>
+                    <a href="/pages/profile.html" class="d-flex align-items-center gap-2 py-1 text-xs text-secondary hover-primary text-decoration-none">
+                      <i class="bi bi-person"></i> My Profile
+                    </a>
+                    <a href="/pages/settings.html" class="d-flex align-items-center gap-2 py-1 text-xs text-secondary hover-primary text-decoration-none">
+                      <i class="bi bi-gear"></i> Settings
+                    </a>
+                    <a href="/pages/login.html" class="d-flex align-items-center gap-2 py-1 mt-2 pt-2 border-top border-light text-xs text-danger hover-danger text-decoration-none">
+                      <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Theme switcher -->
+                <button class="theme-toggle-btn" id="theme-toggle-btn-header-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                  <i class="bi bi-sun-fill" style="font-size: 0.95rem;"></i>
+                  <i class="bi bi-moon-fill" style="font-size: 0.95rem;"></i>
+                </button>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button class="theme-toggle-btn mobile-menu-toggle" id="mobile-hamburger-btn" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                  <i class="bi bi-list" style="font-size: 1.1rem;"></i>
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- --- Mobile Sidebar Navigation Drawer --- -->
+    <div class="mobile-overlay" id="mobile-drawer-overlay"></div>
+    <div id="mobile-nav-drawer">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="/index.html" class="brand-logo text-lg">
+          <i class="bi bi-cpu-fill"></i>
+          <span>CYBERVAULT</span>
+        </a>
+        <button class="theme-toggle-btn drawer-close-btn" id="mobile-drawer-close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="d-flex flex-column gap-3 mb-5">
+        <a href="/index.html" class="nav-link-custom active py-2">Home</a>
+        <a href="/pages/markets.html" class="nav-link-custom py-2">Markets</a>
+        <a href="/pages/exchange.html" class="nav-link-custom py-2">Exchange</a>
+        <a href="/pages/dashboard.html" class="nav-link-custom py-2">Dashboard</a>
+        <a href="/pages/staking.html" class="nav-link-custom py-2">Earn / Staking</a>
+        <a href="/pages/launchpad.html" class="nav-link-custom py-2">Launchpad</a>
+        <a href="/pages/pricing.html" class="nav-link-custom py-2">Pricing</a>
+        <a href="/pages/contact.html" class="nav-link-custom py-2">Contact</a>
+      </nav>
+
+      <div class="d-flex flex-column gap-2 mt-auto">
+        <a href="/pages/login.html" class="btn-premium btn-premium-outline w-full justify-content-center">Log In</a>
+        <a href="/pages/register.html" class="btn-premium btn-premium-primary w-full justify-content-center">Register</a>
+      </div>
+    </div>
+
+    <!-- --- Search Overlay Window --- -->
+    <div id="search-popup-overlay">
+      <div class="search-popup-box glass-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 class="mb-0 fw-bold">Search Exchange Ecosystem</h5>
+          <button class="theme-toggle-btn" id="search-close-btn"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="search-input-group mb-4">
+          <i class="bi bi-search search-input-icon"></i>
+          <input type="text" class="search-input-field" placeholder="Search markets, tokens, trading desk, guides...">
+        </div>
+        <div>
+          <div class="mega-menu-col-title">Trending Markets</div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/pages/exchange.html" class="btn-premium btn-premium-outline py-1 px-3 text-xs">BTC/USDT <span class="trend-up ms-1">+2.4%</span></a>
+            <a href="/pages/exchange.html" class="btn-premium btn-premium-outline py-1 px-3 text-xs">ETH/USDT <span class="trend-up ms-1">+1.8%</span></a>
+            <a href="/pages/exchange.html" class="btn-premium btn-premium-outline py-1 px-3 text-xs">SOL/USDT <span class="trend-down ms-1">-3.1%</span></a>
+            <a href="/pages/exchange.html" class="btn-premium btn-premium-outline py-1 px-3 text-xs">LINK/USDT <span class="trend-up ms-1">+12.5%</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- --- Layout Showcase Container --- -->
+    <main class="app-layout-wrapper">
+      
+      <!-- Prepared Sidebar Nav (Standard template component) -->
+      <aside class="app-sidebar-nav d-none d-lg-block" id="ui-sidebar">
+        <div class="mega-menu-col-title px-3 mb-3">Navigation Dashboard</div>
+        <nav>
+          <a href="/index.html" class="sidebar-nav-item active">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Architecture Hub</span>
+          </a>
+          <a href="/pages/markets.html" class="sidebar-nav-item">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Market board</span>
+          </a>
+          <a href="/pages/exchange.html" class="sidebar-nav-item">
+            <i class="bi bi-currency-exchange"></i>
+            <span>Active Exchange</span>
+          </a>
+          <a href="/pages/dashboard.html" class="sidebar-nav-item">
+            <i class="bi bi-columns-gap"></i>
+            <span>User Desk</span>
+          </a>
+          <a href="/pages/wallet.html" class="sidebar-nav-item">
+            <i class="bi bi-wallet2"></i>
+            <span>Crypto Wallet</span>
+          </a>
+          <a href="/pages/portfolio.html" class="sidebar-nav-item">
+            <i class="bi bi-pie-chart-fill"></i>
+            <span>Asset Allocations</span>
+          </a>
+          <a href="/pages/staking.html" class="sidebar-nav-item">
+            <i class="bi bi-safe2"></i>
+            <span>Staking Pools</span>
+          </a>
+          <a href="/pages/launchpad.html" class="sidebar-nav-item">
+            <i class="bi bi-rocket-takeoff-fill"></i>
+            <span>Token Launchpad</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content Stage -->
+      <section class="app-main-content p-0">
+        
+        <!-- --- Premium Hero Section --- -->
+        <div class="premium-hero-section">
+          <!-- Background Mesh & Grid -->
+          <div class="hero-bg-mesh">
+            <div class="hero-mesh-grid"></div>
+            <div class="hero-noise-texture"></div>
+            <div class="hero-orb hero-orb-primary"></div>
+            <div class="hero-orb hero-orb-secondary"></div>
+            <div class="hero-orb hero-orb-accent"></div>
+          </div>
+          
+          <div class="container-fluid px-md-5 py-5">
+            <div class="row align-items-center g-5">
+              
+              <!-- Left Side Content -->
+              <div class="col-xl-6 text-start" data-aos="fade-right">
+                <div class="hero-badge-pill">
+                  <i class="bi bi-shield-check-fill animate-pulse"></i>
+                  <span>Sovereign Security Registered Platform</span>
+                </div>
+                
+                <h1 class="hero-headline-premium">
+                  The Sovereign Gateway <br>
+                  to <span class="hero-gradient-text">Absolute Wealth</span>
+                </h1>
+                
+                <p class="hero-description-premium">
+                  Trade, stake, and store digital assets at the speed of thought. Experience institutional-grade deep liquidity, bulletproof multi-sig storage, and 24/7 client concierge within a state-of-the-art cryptographic exchange ecosystem.
+                </p>
+                
+                <div class="d-flex flex-wrap gap-3 mb-5">
+                  <a href="/pages/exchange.html" class="btn-premium btn-premium-primary px-4 py-3 fw-bold">
+                    <i class="bi bi-lightning-charge-fill me-2"></i>Start Trading
+                  </a>
+                  <a href="/pages/markets.html" class="btn-premium btn-premium-outline px-4 py-3 fw-bold">
+                    Explore Markets <i class="bi bi-arrow-right ms-2"></i>
+                  </a>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="trust-badges-grid">
+                  <div class="trust-badge-item">
+                    <div class="trust-badge-icon">
+                      <i class="bi bi-coin"></i>
+                    </div>
+                    <div>
+                      <div class="trust-badge-number">500+</div>
+                      <div class="trust-badge-label">Available Coins</div>
+                    </div>
+                  </div>
+                  <div class="trust-badge-item">
+                    <div class="trust-badge-icon">
+                      <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div>
+                      <div class="trust-badge-number">10M+</div>
+                      <div class="trust-badge-label">Active Users</div>
+                    </div>
+                  </div>
+                  <div class="trust-badge-item">
+                    <div class="trust-badge-icon">
+                      <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div>
+                      <div class="trust-badge-number">99.99%</div>
+                      <div class="trust-badge-label">Server Uptime</div>
+                    </div>
+                  </div>
+                  <div class="trust-badge-item">
+                    <div class="trust-badge-icon">
+                      <i class="bi bi-patch-check-fill"></i>
+                    </div>
+                    <div>
+                      <div class="trust-badge-number">Licensed & Secure</div>
+                      <div class="trust-badge-label">Sovereign Compliance</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Right Side Interactive Composition -->
+              <div class="col-xl-6 text-center" data-aos="fade-left">
+                <div class="illustration-composition">
+                  
+                  <!-- Pulsing background aura -->
+                  <div class="glow-center-pulse"></div>
+                  
+                  <!-- Parallax Layers -->
+                  
+                  <!-- ETH floating coin -->
+                  <div class="parallax-layer coin-layer-eth" data-depth="0.08">
+                    <div class="floating-asset-coin"><i class="bi bi-currency-exchange"></i></div>
+                  </div>
+                  
+                  <!-- SOL floating coin -->
+                  <div class="parallax-layer coin-layer-sol" data-depth="0.12">
+                    <div class="floating-asset-coin"><i class="bi bi-lightning-charge-fill"></i></div>
+                  </div>
+                  
+                  <!-- USDT floating coin -->
+                  <div class="parallax-layer coin-layer-usdt" data-depth="0.06">
+                    <div class="floating-asset-coin"><i class="bi bi-shield-fill-check"></i></div>
+                  </div>
+                  
+                  <!-- BTC floating coin -->
+                  <div class="parallax-layer coin-layer-btc" data-depth="0.10">
+                    <div class="floating-asset-coin"><i class="bi bi-currency-bitcoin"></i></div>
+                  </div>
+                  
+                  <!-- Portfolio Allocation widget -->
+                  <div class="parallax-layer portfolio-floating-card" data-depth="0.04">
+                    <div class="glass-card text-start">
+                      <p class="text-3xs text-muted text-uppercase fw-bold mb-2">Portfolio Share</p>
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="mini-doughnut-container"></div>
+                        <div>
+                          <div class="fw-bold text-sm text-primary">54.2% BTC</div>
+                          <div class="text-xs text-secondary">28.1% ETH</div>
+                          <div class="text-xs text-muted">17.7% SOL</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Profit / Loss Floating widget -->
+                  <div class="parallax-layer profit-floating-card" data-depth="0.05">
+                    <div class="glass-card text-start">
+                      <p class="text-3xs text-muted text-uppercase fw-bold mb-1">Today's Profit</p>
+                      <h5 class="fw-bold text-success mb-0">+$4,281.25</h5>
+                      <span class="text-3xs text-muted font-mono">+12.4% (24H)</span>
+                    </div>
+                  </div>
+                  
+                  <!-- Core Interactive Candlestick Trading Card -->
+                  <div class="parallax-layer trading-chart-widget" data-depth="0.03">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-currency-bitcoin text-warning fs-5"></i>
+                        <div>
+                          <span class="fw-bold text-sm">BTC / USDT</span>
+                          <span class="badge bg-success bg-opacity-10 text-success text-3xs py-1 px-2 ms-2">+4.25%</span>
+                        </div>
+                      </div>
+                      <i class="bi bi-three-dots text-muted"></i>
+                    </div>
+                    
+                    <h3 class="fw-bold font-mono-custom mb-1 text-primary text-start">$114,203.45</h3>
+                    <div class="text-start text-3xs text-muted mb-3 font-mono-custom">Vol: $35.2B • High: $115,200.00</div>
+                    
+                    <!-- Candlestick Visual bars -->
+                    <div class="candlestick-chart-grid">
+                      <div class="candlestick-column column-up">
+                        <div class="candle-wick-line" style="height: 20px;"></div>
+                        <div class="candle-body-block" style="height: 40px;"></div>
+                        <div class="candle-wick-line" style="height: 15px;"></div>
+                      </div>
+                      <div class="candlestick-column column-up">
+                        <div class="candle-wick-line" style="height: 15px;"></div>
+                        <div class="candle-body-block" style="height: 50px;"></div>
+                        <div class="candle-wick-line" style="height: 20px;"></div>
+                      </div>
+                      <div class="candlestick-column column-down">
+                        <div class="candle-wick-line" style="height: 25px;"></div>
+                        <div class="candle-body-block" style="height: 35px;"></div>
+                        <div class="candle-wick-line" style="height: 15px;"></div>
+                      </div>
+                      <div class="candlestick-column column-up">
+                        <div class="candle-wick-line" style="height: 10px;"></div>
+                        <div class="candle-body-block" style="height: 60px;"></div>
+                        <div class="candle-wick-line" style="height: 15px;"></div>
+                      </div>
+                      <div class="candlestick-column column-down">
+                        <div class="candle-wick-line" style="height: 20px;"></div>
+                        <div class="candle-body-block" style="height: 45px;"></div>
+                        <div class="candle-wick-line" style="height: 10px;"></div>
+                      </div>
+                      <div class="candlestick-column column-up">
+                        <div class="candle-wick-line" style="height: 15px;"></div>
+                        <div class="candle-body-block" style="height: 55px;"></div>
+                        <div class="candle-wick-line" style="height: 25px;"></div>
+                      </div>
+                    </div>
+                    
+                    <!-- Spark volume overlay -->
+                    <div class="chart-volume-bars">
+                      <div class="vol-bar up" style="height: 40%;"></div>
+                      <div class="vol-bar up" style="height: 60%;"></div>
+                      <div class="vol-bar down" style="height: 30%;"></div>
+                      <div class="vol-bar up" style="height: 80%;"></div>
+                      <div class="vol-bar down" style="height: 50%;"></div>
+                      <div class="vol-bar up" style="height: 70%;"></div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <!-- --- Statistics Strip Row --- -->
+        <div class="stats-strip-section" data-aos="fade-up">
+          <div class="container-fluid px-md-5">
+            <div class="row g-4 justify-content-between">
+              
+              <!-- Daily Volume -->
+              <div class="col-md-3 col-6">
+                <div class="premium-stat-box">
+                  <p class="text-3xs fw-bold text-muted text-uppercase mb-1">24h Daily Volume</p>
+                  <h3 class="display-6 fw-bold text-primary mb-0 font-mono-custom" 
+                      data-counter-target="128" 
+                      data-counter-prefix="$" 
+                      data-counter-suffix="B">0</h3>
+                  <div class="stat-divider d-none d-md-block"></div>
+                </div>
+              </div>
+              
+              <!-- Trading Pairs -->
+              <div class="col-md-3 col-6">
+                <div class="premium-stat-box">
+                  <p class="text-3xs fw-bold text-muted text-uppercase mb-1">Trading Pairs Listed</p>
+                  <h3 class="display-6 fw-bold text-success mb-0 font-mono-custom" 
+                      data-counter-target="450" 
+                      data-counter-suffix="+">0</h3>
+                  <div class="stat-divider d-none d-md-block"></div>
+                </div>
+              </div>
+              
+              <!-- Active Traders -->
+              <div class="col-md-3 col-6">
+                <div class="premium-stat-box">
+                  <p class="text-3xs fw-bold text-muted text-uppercase mb-1">Active Traders</p>
+                  <h3 class="display-6 fw-bold text-info mb-0 font-mono-custom" 
+                      data-counter-target="10" 
+                      data-counter-suffix="M+">0</h3>
+                  <div class="stat-divider d-none d-md-block"></div>
+                </div>
+              </div>
+              
+              <!-- Countries Supported -->
+              <div class="col-md-3 col-6">
+                <div class="premium-stat-box">
+                  <p class="text-3xs fw-bold text-muted text-uppercase mb-1">Countries Supported</p>
+                  <h3 class="display-6 fw-bold text-warning mb-0 font-mono-custom" 
+                      data-counter-target="180" 
+                      data-counter-suffix="+">0</h3>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        
+        <!-- --- Auto-Scrolling Live Crypto Ticker --- -->
+        <div class="live-ticker-strip">
+          <div class="ticker-scroll-container">
+            <div class="ticker-track-scroller">
+              
+              <!-- BTC -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-warning"><i class="bi bi-currency-bitcoin"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Bitcoin</span> <span class="text-3xs text-muted">BTC</span>
+                  <div class="font-mono-custom fw-bold text-xs">$114,203.45</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+4.25%</div>
+              </div>
+              
+              <!-- ETH -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-info"><i class="bi bi-currency-exchange"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Ethereum</span> <span class="text-3xs text-muted">ETH</span>
+                  <div class="font-mono-custom fw-bold text-xs">$3,212.11</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+2.12%</div>
+              </div>
+              
+              <!-- SOL -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-success"><i class="bi bi-lightning-charge-fill"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Solana</span> <span class="text-3xs text-muted">SOL</span>
+                  <div class="font-mono-custom fw-bold text-xs">$142.02</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+5.20%</div>
+              </div>
+              
+              <!-- BNB -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-warning"><i class="bi bi-cpu-fill"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">BNB</span> <span class="text-3xs text-muted">BNB</span>
+                  <div class="font-mono-custom fw-bold text-xs">$620.40</div>
+                </div>
+                <div class="trend-down font-mono-custom text-xs ms-2"><i class="bi bi-caret-down-fill me-1"></i>-0.84%</div>
+              </div>
+              
+              <!-- ADA -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-primary"><i class="bi bi-grid-3x3-gap"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Cardano</span> <span class="text-3xs text-muted">ADA</span>
+                  <div class="font-mono-custom fw-bold text-xs">$0.65</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+1.85%</div>
+              </div>
+              
+              <!-- XRP -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-muted"><i class="bi bi-globe"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Ripple</span> <span class="text-3xs text-muted">XRP</span>
+                  <div class="font-mono-custom fw-bold text-xs">$0.85</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+0.42%</div>
+              </div>
+              
+              <!-- DOGE -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-warning"><i class="bi bi-emoji-smile"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Dogecoin</span> <span class="text-3xs text-muted">DOGE</span>
+                  <div class="font-mono-custom fw-bold text-xs">$0.21</div>
+                </div>
+                <div class="trend-down font-mono-custom text-xs ms-2"><i class="bi bi-caret-down-fill me-1"></i>-3.15%</div>
+              </div>
+              
+              <!-- TON -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-info"><i class="bi bi-send-fill"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Toncoin</span> <span class="text-3xs text-muted">TON</span>
+                  <div class="font-mono-custom fw-bold text-xs">$7.50</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+11.45%</div>
+              </div>
+              
+              <!-- Duplicate Set for Seamless Loop -->
+              
+              <!-- BTC -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-warning"><i class="bi bi-currency-bitcoin"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Bitcoin</span> <span class="text-3xs text-muted">BTC</span>
+                  <div class="font-mono-custom fw-bold text-xs">$114,203.45</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+4.25%</div>
+              </div>
+              
+              <!-- ETH -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-info"><i class="bi bi-currency-exchange"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Ethereum</span> <span class="text-3xs text-muted">ETH</span>
+                  <div class="font-mono-custom fw-bold text-xs">$3,212.11</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+2.12%</div>
+              </div>
+              
+              <!-- SOL -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-success"><i class="bi bi-lightning-charge-fill"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Solana</span> <span class="text-3xs text-muted">SOL</span>
+                  <div class="font-mono-custom fw-bold text-xs">$142.02</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+5.20%</div>
+              </div>
+              
+              <!-- BNB -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-warning"><i class="bi bi-cpu-fill"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">BNB</span> <span class="text-3xs text-muted">BNB</span>
+                  <div class="font-mono-custom fw-bold text-xs">$620.40</div>
+                </div>
+                <div class="trend-down font-mono-custom text-xs ms-2"><i class="bi bi-caret-down-fill me-1"></i>-0.84%</div>
+              </div>
+              
+              <!-- ADA -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-primary"><i class="bi bi-grid-3x3-gap"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Cardano</span> <span class="text-3xs text-muted">ADA</span>
+                  <div class="font-mono-custom fw-bold text-xs">$0.65</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+1.85%</div>
+              </div>
+              
+              <!-- XRP -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-muted"><i class="bi bi-globe"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Ripple</span> <span class="text-3xs text-muted">XRP</span>
+                  <div class="font-mono-custom fw-bold text-xs">$0.85</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+0.42%</div>
+              </div>
+              
+              <!-- DOGE -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-warning"><i class="bi bi-emoji-smile"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Dogecoin</span> <span class="text-3xs text-muted">DOGE</span>
+                  <div class="font-mono-custom fw-bold text-xs">$0.21</div>
+                </div>
+                <div class="trend-down font-mono-custom text-xs ms-2"><i class="bi bi-caret-down-fill me-1"></i>-3.15%</div>
+              </div>
+              
+              <!-- TON -->
+              <div class="ticker-crypto-pill">
+                <div class="ticker-icon-wrapper text-info"><i class="bi bi-send-fill"></i></div>
+                <div>
+                  <span class="fw-bold text-xs">Toncoin</span> <span class="text-3xs text-muted">TON</span>
+                  <div class="font-mono-custom fw-bold text-xs">$7.50</div>
+                </div>
+                <div class="trend-up font-mono-custom text-xs ms-2"><i class="bi bi-caret-up-fill me-1"></i>+11.45%</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 1: Live Market Overview
+             ========================================== -->
+        <div class="homepage-added-section market-overview-section">
+          <div class="container-fluid px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row align-items-end mb-4 g-3">
+              <div class="col-lg-6 text-start" data-aos="fade-right">
+                <div class="section-subtitle-premium">Live Markets</div>
+                <h2 class="section-title-premium text-primary">Sovereign Market Board</h2>
+                <p class="text-sm text-secondary mb-0">Track real-time digital asset performances across major Layer 1, DeFi, AI and gaming ecosystems.</p>
+              </div>
+              <div class="col-lg-6 text-lg-end text-start" data-aos="fade-left">
+                <div class="d-flex flex-wrap gap-3 justify-content-lg-end align-items-center">
+                  <!-- Search bar -->
+                  <div class="search-market-wrapper">
+                    <i class="bi bi-search search-market-icon"></i>
+                    <input type="text" id="market-search-input" class="search-market-input" placeholder="Search coin or symbol...">
+                  </div>
+                  <!-- View all markets button -->
+                  <a href="/pages/markets.html" class="btn-premium btn-premium-primary py-2 px-4 text-xs">
+                    View All Markets <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Filters Row -->
+            <div class="row mb-4" data-aos="fade-up">
+              <div class="col-12">
+                <div class="market-filters-container">
+                  <button class="filter-pill-btn active" data-filter="all">All Ecosystems</button>
+                  <button class="filter-pill-btn" data-filter="layer-1">Layer 1 Protocols</button>
+                  <button class="filter-pill-btn" data-filter="defi">DeFi Hub</button>
+                  <button class="filter-pill-btn" data-filter="ai">AI Tokens</button>
+                  <button class="filter-pill-btn" data-filter="gaming">GameFi / Metaverse</button>
+                  <button class="filter-pill-btn" data-filter="meme">Memes</button>
+                  <button class="filter-pill-btn" data-filter="stablecoins">Stablecoins</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Premium Market Table -->
+            <div class="row" data-aos="fade-up">
+              <div class="col-12">
+                <div class="premium-market-table-wrapper">
+                  <div class="table-responsive">
+                    <table class="premium-market-table">
+                      <thead>
+                        <tr>
+                          <th>Coin</th>
+                          <th>Price</th>
+                          <th>24H Change</th>
+                          <th>24H Volume</th>
+                          <th>Market Cap</th>
+                          <th>7D Sparkline</th>
+                          <th class="text-end">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="premium-market-table-body">
+                        
+                        <!-- Row 1: BTC -->
+                        <tr data-coin-name="Bitcoin" data-coin-symbol="BTC" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-warning"><i class="bi bi-currency-bitcoin"></i></div>
+                              <div>
+                                <div class="coin-info-name">Bitcoin</div>
+                                <div class="coin-info-symbol">BTC</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$114,203.45</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+4.25%</td>
+                          <td class="font-mono-custom text-secondary">$35.2 Billion</td>
+                          <td class="font-mono-custom text-secondary">$2.25 Trillion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 25 Q15 20, 30 18 T60 8 T90 5 T100 2" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 2: ETH -->
+                        <tr data-coin-name="Ethereum" data-coin-symbol="ETH" data-categories="layer-1,defi">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-info"><i class="bi bi-currency-exchange"></i></div>
+                              <div>
+                                <div class="coin-info-name">Ethereum</div>
+                                <div class="coin-info-symbol">ETH</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$3,212.11</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+2.12%</td>
+                          <td class="font-mono-custom text-secondary">$18.4 Billion</td>
+                          <td class="font-mono-custom text-secondary">$385.4 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 15 Q15 25, 30 20 T60 10 T90 5 T100 8" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 3: BNB -->
+                        <tr data-coin-name="BNB" data-coin-symbol="BNB" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-warning"><i class="bi bi-cpu-fill"></i></div>
+                              <div>
+                                <div class="coin-info-name">BNB</div>
+                                <div class="coin-info-symbol">BNB</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$620.40</td>
+                          <td class="trend-down font-mono-custom fw-bold"><i class="bi bi-caret-down-fill me-1"></i>-0.84%</td>
+                          <td class="font-mono-custom text-secondary">$1.2 Billion</td>
+                          <td class="font-mono-custom text-secondary">$94.8 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-danger" viewBox="0 0 100 30">
+                              <path d="M0 5 Q15 8, 30 18 T60 15 T90 28 T100 24" stroke="var(--color-danger)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 4: SOL -->
+                        <tr data-coin-name="Solana" data-coin-symbol="SOL" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-success"><i class="bi bi-lightning-charge-fill"></i></div>
+                              <div>
+                                <div class="coin-info-name">Solana</div>
+                                <div class="coin-info-symbol">SOL</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$142.02</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+5.20%</td>
+                          <td class="font-mono-custom text-secondary">$4.8 Billion</td>
+                          <td class="font-mono-custom text-secondary">$66.2 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 28 Q15 20, 30 15 T60 18 T90 5 T100 3" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 5: XRP -->
+                        <tr data-coin-name="Ripple" data-coin-symbol="XRP" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-muted"><i class="bi bi-globe"></i></div>
+                              <div>
+                                <div class="coin-info-name">Ripple</div>
+                                <div class="coin-info-symbol">XRP</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$0.85</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+0.42%</td>
+                          <td class="font-mono-custom text-secondary">$980 Million</td>
+                          <td class="font-mono-custom text-secondary">$48.5 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 20 Q15 18, 30 22 T60 15 T90 12 T100 10" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 6: DOGE -->
+                        <tr data-coin-name="Dogecoin" data-coin-symbol="DOGE" data-categories="meme">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-warning"><i class="bi bi-emoji-smile"></i></div>
+                              <div>
+                                <div class="coin-info-name">Dogecoin</div>
+                                <div class="coin-info-symbol">DOGE</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$0.21</td>
+                          <td class="trend-down font-mono-custom fw-bold"><i class="bi bi-caret-down-fill me-1"></i>-3.15%</td>
+                          <td class="font-mono-custom text-secondary">$2.4 Billion</td>
+                          <td class="font-mono-custom text-secondary">$31.2 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-danger" viewBox="0 0 100 30">
+                              <path d="M0 8 Q15 4, 30 18 T60 22 T90 28 T100 27" stroke="var(--color-danger)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 7: ADA -->
+                        <tr data-coin-name="Cardano" data-coin-symbol="ADA" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-primary"><i class="bi bi-grid-3x3-gap"></i></div>
+                              <div>
+                                <div class="coin-info-name">Cardano</div>
+                                <div class="coin-info-symbol">ADA</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$0.65</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+1.85%</td>
+                          <td class="font-mono-custom text-secondary">$450 Million</td>
+                          <td class="font-mono-custom text-secondary">$22.4 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 25 Q15 28, 30 20 T60 15 T90 8 T100 5" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 8: AVAX -->
+                        <tr data-coin-name="Avalanche" data-coin-symbol="AVAX" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-cell">
+                                <div class="coin-info-icon-box text-danger"><i class="bi bi-chevron-down"></i></div>
+                                <div>
+                                  <div class="coin-info-name">Avalanche</div>
+                                  <div class="coin-info-symbol">AVAX</div>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$32.15</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+3.45%</td>
+                          <td class="font-mono-custom text-secondary">$380 Million</td>
+                          <td class="font-mono-custom text-secondary">$12.8 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 22 Q15 15, 30 18 T60 12 T90 5 T100 4" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 9: LINK -->
+                        <tr data-coin-name="Chainlink" data-coin-symbol="LINK" data-categories="defi">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-info"><i class="bi bi-link-45deg"></i></div>
+                              <div>
+                                <div class="coin-info-name">Chainlink</div>
+                                <div class="coin-info-symbol">LINK</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$18.50</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+4.11%</td>
+                          <td class="font-mono-custom text-secondary">$310 Million</td>
+                          <td class="font-mono-custom text-secondary">$10.9 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 24 Q15 18, 30 20 T60 10 T90 8 T100 4" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 10: DOT -->
+                        <tr data-coin-name="Polkadot" data-coin-symbol="DOT" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-danger"><i class="bi bi-circle-fill"></i></div>
+                              <div>
+                                <div class="coin-info-name">Polkadot</div>
+                                <div class="coin-info-symbol">DOT</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$6.45</td>
+                          <td class="trend-down font-mono-custom fw-bold"><i class="bi bi-caret-down-fill me-1"></i>-1.15%</td>
+                          <td class="font-mono-custom text-secondary">$180 Million</td>
+                          <td class="font-mono-custom text-secondary">$9.2 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-danger" viewBox="0 0 100 30">
+                              <path d="M0 10 Q15 5, 30 15 T60 18 T90 25 T100 23" stroke="var(--color-danger)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 11: TON -->
+                        <tr data-coin-name="Toncoin" data-coin-symbol="TON" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-info"><i class="bi bi-send-fill"></i></div>
+                              <div>
+                                <div class="coin-info-name">Toncoin</div>
+                                <div class="coin-info-symbol">TON</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$7.50</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+11.45%</td>
+                          <td class="font-mono-custom text-secondary">$650 Million</td>
+                          <td class="font-mono-custom text-secondary">$26.4 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 28 Q15 25, 30 22 T60 15 T90 8 T100 2" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 12: TRX -->
+                        <tr data-coin-name="Tron" data-coin-symbol="TRX" data-categories="layer-1">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-danger"><i class="bi bi-triangle-fill"></i></div>
+                              <div>
+                                <div class="coin-info-name">Tron</div>
+                                <div class="coin-info-symbol">TRX</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$0.13</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+0.85%</td>
+                          <td class="font-mono-custom text-secondary">$280 Million</td>
+                          <td class="font-mono-custom text-secondary">$11.5 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 15 Q15 12, 30 18 T60 12 T90 10 T100 8" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 13: FET (Artificial Superintelligence Alliance) -->
+                        <tr data-coin-name="Artificial Superintelligence" data-coin-symbol="FET" data-categories="ai">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-info"><i class="bi bi-robot"></i></div>
+                              <div>
+                                <div class="coin-info-name">ASI Alliance</div>
+                                <div class="coin-info-symbol">FET</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$1.45</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+7.50%</td>
+                          <td class="font-mono-custom text-secondary">$120 Million</td>
+                          <td class="font-mono-custom text-secondary">$3.8 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 25 Q15 20, 30 22 T60 12 T90 8 T100 4" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 14: RNDR (Render Token) -->
+                        <tr data-coin-name="Render Token" data-coin-symbol="RNDR" data-categories="ai,gaming">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-primary"><i class="bi bi-gpu-fill"></i></div>
+                              <div>
+                                <div class="coin-info-name">Render Token</div>
+                                <div class="coin-info-symbol">RNDR</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$7.85</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+8.92%</td>
+                          <td class="font-mono-custom text-secondary">$145 Million</td>
+                          <td class="font-mono-custom text-secondary">$3.1 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 28 Q15 25, 30 20 T60 12 T90 8 T100 3" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 15: GALA (Gala Games) -->
+                        <tr data-coin-name="Gala" data-coin-symbol="GALA" data-categories="gaming">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-danger"><i class="bi bi-controller"></i></div>
+                              <div>
+                                <div class="coin-info-name">Gala Games</div>
+                                <div class="coin-info-symbol">GALA</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$0.045</td>
+                          <td class="trend-up font-mono-custom fw-bold"><i class="bi bi-caret-up-fill me-1"></i>+4.80%</td>
+                          <td class="font-mono-custom text-secondary">$65 Million</td>
+                          <td class="font-mono-custom text-secondary">$1.5 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-success" viewBox="0 0 100 30">
+                              <path d="M0 20 Q15 15, 30 22 T60 18 T90 10 T100 5" stroke="var(--color-success)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                        <!-- Row 16: USDT (Tether) -->
+                        <tr data-coin-name="Tether" data-coin-symbol="USDT" data-categories="stablecoins">
+                          <td>
+                            <div class="coin-info-cell">
+                              <div class="coin-info-icon-box text-success"><i class="bi bi-shield-fill-check"></i></div>
+                              <div>
+                                <div class="coin-info-name">Tether</div>
+                                <div class="coin-info-symbol">USDT</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono-custom fw-bold text-primary">$1.00</td>
+                          <td class="trend-down font-mono-custom"><i class="bi bi-dash"></i>0.00%</td>
+                          <td class="font-mono-custom text-secondary">$55.2 Billion</td>
+                          <td class="font-mono-custom text-secondary">$112.4 Billion</td>
+                          <td>
+                            <svg class="sparkline-svg text-secondary" viewBox="0 0 100 30">
+                              <path d="M0 15 Q15 15, 30 15 T60 15 T90 15 T100 15" stroke="var(--text-secondary)"></path>
+                            </svg>
+                          </td>
+                          <td class="text-end">
+                            <a href="/pages/exchange.html" class="btn-trade-table">Trade <i class="bi bi-arrow-right-short"></i></a>
+                          </td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 2: Trending Coins
+             ========================================== -->
+        <div class="homepage-added-section trending-coins-section">
+          <div class="container-fluid px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-12 text-start">
+                <div class="section-subtitle-premium">Viral Selection</div>
+                <h2 class="section-title-premium text-primary">Trending Digital Assets</h2>
+                <p class="text-sm text-secondary max-w-xl">These assets have had the highest trading volume and social signals spikes in the last hour.</p>
+              </div>
+            </div>
+
+            <!-- Trending Cards Grid -->
+            <div class="trending-cards-grid">
+              
+              <!-- Card 1: BTC -->
+              <div class="trending-glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="floating-glow-mesh-dot"></div>
+                <div class="coin-header-card">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="coin-info-icon-box text-warning"><i class="bi bi-currency-bitcoin"></i></div>
+                    <div>
+                      <h5 class="fw-bold mb-0">Bitcoin</h5>
+                      <span class="text-xs text-muted">BTC</span>
+                    </div>
+                  </div>
+                  <span class="badge bg-success bg-opacity-10 text-success text-2xs py-1 px-2">+4.25%</span>
+                </div>
+                
+                <div class="mb-4 text-start">
+                  <h3 class="fw-bold text-primary mb-1 font-mono-custom">$114,203.45</h3>
+                  <span class="text-3xs text-muted font-mono">1.45 BTC (24h Range: $110.1k - $115.4k)</span>
+                </div>
+
+                <!-- Mini Sparkline SVG visual path representation -->
+                <div class="mb-4">
+                  <svg class="sparkline-svg w-100" style="height: 50px;" viewBox="0 0 200 50">
+                    <defs>
+                      <linearGradient id="gradient-btc" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--color-success)" stop-opacity="0.15"></stop>
+                        <stop offset="100%" stop-color="var(--color-success)" stop-opacity="0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 45 Q30 30, 60 40 T120 15 T180 8 T200 2" stroke="var(--color-success)" fill="none" stroke-width="2.5"></path>
+                    <path d="M0 45 Q30 30, 60 40 T120 15 T180 8 T200 2 L200 50 L0 50 Z" fill="url(#gradient-btc)"></path>
+                  </svg>
+                </div>
+
+                <a href="/pages/exchange.html" class="btn-premium btn-premium-primary w-100 py-2 text-xs font-bold justify-content-center">
+                  Buy BTC <i class="bi bi-wallet2 ms-2"></i>
+                </a>
+              </div>
+
+              <!-- Card 2: ETH -->
+              <div class="trending-glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="floating-glow-mesh-dot"></div>
+                <div class="coin-header-card">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="coin-info-icon-box text-info"><i class="bi bi-currency-exchange"></i></div>
+                    <div>
+                      <h5 class="fw-bold mb-0">Ethereum</h5>
+                      <span class="text-xs text-muted">ETH</span>
+                    </div>
+                  </div>
+                  <span class="badge bg-success bg-opacity-10 text-success text-2xs py-1 px-2">+2.12%</span>
+                </div>
+                
+                <div class="mb-4 text-start">
+                  <h3 class="fw-bold text-primary mb-1 font-mono-custom">$3,212.11</h3>
+                  <span class="text-3xs text-muted font-mono">18.42 ETH (24h Range: $3.1k - $3.3k)</span>
+                </div>
+
+                <div class="mb-4">
+                  <svg class="sparkline-svg w-100" style="height: 50px;" viewBox="0 0 200 50">
+                    <defs>
+                      <linearGradient id="gradient-eth" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--color-success)" stop-opacity="0.15"></stop>
+                        <stop offset="100%" stop-color="var(--color-success)" stop-opacity="0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 30 Q30 45, 60 35 T120 20 T180 12 T200 15" stroke="var(--color-success)" fill="none" stroke-width="2.5"></path>
+                    <path d="M0 30 Q30 45, 60 35 T120 20 T180 12 T200 15 L200 50 L0 50 Z" fill="url(#gradient-eth)"></path>
+                  </svg>
+                </div>
+
+                <a href="/pages/exchange.html" class="btn-premium btn-premium-primary w-100 py-2 text-xs font-bold justify-content-center">
+                  Buy ETH <i class="bi bi-wallet2 ms-2"></i>
+                </a>
+              </div>
+
+              <!-- Card 3: SOL -->
+              <div class="trending-glass-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="floating-glow-mesh-dot"></div>
+                <div class="coin-header-card">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="coin-info-icon-box text-success"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <div>
+                      <h5 class="fw-bold mb-0">Solana</h5>
+                      <span class="text-xs text-muted">SOL</span>
+                    </div>
+                  </div>
+                  <span class="badge bg-success bg-opacity-10 text-success text-2xs py-1 px-2">+5.20%</span>
+                </div>
+                
+                <div class="mb-4 text-start">
+                  <h3 class="fw-bold text-primary mb-1 font-mono-custom">$142.02</h3>
+                  <span class="text-3xs text-muted font-mono">112.5 SOL (24h Range: $132.4 - $144.1)</span>
+                </div>
+
+                <div class="mb-4">
+                  <svg class="sparkline-svg w-100" style="height: 50px;" viewBox="0 0 200 50">
+                    <defs>
+                      <linearGradient id="gradient-sol" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--color-success)" stop-opacity="0.15"></stop>
+                        <stop offset="100%" stop-color="var(--color-success)" stop-opacity="0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 45 Q30 35, 60 25 T120 30 T180 10 T200 5" stroke="var(--color-success)" fill="none" stroke-width="2.5"></path>
+                    <path d="M0 45 Q30 35, 60 25 T120 30 T180 10 T200 5 L200 50 L0 50 Z" fill="url(#gradient-sol)"></path>
+                  </svg>
+                </div>
+
+                <a href="/pages/exchange.html" class="btn-premium btn-premium-primary w-100 py-2 text-xs font-bold justify-content-center">
+                  Buy SOL <i class="bi bi-wallet2 ms-2"></i>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 3 & 4: Top Gainers & Losers (Split Pane)
+             ========================================== -->
+        <div class="homepage-added-section gainers-losers-section">
+          <div class="container-fluid px-md-5">
+            
+            <div class="gainer-loser-split-wrapper">
+              
+              <!-- SECTION 3: Top Gainers Panel -->
+              <div class="gainer-loser-pane" data-aos="fade-right">
+                <div class="d-flex align-items-center gap-2 mb-4">
+                  <div class="avatar-circle bg-success bg-opacity-10 text-success" style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-graph-up-arrow"></i>
+                  </div>
+                  <div>
+                    <h4 class="fw-bold mb-0 text-success">Top Gainers</h4>
+                    <p class="text-3xs text-muted mb-0 font-mono-custom">Strongest upward momentum (24H)</p>
+                  </div>
+                </div>
+
+                <div class="gainer-loser-list">
+                  
+                  <!-- TON -->
+                  <div class="gainer-loser-card gainer-card-accent-line">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="coin-info-icon-box text-info" style="width: 35px; height: 35px;"><i class="bi bi-send-fill text-sm"></i></div>
+                      <div>
+                        <span class="fw-bold d-block text-sm">Toncoin</span>
+                        <span class="text-3xs text-muted font-mono-custom">TON</span>
+                      </div>
+                    </div>
+                    <div class="text-end d-flex align-items-center gap-4">
+                      <div>
+                        <div class="font-mono-custom fw-bold text-sm">$7.50</div>
+                        <div class="font-mono-custom text-3xs text-muted">Vol: $650M</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge bg-success bg-opacity-10 text-success font-mono-custom fw-bold py-1 px-2 text-xs">+11.45%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- RNDR -->
+                  <div class="gainer-loser-card gainer-card-accent-line">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="coin-info-icon-box text-primary" style="width: 35px; height: 35px;"><i class="bi bi-gpu-fill text-sm"></i></div>
+                      <div>
+                        <span class="fw-bold d-block text-sm">Render Token</span>
+                        <span class="text-3xs text-muted font-mono-custom">RNDR</span>
+                      </div>
+                    </div>
+                    <div class="text-end d-flex align-items-center gap-4">
+                      <div>
+                        <div class="font-mono-custom fw-bold text-sm">$7.85</div>
+                        <div class="font-mono-custom text-3xs text-muted">Vol: $145M</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge bg-success bg-opacity-10 text-success font-mono-custom fw-bold py-1 px-2 text-xs">+8.92%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- FET -->
+                  <div class="gainer-loser-card gainer-card-accent-line">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="coin-info-icon-box text-info" style="width: 35px; height: 35px;"><i class="bi bi-robot text-sm"></i></div>
+                      <div>
+                        <span class="fw-bold d-block text-sm">ASI Alliance</span>
+                        <span class="text-3xs text-muted font-mono-custom">FET</span>
+                      </div>
+                    </div>
+                    <div class="text-end d-flex align-items-center gap-4">
+                      <div>
+                        <div class="font-mono-custom fw-bold text-sm">$1.45</div>
+                        <div class="font-mono-custom text-3xs text-muted">Vol: $120M</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge bg-success bg-opacity-10 text-success font-mono-custom fw-bold py-1 px-2 text-xs">+7.50%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- SECTION 4: Top Losers Panel -->
+              <div class="gainer-loser-pane" data-aos="fade-left">
+                <div class="d-flex align-items-center gap-2 mb-4">
+                  <div class="avatar-circle bg-danger bg-opacity-10 text-danger" style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-graph-down-arrow"></i>
+                  </div>
+                  <div>
+                    <h4 class="fw-bold mb-0 text-danger">Top Losers</h4>
+                    <p class="text-3xs text-muted mb-0 font-mono-custom">Highest downward retracement (24H)</p>
+                  </div>
+                </div>
+
+                <div class="gainer-loser-list">
+                  
+                  <!-- DOGE -->
+                  <div class="gainer-loser-card loser-card-accent-line">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="coin-info-icon-box text-warning" style="width: 35px; height: 35px;"><i class="bi bi-emoji-smile text-sm"></i></div>
+                      <div>
+                        <span class="fw-bold d-block text-sm">Dogecoin</span>
+                        <span class="text-3xs text-muted font-mono-custom">DOGE</span>
+                      </div>
+                    </div>
+                    <div class="text-end d-flex align-items-center gap-4">
+                      <div>
+                        <div class="font-mono-custom fw-bold text-sm">$0.21</div>
+                        <div class="font-mono-custom text-3xs text-muted">Vol: $2.4B</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge bg-danger bg-opacity-10 text-danger font-mono-custom fw-bold py-1 px-2 text-xs">-3.15%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- DOT -->
+                  <div class="gainer-loser-card loser-card-accent-line">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="coin-info-icon-box text-danger" style="width: 35px; height: 35px;"><i class="bi bi-circle-fill text-xs"></i></div>
+                      <div>
+                        <span class="fw-bold d-block text-sm">Polkadot</span>
+                        <span class="text-3xs text-muted font-mono-custom">DOT</span>
+                      </div>
+                    </div>
+                    <div class="text-end d-flex align-items-center gap-4">
+                      <div>
+                        <div class="font-mono-custom fw-bold text-sm">$6.45</div>
+                        <div class="font-mono-custom text-3xs text-muted">Vol: $180M</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge bg-danger bg-opacity-10 text-danger font-mono-custom fw-bold py-1 px-2 text-xs">-1.15%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BNB -->
+                  <div class="gainer-loser-card loser-card-accent-line">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="coin-info-icon-box text-warning" style="width: 35px; height: 35px;"><i class="bi bi-cpu-fill text-sm"></i></div>
+                      <div>
+                        <span class="fw-bold d-block text-sm">Binance Coin</span>
+                        <span class="text-3xs text-muted font-mono-custom">BNB</span>
+                      </div>
+                    </div>
+                    <div class="text-end d-flex align-items-center gap-4">
+                      <div>
+                        <div class="font-mono-custom fw-bold text-sm">$620.40</div>
+                        <div class="font-mono-custom text-3xs text-muted">Vol: $1.2B</div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge bg-danger bg-opacity-10 text-danger font-mono-custom fw-bold py-1 px-2 text-xs">-0.84%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 5: Market Categories
+             ========================================== -->
+        <div class="homepage-added-section market-categories-section">
+          <div class="container-fluid px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-12 text-start">
+                <div class="section-subtitle-premium">Structured Sectors</div>
+                <h2 class="section-title-premium text-primary">Explore Trade Sectors</h2>
+                <p class="text-sm text-secondary max-w-xl">Harness absolute market liquidity across focused digital asset categories and premium derivative desks.</p>
+              </div>
+            </div>
+
+            <!-- Categories Cards Grid -->
+            <div class="categories-cards-grid">
+              
+              <!-- 1. Spot Trading -->
+              <a href="/pages/exchange.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="category-premium-icon"><i class="bi bi-coin"></i></div>
+                <h5 class="fw-bold mb-2">Spot Trading</h5>
+                <p class="text-xs text-secondary mb-4">Trade 500+ coins with micro-second routing, high liquidity, and minimal fee rates.</p>
+                <div class="category-arrow-link">
+                  Enter Trading Desk <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 2. Futures -->
+              <a href="/pages/markets.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="150">
+                <div class="category-premium-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h5 class="fw-bold mb-2">Perpetual Futures</h5>
+                <p class="text-xs text-secondary mb-4">Maximize trading efficiency with up to 100x leverage on major cryptographic coins.</p>
+                <div class="category-arrow-link">
+                  Open Derivative Board <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 3. Margin -->
+              <a href="/pages/exchange.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="category-premium-icon"><i class="bi bi-pie-chart-fill"></i></div>
+                <h5 class="fw-bold mb-2">Margin Accounts</h5>
+                <p class="text-xs text-secondary mb-4">Access localized collateral borrowing systems to boost spot yield returns up to 10x.</p>
+                <div class="category-arrow-link">
+                  Access Borrow Desk <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 4. Staking -->
+              <a href="/pages/staking.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="250">
+                <div class="category-premium-icon"><i class="bi bi-safe2"></i></div>
+                <h5 class="fw-bold mb-2">Ecosystem Staking</h5>
+                <p class="text-xs text-secondary mb-4">Lock idle assets inside secure multi-sig smart pools to harvest automated weekly payouts.</p>
+                <div class="category-arrow-link">
+                  View Staking Pools <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 5. Launchpad -->
+              <a href="/pages/launchpad.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="category-premium-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                <h5 class="fw-bold mb-2">Sovereign Launchpad</h5>
+                <p class="text-xs text-secondary mb-4">Acquire exclusive seed-tier access to vetted, revolutionary Web3 protocols before listing.</p>
+                <div class="category-arrow-link">
+                  Explore Projects <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 6. NFT -->
+              <a href="/pages/markets.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="350">
+                <div class="category-premium-icon"><i class="bi bi-images"></i></div>
+                <h5 class="fw-bold mb-2">Digital Art/NFTs</h5>
+                <p class="text-xs text-secondary mb-4">Discover, purchase, and stake premier cryptographic collectibles inside our native index.</p>
+                <div class="category-arrow-link">
+                  Browse Collectibles <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 7. DeFi -->
+              <a href="/pages/staking.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="category-premium-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+                <h5 class="fw-bold mb-2">DeFi Portals</h5>
+                <p class="text-xs text-secondary mb-4">Directly route yield swaps into decentralized vaults from your integrated CyberVault.</p>
+                <div class="category-arrow-link">
+                  Open DeFi desk <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+              <!-- 8. AI Tokens -->
+              <a href="/pages/markets.html" class="category-premium-card" data-aos="zoom-in" data-aos-delay="450">
+                <div class="category-premium-icon"><i class="bi bi-robot"></i></div>
+                <h5 class="fw-bold mb-2">AI Supernetworks</h5>
+                <p class="text-xs text-secondary mb-4">Invest seamlessly in high-growth computing hubs and decentralized intelligence clusters.</p>
+                <div class="category-arrow-link">
+                  Explore AI Assets <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 6: Feature Highlights (Why Trade With Us)
+             ========================================== -->
+        <div class="homepage-added-section why-trade-section">
+          <div class="container-fluid px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-12 text-start">
+                <div class="section-subtitle-premium">The Sovereign Edge</div>
+                <h2 class="section-title-premium text-primary">Why Trade with CyberVault?</h2>
+                <p class="text-sm text-secondary max-w-xl">Experience the absolute peak of crypto asset trading engineered with modern speed and unyielding safety.</p>
+              </div>
+            </div>
+
+            <!-- Features Premium Grid -->
+            <div class="features-premium-grid">
+              
+              <!-- Feature 1: Low Fees -->
+              <div class="feature-premium-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-anim-bg"></div>
+                <div class="feature-icon-wrapper"><i class="bi bi-percent"></i></div>
+                <h4 class="fw-bold mb-2">Low Trading Fees</h4>
+                <p class="text-sm text-secondary mb-0">Industry-leading fee tier structures starting from 0.01% maker/taker rates with additional discounts for staking pools.</p>
+              </div>
+
+              <!-- Feature 2: Deep Liquidity -->
+              <div class="feature-premium-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-anim-bg"></div>
+                <div class="feature-icon-wrapper"><i class="bi bi-activity"></i></div>
+                <h4 class="fw-bold mb-2">Deep Liquidity Pool</h4>
+                <p class="text-sm text-secondary mb-0">Instantly fill high-volume spot or futures orders with absolute minimal slippage, backed by global liquidity partners.</p>
+              </div>
+
+              <!-- Feature 3: Instant Execution -->
+              <div class="feature-premium-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-anim-bg"></div>
+                <div class="feature-icon-wrapper"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4 class="fw-bold mb-2">Instant Execution</h4>
+                <p class="text-sm text-secondary mb-0">Trade at the speed of thought. Our custom high-throughput matching engine settles thousands of orders in sub-milliseconds.</p>
+              </div>
+
+              <!-- Feature 4: Cold Wallet Security -->
+              <div class="feature-premium-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-anim-bg"></div>
+                <div class="feature-icon-wrapper"><i class="bi bi-shield-lock-fill"></i></div>
+                <h4 class="fw-bold mb-2">Cold Wallet Protection</h4>
+                <p class="text-sm text-secondary mb-0">98% of user digital assets are kept permanently inside offline, multi-sig vault storage containers secure from threat actors.</p>
+              </div>
+
+              <!-- Feature 5: 24/7 Support -->
+              <div class="feature-premium-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-anim-bg"></div>
+                <div class="feature-icon-wrapper"><i class="bi bi-chat-right-text-fill"></i></div>
+                <h4 class="fw-bold mb-2">24/7 Client Concierge</h4>
+                <p class="text-sm text-secondary mb-0">Unrivaled live chat assistance and responsive support agents ready to troubleshoot your sovereign transactions anytime.</p>
+              </div>
+
+              <!-- Feature 6: Multi-layer Protection -->
+              <div class="feature-premium-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-anim-bg"></div>
+                <div class="feature-icon-wrapper"><i class="bi bi-patch-check-fill"></i></div>
+                <h4 class="fw-bold mb-2">Multi-layer Integrity</h4>
+                <p class="text-sm text-secondary mb-0">Strict real-time AI security audits, biometric user validation, and advanced sovereign encryption protocols.</p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 7: Advanced Trading Platform
+             ========================================== -->
+        <div class="homepage-added-section trading-showcase-section">
+          <div class="container-fluid px-md-5">
+            <div class="row align-items-center g-5">
+              
+              <!-- LEFT COLUMN: Feature Information -->
+              <div class="col-lg-5 text-start" data-aos="fade-right">
+                <div class="section-subtitle-premium">Sovereign Workspace</div>
+                <h2 class="section-title-premium text-primary">Professional Multi-Asset Trading Terminal</h2>
+                <p class="text-sm text-secondary mb-4">
+                  Harness the performance of low-latency order matching engines paired with a fully interactive dashboard terminal. Trade spot pairs, manage derivatives with up to 100x margin pools, and audit positions within one unified workspace.
+                </p>
+
+                <!-- Premium Tooltipped Feature Items Grid -->
+                <div class="row g-3">
+                  <div class="col-6" data-aos="fade-up" data-aos-delay="50">
+                    <div class="trading-feature-item" data-tooltip="Trade spot pairs with deep order depth and low fees.">
+                      <div class="feature-tick-icon text-primary"><i class="bi bi-coin"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-0 text-sm">Spot Trading</h6>
+                        <span class="text-3xs text-secondary font-mono">Microsecond Routing</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="trading-feature-item" data-tooltip="Access perpetual options with premium collateral levels.">
+                      <div class="feature-tick-icon text-info"><i class="bi bi-lightning-charge-fill"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-0 text-sm">Futures Trading</h6>
+                        <span class="text-3xs text-secondary font-mono">100x Maximum Lever</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6" data-aos="fade-up" data-aos-delay="150">
+                    <div class="trading-feature-item" data-tooltip="Utilize asset borrowing desks to magnify capital bases.">
+                      <div class="feature-tick-icon text-warning"><i class="bi bi-pie-chart-fill"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-0 text-sm">Margin Trading</h6>
+                        <span class="text-3xs text-secondary font-mono">10x Spot Boost</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="trading-feature-item" data-tooltip="Analyze price action via integrated fast-loading SVGs.">
+                      <div class="feature-tick-icon text-success"><i class="bi bi-graph-up-arrow"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-0 text-sm">Real-time Charts</h6>
+                        <span class="text-3xs text-secondary font-mono">Dynamic Trendlines</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6" data-aos="fade-up" data-aos-delay="250">
+                    <div class="trading-feature-item" data-tooltip="Deploy specialized stop-loss or profit triggers.">
+                      <div class="feature-tick-icon text-danger"><i class="bi bi-sliders2"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-0 text-sm">Custom Orders</h6>
+                        <span class="text-3xs text-secondary font-mono">Trigger Limits</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="trading-feature-item" data-tooltip="Review aggregate allocations and real-time yield curves.">
+                      <div class="feature-tick-icon text-primary"><i class="bi bi-wallet2"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-0 text-sm">Analytics Suite</h6>
+                        <span class="text-3xs text-secondary font-mono">Portfolio Audit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CTA buttons -->
+                <div class="d-flex flex-wrap gap-3 mt-4 pt-2">
+                  <a href="/pages/exchange.html" class="btn-premium btn-premium-primary py-2.5 px-4 text-xs font-bold justify-content-center">
+                    Start Trading <i class="bi bi-wallet2 ms-2"></i>
+                  </a>
+                  <a href="/pages/markets.html" class="btn-premium btn-premium-secondary py-2.5 px-4 text-xs font-bold justify-content-center">
+                    View Dashboard <i class="bi bi-speedometer2 ms-2"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN: 3D Floating Interactive Dashboard Composition -->
+              <div class="col-lg-7" data-aos="fade-left">
+                <div class="dashboard-showcase-container">
+                  
+                  <!-- Card 1: Balance Card -->
+                  <div class="dash-premium-card dash-card-balance" data-depth="0.04" data-tooltip="Total Wallet Assets (Proportionate to spot fluctuation)">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title"><i class="bi bi-wallet2 text-primary"></i> Wallet Balance</span>
+                      <span class="badge bg-success bg-opacity-10 text-success text-3xs font-mono">+5.84%</span>
+                    </div>
+                    <div>
+                      <h4 class="fw-bold text-primary mb-1 font-mono-custom dash-live-balance">$48,259.10</h4>
+                      <div class="d-flex justify-content-between text-3xs text-secondary font-mono">
+                        <span>1.42 BTC</span>
+                        <span>15,200 USDT</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Trading Chart Card -->
+                  <div class="dash-premium-card dash-card-chart" data-depth="0.02" data-tooltip="Real-time SVG charting platform">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title">
+                        <span class="chart-pulsing-dot me-1"></span> BTC / USDT Live Index
+                      </span>
+                      <span class="text-3xs text-muted font-mono">Interval: 1M</span>
+                    </div>
+                    <div class="text-start">
+                      <h5 class="fw-bold text-primary mb-2 font-mono-custom dash-live-btc-price">$114,203.45</h5>
+                    </div>
+                    <!-- Custom Drawing Animated Area SVG -->
+                    <div class="screen-chart-line">
+                      <svg class="spark-svg-animated w-100 h-100" viewBox="0 0 300 120" fill="none">
+                        <defs>
+                          <linearGradient id="chartShowcaseGlow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 100 L30 85 L60 92 L90 60 L120 75 L150 40 L180 55 L210 25 L240 38 L270 12 L300 5" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M0 100 L30 85 L60 92 L90 60 L120 75 L150 40 L180 55 L210 25 L240 38 L270 12 L300 5 L300 120 L0 120 Z" fill="url(#chartShowcaseGlow)"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Order Book Card -->
+                  <div class="dash-premium-card dash-card-orderbook" data-depth="0.03" data-tooltip="Real-time order book tick update">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title"><i class="bi bi-list-task text-info"></i> Live Orders</span>
+                    </div>
+                    <div class="text-3xs font-mono w-100">
+                      <div class="d-flex justify-content-between text-muted border-bottom border-light pb-1 mb-1">
+                        <span>Price (USDT)</span>
+                        <span>Amount</span>
+                      </div>
+                      <!-- Asks -->
+                      <div class="d-flex justify-content-between text-danger mb-1">
+                        <span class="orderbook-live-ask" data-base="114220">114,220.00</span>
+                        <span>0.84 BTC</span>
+                      </div>
+                      <div class="d-flex justify-content-between text-danger mb-2">
+                        <span class="orderbook-live-ask" data-base="114218">114,218.40</span>
+                        <span>1.12 BTC</span>
+                      </div>
+                      <!-- Bids -->
+                      <div class="d-flex justify-content-between text-success mb-1">
+                        <span class="orderbook-live-bid" data-base="114201">114,201.20</span>
+                        <span>0.55 BTC</span>
+                      </div>
+                      <div class="d-flex justify-content-between text-success">
+                        <span class="orderbook-live-bid" data-base="114198">114,198.00</span>
+                        <span>2.30 BTC</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 4: Portfolio Allocation Card -->
+                  <div class="dash-premium-card dash-card-portfolio" data-depth="0.05" data-tooltip="Diversified asset tracking">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title"><i class="bi bi-pie-chart text-warning"></i> Asset Allocation</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="mini-doughnut-container flex-shrink-0" style="width: 54px; height: 54px;"></div>
+                      <div class="text-3xs font-mono">
+                        <div class="d-flex align-items-center gap-1.5 mb-1">
+                          <span class="badge bg-primary" style="width:6px; height:6px; padding:0; border-radius:50%"></span>
+                          <span>BTC: 55%</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1.5 mb-1">
+                          <span class="badge bg-success" style="width:6px; height:6px; padding:0; border-radius:50%"></span>
+                          <span>ETH: 30%</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1.5">
+                          <span class="badge bg-warning" style="width:6px; height:6px; padding:0; border-radius:50%"></span>
+                          <span>SOL: 15%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 5: Recent Trades Card -->
+                  <div class="dash-premium-card dash-card-trades" data-depth="0.03" data-tooltip="Instant transaction settle log">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title"><i class="bi bi-activity text-success"></i> Trade History</span>
+                    </div>
+                    <div class="text-3xs font-mono w-100">
+                      <div class="d-flex justify-content-between text-muted border-bottom border-light pb-1 mb-1">
+                        <span>Time</span>
+                        <span>Side</span>
+                        <span>Total</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-secondary">10:18:42</span>
+                        <span class="text-success fw-bold">Buy</span>
+                        <span>$17,130</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-secondary">10:18:25</span>
+                        <span class="text-danger fw-bold">Sell</span>
+                        <span>$4,657</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-secondary">10:18:11</span>
+                        <span class="text-success fw-bold">Buy</span>
+                        <span>$3,479</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 6: Open Orders Card -->
+                  <div class="dash-premium-card dash-card-orders" data-depth="0.04" data-tooltip="Active triggers queue">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title"><i class="bi bi-clock-history text-danger"></i> Open Orders (1)</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center text-3xs font-mono">
+                      <div>
+                        <span class="text-success fw-bold">LIMIT BUY</span>
+                        <span class="d-block text-secondary mt-0.5">Target: $113,800.00</span>
+                      </div>
+                      <div>
+                        <span>0.42 BTC</span>
+                        <span class="d-block text-end text-danger cursor-pointer"><i class="bi bi-x-circle-fill"></i></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 7: Watchlist Card -->
+                  <div class="dash-premium-card dash-card-watchlist d-none d-md-block" data-tooltip="Sovereign top watchlist">
+                    <div class="dash-card-header">
+                      <span class="dash-card-title"><i class="bi bi-bookmark-fill text-primary"></i> Watchlist</span>
+                    </div>
+                    <div class="text-3xs font-mono">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="fw-bold">ETH</span>
+                        <span class="text-success">+2.12%</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="fw-bold">SOL</span>
+                        <span class="text-success">+5.20%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 8: Price Alert Widget -->
+                  <div class="dash-premium-card dash-card-alerts" data-depth="0.02" data-tooltip="Dynamic alert notifications">
+                    <div class="d-flex align-items-center gap-2 justify-content-between h-100">
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="feature-tick-icon text-warning" style="width: 30px; height: 30px;"><i class="bi bi-bell-fill text-xs"></i></div>
+                        <div>
+                          <span class="d-block text-3xs fw-bold">Alert Trigger</span>
+                          <span class="d-block text-3xs text-secondary font-mono">BTC at $115,000</span>
+                        </div>
+                      </div>
+                      <div class="form-check form-switch ps-0">
+                        <input class="form-check-input ms-0 cursor-pointer" type="checkbox" checked style="width: 28px; height: 16px;">
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 8: Platform Features Grid
+             ========================================== -->
+        <div class="homepage-added-section platform-features-grid-section">
+          <div class="container-fluid px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-12 text-start">
+                <div class="section-subtitle-premium">Dynamic Systems</div>
+                <h2 class="section-title-premium text-primary">High-End Trading Architecture</h2>
+                <p class="text-sm text-secondary max-w-xl">
+                  Unlock supreme transaction utilities engineered specifically for modern crypto traders demanding fast speed and unyielding safety.
+                </p>
+              </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="platform-features-grid">
+              
+              <!-- Card 1 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h5 class="fw-bold mb-2">Lightning Fast Orders</h5>
+                <p class="text-xs text-secondary mb-0">Settle huge trade sizes instantly. Our proprietary matching engine clocks transactional updates in sub-5 microseconds.</p>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-shield-check"></i></div>
+                <h5 class="fw-bold mb-2">Enterprise Security</h5>
+                <p class="text-xs text-secondary mb-0">Fortified with SOC2 Certified security firewalls, military encryption arrays, and mandatory multi-sig protocols.</p>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-safe2"></i></div>
+                <h5 class="fw-bold mb-2">Cold Wallet Protection</h5>
+                <p class="text-xs text-secondary mb-0">98% of exchange assets remain completely isolated in air-gapped, offline multisig deep storage units.</p>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-robot"></i></div>
+                <h5 class="fw-bold mb-2">AI Market Insights</h5>
+                <p class="text-xs text-secondary mb-0">Receive machine-learning computed signals, predictive trend breakouts, and algorithmic indicators instantly.</p>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-bar-chart-line-fill"></i></div>
+                <h5 class="fw-bold mb-2">Advanced Analytics</h5>
+                <p class="text-xs text-secondary mb-0">Trace historical volume curves, aggregate order depth metrics, and order flow maps inside your dashboard.</p>
+              </div>
+
+              <!-- Card 6 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-display-fill"></i></div>
+                <h5 class="fw-bold mb-2">Cross Platform Access</h5>
+                <p class="text-xs text-secondary mb-0">Engage our trading interfaces seamlessly across our responsive Web desk, Desktop clients, iOS, or Android devices.</p>
+              </div>
+
+              <!-- Card 7 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="350">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-chat-right-text-fill"></i></div>
+                <h5 class="fw-bold mb-2">24/7 Support Desk</h5>
+                <p class="text-xs text-secondary mb-0">Troubleshoot swaps or asset clearances immediately with our live chat concierges available around the clock.</p>
+              </div>
+
+              <!-- Card 8 -->
+              <div class="feature-grid-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-grid-glow-mesh"></div>
+                <div class="feature-grid-icon-wrapper"><i class="bi bi-wallet2"></i></div>
+                <h5 class="fw-bold mb-2">Instant Deposits</h5>
+                <p class="text-xs text-secondary mb-0">Credit funds immediately using lighting-fast blockchain network channels, SEPA bank transfers, or debit cards.</p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 9: Supported Devices
+             ========================================== -->
+        <div class="homepage-added-section devices-showcase-section">
+          <div class="container-fluid px-md-5">
+            <div class="row align-items-center g-5">
+              
+              <!-- Left: Multi-Device Layered HTML/CSS Frames -->
+              <div class="col-lg-7 text-center order-lg-1 order-2">
+                <div class="devices-layout-wrapper">
+                  
+                  <!-- Floating badged coins around devices -->
+                  <div class="floating-device-coin coin-dev-btc"><i class="bi bi-currency-bitcoin"></i></div>
+                  <div class="floating-device-coin coin-dev-eth"><i class="bi bi-currency-exchange"></i></div>
+                  <div class="floating-device-coin coin-dev-sol"><i class="bi bi-lightning-charge-fill"></i></div>
+                  <div class="floating-device-coin coin-dev-usdt"><i class="bi bi-shield-fill-check"></i></div>
+
+                  <!-- 1. Laptop device frame -->
+                  <div class="device-laptop">
+                    <div class="device-laptop-notch"></div>
+                    <div class="device-screen-content">
+                      <div class="screen-header-bar">
+                        <span><i class="bi bi-cpu-fill"></i> CYBERVAULT Trading Console</span>
+                        <span class="text-success">$114,203.45</span>
+                      </div>
+                      <div class="p-2 text-start">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <span class="text-3xs text-secondary font-mono">BTC / USDT Trend</span>
+                          <span class="badge bg-success bg-opacity-10 text-success text-3xs font-mono py-0.5">+4.25%</span>
+                        </div>
+                        <div style="height: 120px;">
+                          <svg class="w-100 h-100" viewBox="0 0 200 80" fill="none">
+                            <path d="M0 65 L20 55 L40 60 L60 38 L80 45 L100 20 L120 30 L140 12 L160 18 L180 5 L200 1" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                        <div class="row g-2 mt-1">
+                          <div class="col-6">
+                            <div class="p-1 bg-white bg-opacity-5 rounded" style="font-size:0.5rem">
+                              <span class="text-secondary d-block">Open bid</span>
+                              <span class="fw-bold font-mono">$114,200</span>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="p-1 bg-white bg-opacity-5 rounded" style="font-size:0.5rem">
+                              <span class="text-secondary d-block">Market Cap</span>
+                              <span class="fw-bold font-mono">$2.25T</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. Tablet device frame -->
+                  <div class="device-tablet d-none d-md-block">
+                    <div class="device-screen-content">
+                      <div class="screen-header-bar">
+                        <span>Portfolio allocation</span>
+                      </div>
+                      <div class="p-3 text-center">
+                        <div class="mini-doughnut-container mx-auto mb-2" style="width: 75px; height: 75px; border-width: 8px;"></div>
+                        <div class="text-start font-mono text-3xs" style="font-size: 0.55rem;">
+                          <div class="d-flex justify-content-between mb-1">
+                            <span>Bitcoin (BTC)</span>
+                            <span class="text-primary fw-bold">55%</span>
+                          </div>
+                          <div class="d-flex justify-content-between mb-1">
+                            <span>Ethereum (ETH)</span>
+                            <span class="text-success fw-bold">30%</span>
+                          </div>
+                          <div class="d-flex justify-content-between">
+                            <span>Solana (SOL)</span>
+                            <span class="text-warning fw-bold">15%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3. Mobile device frame -->
+                  <div class="device-mobile d-none d-md-block">
+                    <div class="device-screen-content">
+                      <div class="screen-header-bar px-2">
+                        <span>Quick Swap</span>
+                      </div>
+                      <div class="p-2 text-start">
+                        <span class="text-secondary d-block" style="font-size: 0.5rem;">From (Est. balance)</span>
+                        <div class="p-1.5 bg-white bg-opacity-5 rounded mb-2 d-flex justify-content-between align-items-center" style="font-size:0.55rem;">
+                          <span class="fw-bold">1,250 USDT</span>
+                          <span class="text-muted font-mono">Max</span>
+                        </div>
+                        <span class="text-secondary d-block" style="font-size: 0.5rem;">To (Estimated coin)</span>
+                        <div class="p-1.5 bg-white bg-opacity-5 rounded mb-3 d-flex justify-content-between align-items-center" style="font-size:0.55rem;">
+                          <span class="fw-bold">0.011 BTC</span>
+                          <span class="badge bg-primary text-3xs py-0.5">BTC</span>
+                        </div>
+                        <button class="btn-premium btn-premium-primary w-100 py-1.5 font-bold text-center" style="font-size: 0.55rem;">Swap Asset</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Right: Content description -->
+              <div class="col-lg-5 text-start order-lg-2 order-1" data-aos="fade-left">
+                <div class="section-subtitle-premium">Unified Integration</div>
+                <h2 class="section-title-premium text-primary">Uncompromising Access Across All Platforms</h2>
+                <p class="text-sm text-secondary mb-4">
+                  Bring the absolute leverage of the CyberVault desktop client to your handheld devices. Our interfaces are designed using native responsiveness constraints, delivering uninterrupted trades wherever you operate.
+                </p>
+                <div class="d-flex flex-column gap-3">
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="feature-tick-icon text-primary"><i class="bi bi-laptop"></i></div>
+                    <div>
+                      <h5 class="fw-bold mb-1 text-sm">Desktop & Laptop Client</h5>
+                      <p class="text-xs text-secondary mb-0">High-throughput executables optimized for macOS, Linux, and Windows environments.</p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="feature-tick-icon text-info"><i class="bi bi-tablet-landscape"></i></div>
+                    <div>
+                      <h5 class="fw-bold mb-1 text-sm">Adaptive Tablet Interface</h5>
+                      <p class="text-xs text-secondary mb-0">Perfect layout scaling optimized for horizontal and vertical mobile touchscreen desks.</p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="feature-tick-icon text-success"><i class="bi bi-phone"></i></div>
+                    <div>
+                      <h5 class="fw-bold mb-1 text-sm">Responsive Mobile Web App</h5>
+                      <p class="text-xs text-secondary mb-0">Lightweight layout rendering delivering instant swaps, balance transfers, and live alert triggers.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 10: Platform Statistics
+             ========================================== -->
+        <div class="homepage-added-section stats-section-premium">
+          <div class="container-fluid px-md-5">
+            <div class="row align-items-center mb-5" data-aos="fade-up">
+              <div class="col-lg-6 text-start">
+                <div class="section-subtitle-premium">Performance Metrics</div>
+                <h2 class="section-title-premium text-primary">Global Liquid Metrics</h2>
+                <p class="text-sm text-secondary mb-0">Track real-time aggregate volume levels and active user accounts clearing inside our network.</p>
+              </div>
+            </div>
+
+            <!-- Stats Card Row -->
+            <div class="stat-grid-premium">
+              
+              <!-- Stat 1: Registered Users -->
+              <div class="stat-card-premium" data-aos="zoom-in" data-aos-delay="50">
+                <div class="stat-icon-box"><i class="bi bi-people-fill"></i></div>
+                <div class="stat-number text-primary" data-counter-target="10" data-counter-suffix="M+">0</div>
+                <span class="text-xs text-secondary mt-2 d-block fw-bold text-uppercase tracking-wider">Registered Users</span>
+              </div>
+
+              <!-- Stat 2: Monthly Vol -->
+              <div class="stat-card-premium" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-icon-box"><i class="bi bi-bar-chart-fill"></i></div>
+                <div class="stat-number text-primary" data-counter-target="150" data-counter-prefix="$" data-counter-suffix="B">0</div>
+                <span class="text-xs text-secondary mt-2 d-block fw-bold text-uppercase tracking-wider">Monthly Trading Volume</span>
+              </div>
+
+              <!-- Stat 3: Assets -->
+              <div class="stat-card-premium" data-aos="zoom-in" data-aos-delay="150">
+                <div class="stat-icon-box"><i class="bi bi-coin"></i></div>
+                <div class="stat-number text-primary" data-counter-target="500" data-counter-suffix="+">0</div>
+                <span class="text-xs text-secondary mt-2 d-block fw-bold text-uppercase tracking-wider">Listed Assets</span>
+              </div>
+
+              <!-- Stat 4: Countries -->
+              <div class="stat-card-premium" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-icon-box"><i class="bi bi-globe"></i></div>
+                <div class="stat-number text-primary" data-counter-target="180" data-counter-suffix="+">0</div>
+                <span class="text-xs text-secondary mt-2 d-block fw-bold text-uppercase tracking-wider">Countries Serviced</span>
+              </div>
+
+              <!-- Stat 5: Uptime -->
+              <div class="stat-card-premium" data-aos="zoom-in" data-aos-delay="250">
+                <div class="stat-icon-box"><i class="bi bi-cpu-fill"></i></div>
+                <div class="stat-number text-primary" data-counter-target="99.99" data-counter-decimals="2" data-counter-suffix="%">0</div>
+                <span class="text-xs text-secondary mt-2 d-block fw-bold text-uppercase tracking-wider">Engine Uptime</span>
+              </div>
+
+              <!-- Stat 6: Support -->
+              <div class="stat-card-premium" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-icon-box"><i class="bi bi-chat-dots-fill"></i></div>
+                <div class="stat-number text-primary" data-counter-target="24" data-counter-suffix="/7">0</div>
+                <span class="text-xs text-secondary mt-2 d-block fw-bold text-uppercase tracking-wider">Concierge Availability</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 11: Security Highlights
+             ========================================== -->
+        <div class="homepage-added-section security-section-premium">
+          <div class="container-fluid px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-lg-6 text-start">
+                <div class="section-subtitle-premium">Fortified Vaults</div>
+                <h2 class="section-title-premium text-primary">Uncompromising Security Safeguards</h2>
+                <p class="text-sm text-secondary mb-0">Experience institutional-tier capital isolation, fully auditable reserves, and real-time biometric threat monitoring.</p>
+              </div>
+            </div>
+
+            <!-- Security grid of premium cards -->
+            <div class="security-cards-grid">
+              
+              <!-- Security 1 -->
+              <div class="security-card-premium" data-aos="fade-up" data-aos-delay="50">
+                <div class="scanner-line"></div>
+                <div class="security-card-icon-box"><i class="bi bi-phone-vibrate-fill"></i></div>
+                <h5 class="fw-bold text-primary mb-2">Two-Factor Authenticity</h5>
+                <p class="text-xs text-secondary mb-0">Require dynamic security keys, hardware keys, or multi-device push notifications to validate all account login attempts.</p>
+              </div>
+
+              <!-- Security 2 -->
+              <div class="security-card-premium" data-aos="fade-up" data-aos-delay="100">
+                <div class="scanner-line"></div>
+                <div class="security-card-icon-box"><i class="bi bi-safe-fill"></i></div>
+                <h5 class="fw-bold text-primary mb-2">Offline Storage Vaults</h5>
+                <p class="text-xs text-secondary mb-0">Isolate 98% of overall digital assets inside physical, off-grid multi-signature cryptovaults with strict threshold parameters.</p>
+              </div>
+
+              <!-- Security 3 -->
+              <div class="security-card-premium" data-aos="fade-up" data-aos-delay="150">
+                <div class="scanner-line"></div>
+                <div class="security-card-icon-box"><i class="bi bi-shield-lock-fill"></i></div>
+                <h5 class="fw-bold text-primary mb-2">Payload Encrypted Wallets</h5>
+                <p class="text-xs text-secondary mb-0">Seal wallet private keys under AES-256 local-side encryption and fully decentralized seed-phrase isolations.</p>
+              </div>
+
+              <!-- Security 4 -->
+              <div class="security-card-premium" data-aos="fade-up" data-aos-delay="200">
+                <div class="scanner-line"></div>
+                <div class="security-card-icon-box"><i class="bi bi-cloud-slash-fill"></i></div>
+                <h5 class="fw-bold text-primary mb-2">DDoS Scrubbing Arrays</h5>
+                <p class="text-xs text-secondary mb-0">Route global web operations through multi-layer scrubbing nodes, resolving large-scale botnet queries in real-time.</p>
+              </div>
+
+              <!-- Security 5 -->
+              <div class="security-card-premium" data-aos="fade-up" data-aos-delay="250">
+                <div class="scanner-line"></div>
+                <div class="security-card-icon-box"><i class="bi bi-journal-bookmark-fill"></i></div>
+                <h5 class="fw-bold text-primary mb-2">Compliance Alignment</h5>
+                <p class="text-xs text-secondary mb-0">Fully conform to global KYC, AML, and corporate fiduciary regulations to ensure uninterrupted asset exchanges.</p>
+              </div>
+
+              <!-- Security 6 -->
+              <div class="security-card-premium" data-aos="fade-up" data-aos-delay="300">
+                <div class="scanner-line"></div>
+                <div class="security-card-icon-box"><i class="bi bi-eye-fill"></i></div>
+                <h5 class="fw-bold text-primary mb-2">AI Risk Diagnostics</h5>
+                <p class="text-xs text-secondary mb-0">Heuristic threat scanning systems that actively isolate transaction abnormalities, securing accounts immediately.</p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 12: How It Works
+             ========================================== -->
+        <div class="how-it-works-section" id="how-it-works">
+          <div class="container px-md-5 text-center">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-12 text-center">
+                <div class="section-subtitle-premium mx-auto">Trading Journey</div>
+                <h2 class="section-title-premium text-primary">How CyberVault Operates</h2>
+                <p class="text-sm text-secondary mx-auto max-w-xl">
+                  Step into the world of multi-asset high-speed trading with five simple milestones. Get vetted, deposit digital resources, and grow your capital securely.
+                </p>
+              </div>
+            </div>
+
+            <!-- Timeline wrapper -->
+            <div class="timeline-container">
+              <!-- Central Line -->
+              <div class="timeline-line"></div>
+              <!-- Glowing Active Progress Line -->
+              <div class="timeline-progress-line" id="timeline-progress"></div>
+
+              <!-- Step 1: Create Account -->
+              <div class="timeline-item timeline-item-left" data-aos="fade-right">
+                <div class="timeline-card">
+                  <div class="timeline-card-icon"><i class="bi bi-person-plus-fill"></i></div>
+                  <h4 class="fw-bold mb-2">1. Create Account</h4>
+                  <p class="text-xs text-secondary mb-0">Register with your credentials inside our protected terminal within minutes. Protect your account immediately by establishing multi-layered 2FA keys.</p>
+                </div>
+                <div class="timeline-badge">01</div>
+              </div>
+
+              <!-- Step 2: Verify Identity -->
+              <div class="timeline-item timeline-item-right" data-aos="fade-left">
+                <div class="timeline-card">
+                  <div class="timeline-card-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                  <h4 class="fw-bold mb-2">2. Verify Identity</h4>
+                  <p class="text-xs text-secondary mb-0">Confirm your verification parameters via our lightning biometric verification check. Aligning fully with global AML rules within seconds.</p>
+                </div>
+                <div class="timeline-badge">02</div>
+              </div>
+
+              <!-- Step 3: Deposit Funds -->
+              <div class="timeline-item timeline-item-left" data-aos="fade-right">
+                <div class="timeline-card">
+                  <div class="timeline-card-icon"><i class="bi bi-wallet2"></i></div>
+                  <h4 class="fw-bold mb-2">3. Deposit Funds</h4>
+                  <p class="text-xs text-secondary mb-0">Deposit digital currencies instantly via direct blockchain gateways, banking channels, or debit cards with zero platform costs.</p>
+                </div>
+                <div class="timeline-badge">03</div>
+              </div>
+
+              <!-- Step 4: Start Trading -->
+              <div class="timeline-item timeline-item-right" data-aos="fade-left">
+                <div class="timeline-card">
+                  <div class="timeline-card-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                  <h4 class="fw-bold mb-2">4. Start Trading</h4>
+                  <p class="text-xs text-secondary mb-0">Engage our spot routing system or derivatives desk with 100x options. Utilize automated signal modules to optimize operations.</p>
+                </div>
+                <div class="timeline-badge">04</div>
+              </div>
+
+              <!-- Step 5: Withdraw Anytime -->
+              <div class="timeline-item timeline-item-left" data-aos="fade-right">
+                <div class="timeline-card">
+                  <div class="timeline-card-icon"><i class="bi bi-safe2-fill"></i></div>
+                  <h4 class="fw-bold mb-2">5. Withdraw Anytime</h4>
+                  <p class="text-xs text-secondary mb-0">Liquidate your allocations and trigger multi-sig clearances instantly. Clean, unmitigated control over your sovereign vaults.</p>
+                </div>
+                <div class="timeline-badge">05</div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 13: Mobile App Showcase
+             ========================================== -->
+        <div class="mobile-app-section" id="mobile-showcase">
+          <div class="container px-md-5">
+            <div class="row align-items-center g-5">
+              
+              <!-- Left Column: Interactive Phone Mockup & Floating Icons -->
+              <div class="col-lg-5 order-lg-1 order-2 text-center position-relative">
+                <div class="phone-mockup-wrapper">
+                  <!-- Floating Crypto Coins -->
+                  <div class="floating-app-coin coin-app-btc" data-tooltip="Bitcoin Core Index"><i class="bi bi-currency-bitcoin"></i></div>
+                  <div class="floating-app-coin coin-app-eth" data-tooltip="Ethereum Network"><i class="bi bi-currency-exchange"></i></div>
+                  <div class="floating-app-coin coin-app-sol" data-tooltip="Solana Speed Hub"><i class="bi bi-lightning-charge-fill"></i></div>
+
+                  <!-- Animated floating notification badge -->
+                  <div class="phone-notification-bubble">
+                    <div class="feature-tick-icon text-success" style="width:30px; height:30px; min-width:30px;"><i class="bi bi-check-circle-fill text-xs"></i></div>
+                    <div class="text-start">
+                      <span class="d-block text-3xs fw-bold text-success text-uppercase">Alert Triggered</span>
+                      <span class="d-block text-3xs text-secondary font-mono">BTC hit target $115,000.00!</span>
+                    </div>
+                  </div>
+
+                  <!-- Custom HTML/CSS Phone Frame -->
+                  <div class="phone-frame" data-aos="zoom-in">
+                    <div class="phone-screen-notch"></div>
+                    <div class="phone-screen">
+                      <!-- Screen Header -->
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-3xs text-muted font-mono"><i class="bi bi-wifi"></i> CYBERVAULT</span>
+                        <span class="text-3xs text-muted font-mono">10:18 AM</span>
+                      </div>
+
+                      <!-- Account Portfolio -->
+                      <div class="phone-balance-card text-start">
+                        <span class="text-3xs text-secondary d-block uppercase fw-bold tracking-wider">Portfolio Net Worth</span>
+                        <h4 class="fw-bold text-primary font-mono-custom mb-1">$12,450.80</h4>
+                        <div class="d-flex align-items-center gap-1.5">
+                          <span class="badge bg-success bg-opacity-10 text-success text-3xs font-mono">+3.12% (24h)</span>
+                        </div>
+                      </div>
+
+                      <!-- Watchlist Hub -->
+                      <div class="text-start mb-3">
+                        <span class="text-3xs text-muted font-mono d-block mb-1">MARKET TRENDS</span>
+                        
+                        <div class="phone-watchlist-row">
+                          <div class="d-flex align-items-center gap-2">
+                            <span class="text-warning font-mono text-xs"><i class="bi bi-currency-bitcoin"></i></span>
+                            <div>
+                              <span class="text-3xs fw-bold d-block">BTC</span>
+                              <span class="text-3xs text-secondary" style="font-size:0.55rem">Bitcoin</span>
+                            </div>
+                          </div>
+                          <div class="text-end">
+                            <span class="text-3xs font-mono d-block fw-bold">$114,203</span>
+                            <span class="text-success" style="font-size:0.55rem">+4.25%</span>
+                          </div>
+                        </div>
+
+                        <div class="phone-watchlist-row">
+                          <div class="d-flex align-items-center gap-2">
+                            <span class="text-primary font-mono text-xs"><i class="bi bi-currency-exchange"></i></span>
+                            <div>
+                              <span class="text-3xs fw-bold d-block">ETH</span>
+                              <span class="text-3xs text-secondary" style="font-size:0.55rem">Ethereum</span>
+                            </div>
+                          </div>
+                          <div class="text-end">
+                            <span class="text-3xs font-mono d-block fw-bold">$3,842.15</span>
+                            <span class="text-success" style="font-size:0.55rem">+2.84%</span>
+                          </div>
+                        </div>
+
+                        <div class="phone-watchlist-row">
+                          <div class="d-flex align-items-center gap-2">
+                            <span class="text-info font-mono text-xs"><i class="bi bi-lightning-charge-fill"></i></span>
+                            <div>
+                              <span class="text-3xs fw-bold d-block">SOL</span>
+                              <span class="text-3xs text-secondary" style="font-size:0.55rem">Solana</span>
+                            </div>
+                          </div>
+                          <div class="text-end">
+                            <span class="text-3xs font-mono d-block fw-bold">$218.40</span>
+                            <span class="text-success" style="font-size:0.55rem">+6.10%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Spark Mini Chart SVG -->
+                      <div class="text-start mb-3">
+                        <span class="text-3xs text-muted font-mono d-block mb-1.5">BTC TREND 1H</span>
+                        <div style="height: 55px; background: rgba(255,255,255,0.02); border-radius: var(--radius-xs); padding: 0.25rem;">
+                          <svg class="w-100 h-100" viewBox="0 0 100 40" fill="none">
+                            <path d="M0 35 L10 32 L20 30 L30 18 L40 22 L50 8 L60 14 L70 5 L80 12 L90 2 L100 0" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <!-- Recent Trades Inside Phone -->
+                      <div class="text-start">
+                        <span class="text-3xs text-muted font-mono d-block mb-1">TRANSACTION LOG</span>
+                        <div class="d-flex justify-content-between text-3xs font-mono" style="font-size:0.55rem; color:var(--text-secondary)">
+                          <span>Swap USDT ➔ BTC</span>
+                          <span class="text-success fw-bold">Success</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-3xs font-mono" style="font-size:0.55rem; color:var(--text-secondary)">
+                          <span>Deposit VISA</span>
+                          <span class="text-success fw-bold">Success</span>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Product Content, Buttons, QR Code -->
+              <div class="col-lg-7 order-lg-2 order-1 text-start" data-aos="fade-left">
+                <div class="section-subtitle-premium">Mobile Terminals</div>
+                <h2 class="section-title-premium text-primary">CyberVault Mobile Professional Desk</h2>
+                <p class="text-sm text-secondary mb-4">
+                  Experience unmitigated access to high-depth liquidity pools, real-time alert modules, and fast trade clearing, fully engineered for portable touchscreen devices.
+                </p>
+
+                <!-- Features list -->
+                <div class="row g-4 mb-5">
+                  <div class="col-sm-6">
+                    <div class="d-flex align-items-start gap-2.5">
+                      <div class="feature-tick-icon text-primary"><i class="bi bi-phone"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-1 text-xs">Instant Asset Swaps</h6>
+                        <p class="text-3xs text-secondary mb-0">Bridge assets instantly across multiple chains on the move.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="d-flex align-items-start gap-2.5">
+                      <div class="feature-tick-icon text-primary"><i class="bi bi-bell"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-1 text-xs">Push Price Alerts</h6>
+                        <p class="text-3xs text-secondary mb-0">Configure instant mobile signals for target trend lines.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="d-flex align-items-start gap-2.5">
+                      <div class="feature-tick-icon text-primary"><i class="bi bi-fingerprint"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-1 text-xs">Biometric Security Protection</h6>
+                        <p class="text-3xs text-secondary mb-0">Verify swaps and log-ins using TouchID or FaceID blocks.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="d-flex align-items-start gap-2.5">
+                      <div class="feature-tick-icon text-primary"><i class="bi bi-bar-chart"></i></div>
+                      <div>
+                        <h6 class="fw-bold mb-1 text-xs">Full-Featured Charting</h6>
+                        <p class="text-3xs text-secondary mb-0">Track real-time depth levels and order charts via WebSockets.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- QR & Download Buttons Panel -->
+                <div class="d-flex flex-wrap align-items-center gap-4 border-top border-light pt-4">
+                  <div class="qr-code-placeholder flex-shrink-0" data-tooltip="Scan to download Android/iOS App Instantly">
+                    <svg width="84" height="84" viewBox="0 0 100 100" fill="none">
+                      <!-- Stylized premium QR mock with logo in center -->
+                      <rect width="100" height="100" fill="#090a0f" rx="10"/>
+                      <!-- Corners -->
+                      <rect x="10" y="10" width="20" height="20" stroke="var(--color-primary)" stroke-width="4" fill="none"/>
+                      <rect x="70" y="10" width="20" height="20" stroke="var(--color-primary)" stroke-width="4" fill="none"/>
+                      <rect x="10" y="70" width="20" height="20" stroke="var(--color-primary)" stroke-width="4" fill="none"/>
+                      <!-- Center logo dot -->
+                      <circle cx="50" cy="50" r="12" fill="var(--color-primary)"/>
+                      <path d="M47 50 L53 50 M50 47 L50 53" stroke="#000000" stroke-width="2"/>
+                      <!-- Random QR patterns -->
+                      <rect x="40" y="15" width="8" height="8" fill="var(--color-primary)" opacity="0.8"/>
+                      <rect x="52" y="15" width="12" height="6" fill="var(--color-primary)" opacity="0.6"/>
+                      <rect x="15" y="40" width="8" height="12" fill="var(--color-primary)" opacity="0.7"/>
+                      <rect x="75" y="40" width="10" height="8" fill="var(--color-primary)" opacity="0.85"/>
+                      <rect x="40" y="75" width="16" height="8" fill="var(--color-primary)" opacity="0.65"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="d-block text-2xs text-secondary mb-2 fw-bold text-uppercase tracking-wider">Download CyberVault Console</span>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="/pages/exchange.html" class="btn-premium btn-premium-primary text-3xs font-bold py-2 px-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-apple text-sm"></i>
+                        <span class="text-start">
+                          <span class="d-block text-4xs text-secondary" style="font-size:0.5rem">Download on the</span>
+                          <span class="d-block fw-bold">App Store</span>
+                        </span>
+                      </a>
+                      <a href="/pages/exchange.html" class="btn-premium btn-premium-secondary text-3xs font-bold py-2 px-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-play-btn-fill text-sm text-primary"></i>
+                        <span class="text-start">
+                          <span class="d-block text-4xs text-secondary" style="font-size:0.5rem">Get it on</span>
+                          <span class="d-block fw-bold">Google Play</span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 14: Testimonials
+             ========================================== -->
+        <div class="testimonials-section" id="testimonials">
+          <div class="container px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row align-items-center mb-5" data-aos="fade-up">
+              <div class="col-lg-6 text-start">
+                <div class="section-subtitle-premium">Customer Voice</div>
+                <h2 class="section-title-premium text-primary">Reviews From Pro Traders</h2>
+                <p class="text-sm text-secondary mb-0">Discover reviews from enterprise liquidity providers and daily retail traders clearing allocations inside our vaults.</p>
+              </div>
+            </div>
+
+            <!-- Testimonials Track Wrapper -->
+            <div class="testimonials-carousel-wrapper">
+              <div class="testimonials-track" id="testimonials-track">
+                
+                <!-- Review 1 -->
+                <div class="testimonial-card-premium">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-2.5">
+                      <div class="testimonial-user-avatar">AM</div>
+                      <div>
+                        <h6 class="fw-bold mb-0.5 text-xs">Alexander Mercer</h6>
+                        <span class="verified-badge"><i class="bi bi-patch-check-fill text-xs"></i> Verified Trader</span>
+                      </div>
+                    </div>
+                    <span class="text-3xs text-secondary font-mono">United Kingdom</span>
+                  </div>
+                  <div class="d-flex gap-1 mb-3 text-primary text-xs">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="text-xs text-secondary mb-0">
+                    "The matching speed of CyberVault is absolute. I operate large-scale derivative structures with 100x options and have never experienced order mismatch or delay. Absolutely premium design and support desk."
+                  </p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="testimonial-card-premium">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-2.5">
+                      <div class="testimonial-user-avatar text-success">ST</div>
+                      <div>
+                        <h6 class="fw-bold mb-0.5 text-xs">Sophia Tanaka</h6>
+                        <span class="verified-badge"><i class="bi bi-patch-check-fill text-xs"></i> Verified Trader</span>
+                      </div>
+                    </div>
+                    <span class="text-3xs text-secondary font-mono">Japan</span>
+                  </div>
+                  <div class="d-flex gap-1 mb-3 text-primary text-xs">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="text-xs text-secondary mb-0">
+                    "Very clean light and dark transitions. As a visual engineer, I highly respect the typographic pairings and subtle glassmorphic elements. Verification was resolved in 30 seconds."
+                  </p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="testimonial-card-premium">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-2.5">
+                      <div class="testimonial-user-avatar text-info">MK</div>
+                      <div>
+                        <h6 class="fw-bold mb-0.5 text-xs">Marcus Kovac</h6>
+                        <span class="verified-badge"><i class="bi bi-patch-check-fill text-xs"></i> Verified Trader</span>
+                      </div>
+                    </div>
+                    <span class="text-3xs text-secondary font-mono">Germany</span>
+                  </div>
+                  <div class="d-flex gap-1 mb-3 text-primary text-xs">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="text-xs text-secondary mb-0">
+                    "Securing resources inside their air-gapped cold storage vaults provides deep peace of mind. CyberVault is by far the most fortified terminal in the current crypto environment."
+                  </p>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="testimonial-card-premium">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-2.5">
+                      <div class="testimonial-user-avatar text-warning">EL</div>
+                      <div>
+                        <h6 class="fw-bold mb-0.5 text-xs">Elena Laurent</h6>
+                        <span class="verified-badge"><i class="bi bi-patch-check-fill text-xs"></i> Verified Trader</span>
+                      </div>
+                    </div>
+                    <span class="text-3xs text-secondary font-mono">France</span>
+                  </div>
+                  <div class="d-flex gap-1 mb-3 text-primary text-xs">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="text-xs text-secondary mb-0">
+                    "I am utilizing their passive earn schedules to accumulate yields on stablecoins. The audit curves are extremely clear and fully transparent. Instant deposits and withdrawals."
+                  </p>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="testimonial-card-premium">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-2.5">
+                      <div class="testimonial-user-avatar text-danger">CH</div>
+                      <div>
+                        <h6 class="fw-bold mb-0.5 text-xs">Chen Wei</h6>
+                        <span class="verified-badge"><i class="bi bi-patch-check-fill text-xs"></i> Verified Trader</span>
+                      </div>
+                    </div>
+                    <span class="text-3xs text-secondary font-mono">Singapore</span>
+                  </div>
+                  <div class="d-flex gap-1 mb-3 text-primary text-xs">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                  </div>
+                  <p class="text-xs text-secondary mb-0">
+                    "The API trading integration operates perfectly. Our automated quantitative algorithms run seamlessly with the fast order matching engine. Platform latency is incredibly low."
+                  </p>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="testimonial-card-premium">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center gap-2.5">
+                      <div class="testimonial-user-avatar">DR</div>
+                      <div>
+                        <h6 class="fw-bold mb-0.5 text-xs">Daniel Ramirez</h6>
+                        <span class="verified-badge"><i class="bi bi-patch-check-fill text-xs"></i> Verified Trader</span>
+                      </div>
+                    </div>
+                    <span class="text-3xs text-secondary font-mono">United States</span>
+                  </div>
+                  <div class="d-flex gap-1 mb-3 text-primary text-xs">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="text-xs text-secondary mb-0">
+                    "CyberVault support desk concierges are exceptional. Any deposit query is resolved immediately. Highly recommended for both professional desks and beginning traders."
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Carousel dot indicators -->
+            <div class="testimonials-controls">
+              <button class="carousel-dot active" data-slide="0"></button>
+              <button class="carousel-dot" data-slide="1"></button>
+              <button class="carousel-dot" data-slide="2"></button>
+              <button class="carousel-dot" data-slide="3"></button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 15: Trusted Partners
+             ========================================== -->
+        <div class="partners-section" id="partners">
+          <div class="container-fluid px-md-5">
+            <div class="marquee-mask">
+              <div class="marquee-track-infinite">
+                
+                <!-- Partner Cards -->
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-shield-check text-success"></i> CertiK</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-stripe text-primary"></i> Stripe</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-currency-exchange text-info"></i> Ethereum</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-lock-fill text-warning"></i> Fireblocks</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-layers-half text-danger"></i> Polygon</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-wallet2 text-success"></i> Ledger</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-credit-card text-primary"></i> Visa</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-box-seam-fill text-info"></i> Coinbase</div>
+                </div>
+
+                <!-- Duplicate for Infinite Scrolling Loop -->
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-shield-check text-success"></i> CertiK</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-stripe text-primary"></i> Stripe</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-currency-exchange text-info"></i> Ethereum</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-lock-fill text-warning"></i> Fireblocks</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-layers-half text-danger"></i> Polygon</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-wallet2 text-success"></i> Ledger</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-credit-card text-primary"></i> Visa</div>
+                </div>
+                <div class="partner-logo-card">
+                  <div class="partner-logo-text"><i class="bi bi-box-seam-fill text-info"></i> Coinbase</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 16: Latest Crypto News
+             ========================================== -->
+        <div class="news-section-premium" id="news">
+          <div class="container px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row align-items-center mb-5" data-aos="fade-up">
+              <div class="col-lg-6 text-start">
+                <div class="section-subtitle-premium">Ecosystem Insights</div>
+                <h2 class="section-title-premium text-primary">Latest Markets News</h2>
+                <p class="text-sm text-secondary mb-0">Receive machine-learning computed trends, corporate updates, and cryptocurrency technical breakdowns.</p>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Card 1 -->
+              <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="news-card-premium">
+                  <div class="news-card-image-box">
+                    <span class="news-card-category">Markets</span>
+                    <div class="news-card-graphics">
+                      <svg class="w-100 h-100" viewBox="0 0 100 100">
+                        <defs>
+                          <linearGradient id="newsGrad1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#F0B90B" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" fill="url(#newsGrad1)"/>
+                        <circle cx="50" cy="50" r="25" stroke="var(--color-primary)" stroke-width="1" fill="none" opacity="0.3"/>
+                        <path d="M10 80 Q 30 40, 50 60 T 90 20" stroke="var(--color-primary)" stroke-width="2" fill="none"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="news-card-body text-start">
+                    <div class="news-card-meta">
+                      <span><i class="bi bi-calendar3"></i> July 4, 2026</span>
+                      <span><i class="bi bi-clock"></i> 4 min read</span>
+                    </div>
+                    <h5 class="news-card-title">Bitcoin Network Breaks All-Time Difficulty Highs</h5>
+                    <p class="text-xs text-secondary mb-4">
+                      The Bitcoin mining network complexity surged 8.4% this cycle, indicating stronger decentralization and deep hardware commitments global-wide.
+                    </p>
+                    <a href="/pages/news-details.html" class="btn-premium btn-premium-secondary py-2 px-3 text-3xs font-bold align-self-start">
+                      Read More <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="news-card-premium">
+                  <div class="news-card-image-box">
+                    <span class="news-card-category" style="background:#00FFC2; color:#090a0f">Security</span>
+                    <div class="news-card-graphics">
+                      <svg class="w-100 h-100" viewBox="0 0 100 100">
+                        <defs>
+                          <linearGradient id="newsGrad2" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00FFC2" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" fill="url(#newsGrad2)"/>
+                        <path d="M50 20 L80 35 L80 65 L50 85 L20 65 L20 35 Z" stroke="#00FFC2" stroke-width="1.5" fill="none"/>
+                        <circle cx="50" cy="50" r="10" fill="#00FFC2" opacity="0.3"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="news-card-body text-start">
+                    <div class="news-card-meta">
+                      <span><i class="bi bi-calendar3"></i> July 2, 2026</span>
+                      <span><i class="bi bi-clock"></i> 5 min read</span>
+                    </div>
+                    <h5 class="news-card-title">Unlocking Post-Quantum Cryptography in Cold Vaults</h5>
+                    <p class="text-xs text-secondary mb-4">
+                      Discover how CyberVault engineers are evaluating advanced quantum-resistant signature blocks to secure cold-storage assets against quantum computers.
+                    </p>
+                    <a href="/pages/news-details.html" class="btn-premium btn-premium-secondary py-2 px-3 text-3xs font-bold align-self-start">
+                      Read More <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="col-lg-4 d-md-none d-lg-block" data-aos="fade-up" data-aos-delay="150">
+                <div class="news-card-premium">
+                  <div class="news-card-image-box">
+                    <span class="news-card-category" style="background:#8C8CFF; color:#ffffff">Ecosystem</span>
+                    <div class="news-card-graphics">
+                      <svg class="w-100 h-100" viewBox="0 0 100 100">
+                        <defs>
+                          <linearGradient id="newsGrad3" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#8C8CFF" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" fill="url(#newsGrad3)"/>
+                        <circle cx="35" cy="50" r="12" stroke="#8C8CFF" stroke-width="1"/>
+                        <circle cx="65" cy="50" r="12" stroke="#8C8CFF" stroke-width="1"/>
+                        <path d="M47 50 L53 50" stroke="#8C8CFF" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="news-card-body text-start">
+                    <div class="news-card-meta">
+                      <span><i class="bi bi-calendar3"></i> June 28, 2026</span>
+                      <span><i class="bi bi-clock"></i> 3 min read</span>
+                    </div>
+                    <h5 class="news-card-title">CyberVault Integrates Layer-3 Cross-Chain Swaps</h5>
+                    <p class="text-xs text-secondary mb-4">
+                      We have deployed Layer-3 liquidity routers enabling users to swap assets across Ethereum, Polygon, and Solana with microsecond resolution.
+                    </p>
+                    <a href="/pages/news-details.html" class="btn-premium btn-premium-secondary py-2 px-3 text-3xs font-bold align-self-start">
+                      Read More <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 17: Frequently Asked Questions
+             ========================================== -->
+        <div class="faq-section-premium" id="faq">
+          <div class="container px-md-5">
+            
+            <!-- Section Header -->
+            <div class="row mb-5" data-aos="fade-up">
+              <div class="col-12 text-center">
+                <div class="section-subtitle-premium mx-auto">Support Central</div>
+                <h2 class="section-title-premium text-primary">Frequently Asked Questions</h2>
+                <p class="text-sm text-secondary mx-auto max-w-xl">
+                  Troubleshoot common account setup parameters, identity checks, and security settings instantly.
+                </p>
+              </div>
+            </div>
+
+            <!-- Custom FAQ Accordion -->
+            <div class="faq-accordion-custom">
+              
+              <!-- Question 1 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="50">
+                <button class="faq-card-header-btn">
+                  <span>What is CyberVault and how does it secure assets?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    CyberVault is an ultra-modern, high-speed multi-asset cryptocurrency trading terminal. We secure 98% of all digital assets inside deep-offline, air-gapped cold-storage vaults protected by multi-signature thresholds. The remainder is guarded by hardware-grade HSM systems.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="100">
+                <button class="faq-card-header-btn">
+                  <span>How do I complete the Identity Verification (KYC) process?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    Identity Verification is entirely automated. Go to your Profile settings, upload a government-vetted ID, and run the real-time biometric FaceID scanner. Most accounts are validated instantly within 30 seconds.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 3 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="150">
+                <button class="faq-card-header-btn">
+                  <span>What are the deposit and withdrawal limits?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    Deposit limits are infinite. Withdrawal limits depend on your identity clearance tiers: Level 1 supports up to $50,000 daily, while verified Level 2 accounts support up to $2,000,000 daily.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 4 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="200">
+                <button class="faq-card-header-btn">
+                  <span>Are my funds insured in cold storage?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    Yes, CyberVault holds comprehensive corporate fidelity insurance coverages valued up to $250,000,000, protecting our cold-storage allocations against structural system issues or physical vault intrusion.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 5 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="250">
+                <button class="faq-card-header-btn">
+                  <span>What trading fees does CyberVault charge?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    We offer standard maker/taker fees starting at 0.1%. Accounts holding our native security tokens qualify for premium discounts, dropping overall costs to 0.02% for high-volume traders.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 6 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="300">
+                <button class="faq-card-header-btn">
+                  <span>How can I set up 2FA (Two-Factor Authentication)?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    To activate 2FA, navigate to Security under your Profile, scan the provided secret QR code using Google Authenticator, Authy, or physical YubiKeys, and input the transient validation code to lock your configuration.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 7 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="350">
+                <button class="faq-card-header-btn">
+                  <span>Does CyberVault support automated API trading?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    Yes, we offer low-latency WebSocket and REST APIs. Generate secure, IP-restricted API keys in your Developer Console to route automated quantitative strategies directly into our high-speed order matching engine.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 8 -->
+              <div class="faq-card-item" data-aos="fade-up" data-aos-delay="400">
+                <button class="faq-card-header-btn">
+                  <span>Can I trade with leverage on the platform?</span>
+                  <i class="bi bi-chevron-down faq-icon-chevron"></i>
+                </button>
+                <div class="faq-card-body-wrapper">
+                  <div class="faq-card-body-inner">
+                    Yes. Qualified accounts can trade spot assets with up to 10x leverage, and perpetual options/derivatives with up to 100x leverage margins directly from the custom margin desk.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 18: Newsletter
+             ========================================== -->
+        <div class="newsletter-section-premium" id="newsletter">
+          <div class="container px-md-5">
+            <div class="newsletter-box-card text-center" data-aos="fade-up">
+              <!-- Glow Orbs -->
+              <div class="newsletter-glow-orb-1"></div>
+              <div class="newsletter-glow-orb-2"></div>
+
+              <div class="section-subtitle-premium mx-auto">Get Updated</div>
+              <h2 class="fw-bold text-primary mb-3">Join the CyberVault Newsletter</h2>
+              <p class="text-sm text-secondary mx-auto max-w-lg mb-4">
+                Subscribe to get daily spot trade signals, predictive trend alerts, and professional crypto markets analysis delivered straight to your terminal inbox.
+              </p>
+
+              <!-- Form -->
+              <form class="newsletter-form-container" onsubmit="event.preventDefault(); alert('Successfully joined the CyberVault Newsletter!');">
+                <input type="email" class="newsletter-input-field" placeholder="Enter your business email" required>
+                <button type="submit" class="btn-premium btn-premium-primary py-2.5 px-4 font-bold text-xs" style="white-space:nowrap;">
+                  Subscribe <i class="bi bi-send-fill ms-1.5"></i>
+                </button>
+              </form>
+
+              <span class="d-block text-4xs text-secondary mt-3">
+                <i class="bi bi-shield-lock-fill text-3xs me-1"></i> We respect your privacy. All email payloads are AES-256 encrypted and never shared.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 19: Final Call To Action
+             ========================================== -->
+        <div class="final-cta-section-premium" id="final-cta">
+          <!-- Background Gradients -->
+          <div class="final-cta-gradient-bg"></div>
+          <div class="final-cta-glow-blur"></div>
+
+          <!-- Parallax Floating Coins -->
+          <div class="floating-app-coin coin-cta-btc parallax-layer" data-depth="0.04" data-tooltip="Bitcoin Core Index"><i class="bi bi-currency-bitcoin"></i></div>
+          <div class="floating-app-coin coin-cta-eth parallax-layer" data-depth="0.02" data-tooltip="Ethereum Network"><i class="bi bi-currency-exchange"></i></div>
+          <div class="floating-app-coin coin-cta-sol parallax-layer" data-depth="0.03" data-tooltip="Solana Speed Hub"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div class="floating-app-coin coin-cta-usdt parallax-layer" data-depth="0.05" data-tooltip="Tether Vault"><i class="bi bi-shield-fill-check"></i></div>
+
+          <div class="container px-md-5 text-center position-relative" style="z-index: 5;">
+            <div class="row justify-content-center" data-aos="zoom-in">
+              <div class="col-lg-8">
+                <div class="section-subtitle-premium mx-auto">Instant Onboarding</div>
+                <h1 class="display-5 fw-bold text-primary mb-3">Unchain Your Financial Potential</h1>
+                <p class="text-sm text-secondary mx-auto max-w-xl mb-5">
+                  Secure your resources inside our audited cold-storage vaults, trade spot currencies, and options with microsecond latencies today.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                  <a href="/pages/exchange.html" class="btn-premium btn-premium-primary py-3 px-5 text-xs font-bold">
+                    Create Free Account <i class="bi bi-person-plus-fill ms-2"></i>
+                  </a>
+                  <a href="/pages/exchange.html" class="btn-premium btn-premium-secondary py-3 px-5 text-xs font-bold">
+                    Start Trading <i class="bi bi-graph-up-arrow ms-2"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <!-- --- Global Footer --- -->
+    <footer class="main-footer" id="ui-footer">
+      <div class="container px-md-5">
+        <div class="row g-4 justify-content-between mb-5">
+          
+          <div class="col-lg-3">
+            <a href="/index.html" class="brand-logo mb-3">
+              <i class="bi bi-cpu-fill"></i>
+              <span>CYBERVAULT</span>
+            </a>
+            <p class="text-xs text-secondary mb-4">
+              A premium foundation framework designed specifically for creating ultra-modern cryptocurrency exchanging platforms. Impeccable dark mode, glass widgets, and smooth micro-interactions.
+            </p>
+            <div class="d-flex gap-2.5 mb-4">
+              <a href="https://twitter.com" class="footer-social-link" target="_blank"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://telegram.org" class="footer-social-link" target="_blank"><i class="bi bi-telegram"></i></a>
+              <a href="https://discord.com" class="footer-social-link" target="_blank"><i class="bi bi-discord"></i></a>
+              <a href="https://github.com" class="footer-social-link" target="_blank"><i class="bi bi-github"></i></a>
+            </div>
+            
+            <!-- Language and Currency Selectors side by side -->
+            <div class="d-flex gap-2">
+              <select class="form-select footer-select-box" aria-label="Language Selector">
+                <option value="en" selected>English (US)</option>
+                <option value="es">Español</option>
+                <option value="ja">日本語</option>
+                <option value="de">Deutsch</option>
+              </select>
+              <select class="form-select footer-select-box" aria-label="Currency Selector">
+                <option value="usd" selected>USD ($)</option>
+                <option value="eur">EUR (€)</option>
+                <option value="jpy">JPY (¥)</option>
+                <option value="gbp">GBP (£)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-2 col-6">
+            <h6 class="fw-bold text-xs text-uppercase text-muted mb-3">Products</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 text-xs text-secondary">
+              <li><a href="/pages/exchange.html" class="hover-primary">Spot Desk</a></li>
+              <li><a href="/pages/markets.html" class="hover-primary">Leverage Futures</a></li>
+              <li><a href="/pages/staking.html" class="hover-primary">Passive Earn</a></li>
+              <li><a href="/pages/launchpad.html" class="hover-primary">Launchpad</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-2 col-6">
+            <h6 class="fw-bold text-xs text-uppercase text-muted mb-3">Company</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 text-xs text-secondary">
+              <li><a href="/pages/about.html" class="hover-primary">About Us</a></li>
+              <li><a href="/pages/pricing.html" class="hover-primary">Fee Schedules</a></li>
+              <li><a href="/pages/careers.html" class="hover-primary">Careers Hub</a></li>
+              <li><a href="/pages/press.html" class="hover-primary">Press Kit</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-2 col-6">
+            <h6 class="fw-bold text-xs text-uppercase text-muted mb-3">Support</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 text-xs text-secondary">
+              <li><a href="/pages/contact.html" class="hover-primary">Support Desk</a></li>
+              <li><a href="/pages/api-docs.html" class="hover-primary">API Documents</a></li>
+              <li><a href="/pages/status.html" class="hover-primary">System Status</a></li>
+              <li><a href="/pages/security.html" class="hover-primary">Security Audit</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-2 col-6">
+            <h6 class="fw-bold text-xs text-uppercase text-muted mb-3">Legal</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 text-xs text-secondary">
+              <li><a href="/pages/privacy.html" class="hover-primary">Privacy Policy</a></li>
+              <li><a href="/pages/terms.html" class="hover-primary">Terms of Use</a></li>
+              <li><a href="/pages/cookies.html" class="hover-primary">Cookie Policy</a></li>
+              <li><a href="/pages/risk.html" class="hover-primary">Risk Disclosure</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="row border-top border-light pt-4">
+          <div class="col-md-6 text-xs text-secondary">
+            <p class="mb-0">© 2026 CYBERVAULT. Engineered with absolute visual and code precision.</p>
+          </div>
+          <div class="col-md-6 text-md-end text-xs text-secondary mt-2 mt-md-0">
+            <a href="/pages/privacy.html" class="me-3 hover-primary">Privacy Policy</a>
+            <a href="/pages/terms.html" class="hover-primary">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- --- Back to Top Button --- -->
+    <button id="back-to-top" id="ui-back-to-top">
+      <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap 5 Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Library JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- Custom Application JS -->
+    <script type="module" src="/assets/js/main.js"></script>
+  </body>
+</html>

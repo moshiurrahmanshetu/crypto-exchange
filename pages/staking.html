@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Earn & Staking Pools - CyberVault Crypto Exchange</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- AOS Library CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link href="/assets/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Page Loader Screen -->
+    <div id="app-loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">CYBERVAULT</div>
+    </div>
+
+    <!-- Global Header -->
+    <header class="main-header" id="ui-header">
+      <!-- TOP HEADER (Height 42px) -->
+      <div class="top-header-row d-none d-lg-flex">
+        <div class="container-fluid px-md-5">
+          <div class="d-flex align-items-center justify-content-end gap-3 w-100">
+            
+            <!-- Search Icon -->
+            <button class="theme-toggle-btn search-trigger-btn" id="header-search-btn" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;" data-tooltip="Search ecosystem">
+              <i class="bi bi-search" style="font-size: 0.85rem;"></i>
+            </button>
+
+            <!-- Language Selector -->
+            <div class="dropdown-trigger">
+              <button class="theme-toggle-btn dropdown-toggle-custom d-flex align-items-center gap-1 px-2" id="header-lang-btn" style="height: 32px; font-size: 0.75rem; font-weight: 700;">
+                <i class="bi bi-translate" style="font-size: 0.85rem;"></i>
+                <span>EN</span>
+              </button>
+              <div class="dropdown-menu-custom glass-card p-2" id="lang-dropdown" style="width: 120px;">
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Language Selected', 'Display language set to English.', 'bi-translate', 'bg-success')">
+                  English
+                </a>
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Sprache Geändert', 'Anzeigesprache auf Deutsch eingestellt.', 'bi-translate', 'bg-success')">
+                  Deutsch
+                </a>
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Idioma Seleccionado', 'Idioma cambiado a Español.', 'bi-translate', 'bg-success')">
+                  Español
+                </a>
+                <a href="javascript:void(0)" class="d-flex align-items-center gap-2 py-1 px-2 text-xs text-secondary hover-primary text-decoration-none" onclick="showToast('Langue Changée', 'Langue d\'affichage définie sur Français.', 'bi-translate', 'bg-success')">
+                  Français
+                </a>
+              </div>
+            </div>
+
+            <!-- Notifications Dropdown -->
+            <div class="dropdown-trigger">
+              <button class="theme-toggle-btn dropdown-toggle-custom position-relative" id="header-notify-btn" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-bell" style="font-size: 0.85rem;"></i>
+                <span class="badge-notify" style="top: 2px; right: 2px; width: 14px; height: 14px; font-size: 0.65rem;">3</span>
+              </button>
+              <div class="dropdown-menu-custom glass-card p-3" id="notify-dropdown" style="top: 100%; width: 280px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="mb-0 fw-bold">Notifications</h6>
+                  <span class="text-xs text-primary" style="cursor: pointer;">Mark all read</span>
+                </div>
+                <div class="d-flex gap-2 mb-2 pb-2 border-bottom border-light">
+                  <div class="text-success"><i class="bi bi-check-circle-fill"></i></div>
+                  <div>
+                    <p class="mb-0 text-xs fw-bold text-primary">Login detected from Tokyo</p>
+                    <p class="mb-0 text-2xs text-muted">IP: 102.32.1.9 • 2m ago</p>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 mb-2 pb-2 border-bottom border-light">
+                  <div class="text-info"><i class="bi bi-info-circle-fill"></i></div>
+                  <div>
+                    <p class="mb-0 text-xs fw-bold text-primary">System update scheduled</p>
+                    <p class="mb-0 text-2xs text-muted">Maintenance at 04:00 UTC</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User profile dropdown -->
+            <div class="dropdown-trigger">
+              <button class="theme-toggle-btn dropdown-toggle-custom" id="header-profile-btn" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                <i class="bi bi-person-circle" style="font-size: 0.95rem;"></i>
+              </button>
+              <div class="dropdown-menu-custom glass-card p-3" id="profile-dropdown" style="width: 240px; top: 100%;">
+                <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom border-light">
+                  <div class="avatar-circle header-avatar-preview" style="width: 36px; height: 36px; border-radius: 50%; background: var(--grad-primary); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 0.8rem;">
+                    JD
+                  </div>
+                  <div>
+                    <h6 class="mb-0 text-sm fw-bold header-name-preview">John Doe</h6>
+                    <p class="mb-0 text-xs text-muted">Verified User</p>
+                  </div>
+                </div>
+                <a href="/pages/profile.html" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-person"></i> My Profile
+                </a>
+                <a href="/pages/settings.html" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-gear"></i> Account Settings
+                </a>
+                <a href="/pages/settings.html?tab=security" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-shield-lock"></i> Security
+                </a>
+                <a href="/pages/settings.html?tab=notifications" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-bell"></i> Notifications
+                </a>
+                <a href="/pages/contact.html" class="d-flex align-items-center gap-2 py-2 text-sm text-secondary hover-primary text-decoration-none">
+                  <i class="bi bi-question-circle"></i> Help Center
+                </a>
+                <a href="/pages/login.html" class="d-flex align-items-center gap-2 py-2 mt-2 pt-2 border-top border-light text-sm text-danger hover-danger text-decoration-none">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+              </div>
+            </div>
+
+            <!-- Theme switcher -->
+            <button class="theme-toggle-btn" id="theme-toggle-btn-header" style="height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;">
+              <i class="bi bi-sun-fill" style="font-size: 0.85rem;"></i>
+              <i class="bi bi-moon-fill" style="font-size: 0.85rem;"></i>
+            </button>
+
+          </div>
+        </div>
+      </div>
+      
+      <!-- MAIN HEADER (Height 72px) -->
+      <div class="main-header-row">
+        <div class="container-fluid px-md-5">
+          <div class="d-flex align-items-center justify-content-between w-100">
+            
+            <!-- Logo -->
+            <a href="/index.html" class="brand-logo" id="logo-link">
+              <i class="bi bi-cpu-fill"></i>
+              <span>CYBERVAULT</span>
+            </a>
+
+            <!-- Main Navigation (Desktop) -->
+            <div class="d-none d-lg-block">
+              <nav class="d-flex align-items-center gap-2">
+                <a href="/index.html" class="nav-link-custom" id="nav-home">Home</a>
+                
+                <!-- Mega Menu Link -->
+                <div class="mega-menu-trigger">
+                  <a href="#" class="nav-link-custom" id="nav-markets-mega">
+                    Markets <i class="bi bi-chevron-down ms-1 text-xs"></i>
+                  </a>
+                  <!-- Mega Dropdown -->
+                  <div class="mega-dropdown-custom glass-card" id="markets-mega-menu">
+                    <div class="row">
+                      <div class="col-6">
+                        <div class="mega-menu-col-title">Spot Trading</div>
+                        <a href="/pages/exchange.html" class="mega-menu-item">
+                          <div class="mega-menu-icon"><i class="bi bi-currency-bitcoin"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">BTC / USDT</div>
+                            <p class="mb-0 text-xs text-muted">Core market trading desk</p>
+                          </div>
+                        </a>
+                        <a href="/pages/exchange.html" class="mega-menu-item mt-2">
+                          <div class="mega-menu-icon"><i class="bi bi-currency-exchange"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">ETH / USDT</div>
+                            <p class="mb-0 text-xs text-muted">Ethereum spot ecosystem</p>
+                          </div>
+                        </a>
+                      </div>
+                      <div class="col-6">
+                        <div class="mega-menu-col-title">Derivative desk</div>
+                        <a href="/pages/markets.html" class="mega-menu-item">
+                          <div class="mega-menu-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">Perpetual Futures</div>
+                            <p class="mb-0 text-xs text-muted">Trade with up to 100x leverage</p>
+                          </div>
+                        </a>
+                        <a href="/pages/markets.html" class="mega-menu-item mt-2">
+                          <div class="mega-menu-icon"><i class="bi bi-shield-check"></i></div>
+                          <div>
+                            <div class="fw-bold text-sm">Options Vault</div>
+                            <p class="mb-0 text-xs text-muted">Structured options strategies</p>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <a href="/pages/exchange.html" class="nav-link-custom" id="nav-exchange">Exchange</a>
+                <a href="/pages/dashboard.html" class="nav-link-custom" id="nav-dashboard">Dashboard</a>
+                <a href="/pages/staking.html" class="nav-link-custom active" id="nav-staking">Earn / Staking</a>
+                <a href="/pages/launchpad.html" class="nav-link-custom">Launchpad</a>
+                <a href="/pages/pricing.html" class="nav-link-custom">Pricing</a>
+              </nav>
+            </div>
+
+            <!-- Login, Register & Mobile Menu Toggle -->
+            <div class="d-flex align-items-center gap-3">
+              
+              <!-- Join / CTA Buttons (Desktop) -->
+              <div class="d-none d-sm-flex align-items-center gap-2">
+                <a href="/pages/login.html" class="btn-premium btn-premium-outline px-3 py-2 text-xs" id="header-login-btn">Log In</a>
+                <a href="/pages/register.html" class="btn-premium btn-premium-primary px-3 py-2 text-xs" id="header-register-btn">Register</a>
+              </div>
+
+              <!-- Mobile controls (Theme, Notifications, Profile, Search, Hamburger) visible only below d-lg-none -->
+              <div class="d-flex d-lg-none align-items-center gap-2">
+                
+                <!-- Search Icon -->
+                <button class="theme-toggle-btn search-trigger-btn" id="header-search-btn-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                  <i class="bi bi-search" style="font-size: 0.95rem;"></i>
+                </button>
+
+                <!-- Notifications Dropdown -->
+                <div class="dropdown-trigger">
+                  <button class="theme-toggle-btn dropdown-toggle-custom position-relative" id="header-notify-btn-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-bell" style="font-size: 0.95rem;"></i>
+                    <span class="badge-notify">3</span>
+                  </button>
+                  <div class="dropdown-menu-custom glass-card p-3" id="notify-dropdown-mobile" style="top: 100%; right: 0; width: 280px;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <h6 class="mb-0 fw-bold text-xs">Notifications</h6>
+                      <span class="text-3xs text-primary" style="cursor: pointer;">Mark all read</span>
+                    </div>
+                    <div class="d-flex gap-2 mb-2 pb-2 border-bottom border-light">
+                      <div class="text-success"><i class="bi bi-check-circle-fill"></i></div>
+                      <div>
+                        <p class="mb-0 text-3xs fw-bold text-primary">Login detected from Tokyo</p>
+                        <p class="mb-0 text-4xs text-muted">IP: 102.32.1.9 • 2m ago</p>
+                      </div>
+                    </div>
+                    <div class="d-flex gap-2 pb-2">
+                      <div class="text-info"><i class="bi bi-info-circle-fill"></i></div>
+                      <div>
+                        <p class="mb-0 text-3xs fw-bold text-primary">System scheduled maintenance</p>
+                        <p class="mb-0 text-4xs text-muted">04:00 UTC</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- User profile dropdown -->
+                <div class="dropdown-trigger">
+                  <button class="theme-toggle-btn dropdown-toggle-custom" id="header-profile-btn-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                    <i class="bi bi-person-circle" style="font-size: 1.05rem;"></i>
+                  </button>
+                  <div class="dropdown-menu-custom glass-card p-3" id="profile-dropdown-mobile" style="width: 220px; top: 100%; right: 0;">
+                    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-light">
+                      <div class="avatar-circle header-avatar-preview" style="width: 32px; height: 32px; border-radius: 50%; background: var(--grad-primary); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 0.75rem;">
+                        JD
+                      </div>
+                      <div>
+                        <h6 class="mb-0 text-xs fw-bold header-name-preview">John Doe</h6>
+                        <p class="mb-0 text-4xs text-muted">Verified User</p>
+                      </div>
+                    </div>
+                    <a href="/pages/profile.html" class="d-flex align-items-center gap-2 py-1 text-xs text-secondary hover-primary text-decoration-none">
+                      <i class="bi bi-person"></i> My Profile
+                    </a>
+                    <a href="/pages/settings.html" class="d-flex align-items-center gap-2 py-1 text-xs text-secondary hover-primary text-decoration-none">
+                      <i class="bi bi-gear"></i> Settings
+                    </a>
+                    <a href="/pages/login.html" class="d-flex align-items-center gap-2 py-1 mt-2 pt-2 border-top border-light text-xs text-danger hover-danger text-decoration-none">
+                      <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Theme switcher -->
+                <button class="theme-toggle-btn" id="theme-toggle-btn-header-mobile" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                  <i class="bi bi-sun-fill" style="font-size: 0.95rem;"></i>
+                  <i class="bi bi-moon-fill" style="font-size: 0.95rem;"></i>
+                </button>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button class="theme-toggle-btn mobile-menu-toggle" id="mobile-hamburger-btn" style="height: 36px; width: 36px; display: flex; align-items: center; justify-content: center;">
+                  <i class="bi bi-list" style="font-size: 1.1rem;"></i>
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Layout Shell -->
+    <main class="app-layout-wrapper">
+      <aside class="app-sidebar-nav d-none d-lg-block">
+        <div class="mega-menu-col-title px-3 mb-3">Wealth Desk</div>
+        <nav>
+          <a href="/pages/staking.html" class="sidebar-nav-item active"><i class="bi bi-safe2"></i><span>Staking Pools</span></a>
+          <a href="/pages/launchpad.html" class="sidebar-nav-item"><i class="bi bi-rocket-takeoff-fill"></i><span>Launchpad Desk</span></a>
+        </nav>
+      </aside>
+
+      <section class="app-main-content">
+        <div class="container-fluid py-4">
+
+          <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-up">
+            <div>
+              <h2 class="fw-bold mb-1">CyberVault Earn & Staking</h2>
+              <p class="mb-0 text-sm text-secondary">Earn daily interest on idle tokens with institutional security protection.</p>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-5" data-aos="fade-up">
+            <!-- Pool card 1 -->
+            <div class="col-md-4">
+              <div class="glass-card hover-elevate">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-currency-exchange text-success fs-3"></i>
+                    <div>
+                      <h6 class="mb-0 fw-bold">USDT Vault</h6>
+                      <span class="text-3xs text-muted">Stablecoin Yield</span>
+                    </div>
+                  </div>
+                  <span class="badge bg-success bg-opacity-10 text-success text-xs px-2 py-1">Hot</span>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <span class="text-3xs text-secondary d-block">EST. APY</span>
+                    <h4 class="fw-bold font-mono-custom mb-0 text-success">11.45%</h4>
+                  </div>
+                  <div class="col-6 text-end">
+                    <span class="text-3xs text-secondary d-block">TERM</span>
+                    <span class="fw-bold text-sm">Flexible</span>
+                  </div>
+                </div>
+                <button class="btn-premium btn-premium-primary w-100 py-2">Stake Now</button>
+              </div>
+            </div>
+
+            <!-- Pool card 2 -->
+            <div class="col-md-4">
+              <div class="glass-card hover-elevate">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-currency-exchange text-info fs-3"></i>
+                    <div>
+                      <h6 class="mb-0 fw-bold">Ethereum (ETH)</h6>
+                      <span class="text-3xs text-muted">Core Ethereum Pool</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <span class="text-3xs text-secondary d-block">EST. APY</span>
+                    <h4 class="fw-bold font-mono-custom mb-0 text-info">4.80%</h4>
+                  </div>
+                  <div class="col-6 text-end">
+                    <span class="text-3xs text-secondary d-block">TERM</span>
+                    <span class="fw-bold text-sm">30 Days</span>
+                  </div>
+                </div>
+                <button class="btn-premium btn-premium-primary w-100 py-2">Stake Now</button>
+              </div>
+            </div>
+
+            <!-- Pool card 3 -->
+            <div class="col-md-4">
+              <div class="glass-card hover-elevate">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-lightning-charge-fill text-warning fs-3"></i>
+                    <div>
+                      <h6 class="mb-0 fw-bold">Solana (SOL)</h6>
+                      <span class="text-3xs text-muted">High Speed SOL Pool</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <span class="text-3xs text-secondary d-block">EST. APY</span>
+                    <h4 class="fw-bold font-mono-custom mb-0 text-warning">6.50%</h4>
+                  </div>
+                  <div class="col-6 text-end">
+                    <span class="text-3xs text-secondary d-block">TERM</span>
+                    <span class="fw-bold text-sm">90 Days</span>
+                  </div>
+                </div>
+                <button class="btn-premium btn-premium-primary w-100 py-2">Stake Now</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="container px-md-5">
+        <div class="row border-top border-light pt-4 text-xs text-secondary">
+          <p class="mb-0">© 2026 CYBERVAULT. Core systems active.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

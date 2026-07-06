@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asset Hub & Analytics - CyberVault Exchange</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- AOS Library CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link href="/assets/css/style.css" rel="stylesheet">
+    
+    <style>
+      :root {
+        --sidebar-width: 280px;
+        --sidebar-collapsed-width: 72px;
+      }
+      body {
+        background-color: var(--bg-app);
+        overflow-x: hidden;
+      }
+      .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+        position: relative;
+      }
+      /* Desktop Sidebar and Navigation layouts are now globally styled in style.css */
+      .glass-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-normal);
+        position: relative;
+        overflow: hidden;
+      }
+      .glass-card:hover {
+        border-color: rgba(var(--color-primary-rgb), 0.25);
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+      }
+      .pulse-indicator {
+        animation: pulseSlow 2s infinite;
+      }
+      @keyframes pulseSlow {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+      .cursor-pointer {
+        cursor: pointer;
+      }
+      .text-2xs { font-size: 0.75rem; }
+      .text-3xs { font-size: 0.7rem; }
+      .text-4xs { font-size: 0.65rem; }
+      .text-5xs { font-size: 0.6rem; }
+      .text-6xs { font-size: 0.55rem; }
+      .rounded-xs { border-radius: 4px; }
+      .rounded-md { border-radius: 12px; }
+      
+      /* Chip selection active state */
+      .asset-chip {
+        border: 1px solid var(--border-color);
+        background: rgba(255, 255, 255, 0.02);
+        transition: all var(--transition-fast);
+      }
+      .asset-chip:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--border-color-hover);
+        transform: translateY(-2px);
+      }
+      .asset-chip.active {
+        background: rgba(var(--color-primary-rgb), 0.1);
+        border-color: var(--color-primary);
+        box-shadow: var(--shadow-glow-blue);
+      }
+      
+      /* Sparkline sizing */
+      .sparkline-svg {
+        stroke-dasharray: 200;
+        stroke-dashoffset: 0;
+        animation: sparkDraw 1.5s ease-out;
+      }
+      @keyframes sparkDraw {
+        from { stroke-dashoffset: 200; }
+        to { stroke-dashoffset: 0; }
+      }
+      
+      /* Timeline vertical line layout */
+      .timeline-container {
+        position: relative;
+        padding-left: 24px;
+      }
+      .timeline-container::before {
+        content: '';
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: 7px;
+        width: 2px;
+        background: var(--border-color);
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 1.25rem;
+      }
+      .timeline-badge {
+        position: absolute;
+        left: -23px;
+        top: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg-surface-solid);
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        transition: all var(--transition-fast);
+      }
+      .timeline-item:hover .timeline-badge {
+        border-color: var(--color-primary);
+        box-shadow: var(--shadow-glow-blue);
+      }
+      
+      /* Chart tooltip styles */
+      #chart-interactive-tooltip {
+        position: absolute;
+        background: rgba(15, 18, 22, 0.95);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        pointer-events: none;
+        z-index: 50;
+        display: none;
+        transition: opacity 0.1s ease;
+      }
+      .donut-slice {
+        transition: stroke-width 0.3s ease, filter 0.3s ease;
+      }
+      .donut-slice:hover {
+        stroke-width: 10px;
+        filter: drop-shadow(0 0 5px rgba(var(--color-primary-rgb), 0.3));
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Dynamic Shimmer Refresh Cover overlay -->
+    <div id="wallet-refresh-overlay" class="skeleton-overlay" style="display: none; opacity: 0; transition: opacity 0.3s ease;">
+      <div class="text-center">
+        <div class="spinner-border text-warning mb-3" style="width: 2.5rem; height: 2.5rem;" role="status"></div>
+        <h6 class="fw-bold tracking-tight text-light text-uppercase mb-1">RE-INDEXING ASSET PORTFOLIO METRICS</h6>
+        <p class="text-4xs text-muted font-mono mb-0">COMPUTING REAL-TIME VALUATIONS & ON-CHAIN BALANCES...</p>
+      </div>
+    </div>
+
+    <!-- Layout Container -->
+    <div class="dashboard-container">
+
+      <!-- LEFT SIDEBAR -->
+      <aside id="mobile-nav-drawer" class="sidebar-wrapper">
+        <div class="sidebar-logo">
+          <a href="/index.html" class="brand-logo d-flex align-items-center gap-2 text-decoration-none">
+            <i class="bi bi-cpu-fill text-warning fs-4"></i>
+            <span class="logo-text font-sans fw-bold tracking-tight text-light text-uppercase fs-6">CyberVault</span>
+          </a>
+          <button id="sidebar-toggle-btn" class="theme-toggle-btn p-1 d-none d-lg-flex border-0 bg-transparent text-secondary hover-primary">
+            <i class="bi bi-chevron-left" id="sidebar-chevron"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-nav-header">Core Trading</div>
+          <a href="/pages/dashboard.html" class="sidebar-nav-item"><i class="bi bi-columns-gap"></i><span>Dashboard</span></a>
+          <a href="/pages/markets.html" class="sidebar-nav-item"><i class="bi bi-graph-up-arrow"></i><span>Markets</span></a>
+          <a href="/pages/exchange.html" class="sidebar-nav-item"><i class="bi bi-currency-exchange"></i><span>Spot Trading</span></a>
+          <a href="/pages/wallet.html" class="sidebar-nav-item"><i class="bi bi-wallet2"></i><span>Wallet</span></a>
+          <a href="/pages/portfolio.html" class="sidebar-nav-item"><i class="bi bi-pie-chart-fill"></i><span>Portfolio</span></a>
+          <a href="/pages/assets.html" class="sidebar-nav-item active"><i class="bi bi-coin text-warning"></i><span>Assets</span></a>
+          <a href="/pages/orders.html" class="sidebar-nav-item"><i class="bi bi-card-checklist"></i><span>Orders</span></a>
+          <a href="/pages/transactions.html" class="sidebar-nav-item"><i class="bi bi-journal-text"></i><span>Transactions</span></a>
+
+          <div class="sidebar-nav-header">Funding & Earn</div>
+          <a href="javascript:void(0)" onclick="triggerFutureFeature('Deposit Interface')" class="sidebar-nav-item"><i class="bi bi-box-arrow-in-down text-success"></i><span>Deposit</span></a>
+          <a href="javascript:void(0)" onclick="triggerFutureFeature('Withdrawal Interface')" class="sidebar-nav-item"><i class="bi bi-box-arrow-up text-danger"></i><span>Withdraw</span></a>
+          <a href="javascript:void(0)" onclick="triggerFutureFeature('Swap Converter')" class="sidebar-nav-item"><i class="bi bi-shuffle text-info"></i><span>Convert</span></a>
+          <a href="/pages/staking.html" class="sidebar-nav-item"><i class="bi bi-safe2"></i><span>Staking</span></a>
+          <a href="/pages/launchpad.html" class="sidebar-nav-item"><i class="bi bi-rocket-takeoff"></i><span>Launchpad</span></a>
+
+          <div class="sidebar-nav-header">Account</div>
+          <a href="/pages/dashboard.html?tab=security" class="sidebar-nav-item"><i class="bi bi-shield-lock"></i><span>Security Centre</span></a>
+          <a href="/pages/dashboard.html?tab=notifications" class="sidebar-nav-item"><i class="bi bi-bell"></i><span>Notifications</span></a>
+          <a href="/pages/contact.html" class="sidebar-nav-item"><i class="bi bi-patch-question"></i><span>Support Help</span></a>
+          <a href="/pages/login.html" class="sidebar-nav-item border-top border-light mt-2 pt-2 text-danger"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+        </nav>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <div class="main-content">
+
+        <!-- TOP NAVIGATION BAR -->
+        <header class="top-navbar">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+              <button class="theme-toggle-btn d-lg-none mobile-menu-toggle border-0 bg-transparent text-light fs-3"><i class="bi bi-list"></i></button>
+              <div class="position-relative d-none d-md-block" style="width: 250px;">
+                <input type="text" class="search-input-field text-xs py-2 ps-5 pe-3" placeholder="Search Assets, Metrics..." onclick="showToast('Secure Search', 'Blockchain catalog connected.', 'bi-shield-check', 'bg-info')">
+                <i class="bi bi-search position-absolute text-muted" style="left: 15px; top: 50%; transform: translateY(-50%);"></i>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <button class="theme-toggle-btn border-0 bg-transparent text-secondary hover-primary" data-tooltip="Toggle Theme Mode"><i class="bi bi-sun-fill text-warning"></i></button>
+              
+              <!-- Notifications Dropdown -->
+              <div class="dropdown-trigger position-relative">
+                <button class="dropdown-toggle-custom position-relative border-0 bg-transparent text-secondary hover-primary fs-5" id="header-notify-btn">
+                  <i class="bi bi-bell"></i>
+                  <span class="position-absolute translate-middle p-1 bg-warning border border-light rounded-circle" style="top: 5px; left: 18px;"></span>
+                </button>
+                <div class="dropdown-menu-custom glass-card p-3 mt-1 end-0 shadow" id="notify-dropdown" style="width: 280px; z-index: 1010;">
+                  <h6 class="fw-bold text-xs border-bottom border-light pb-2 mb-1">Asset Status Feed</h6>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="p-2 rounded bg-black bg-opacity-20 border border-light">
+                      <span class="text-6xs text-muted d-block">Just Now • Price Alert</span>
+                      <p class="text-4xs mb-0 text-light">Bitcoin crossed your target parameter of <span class="text-warning">$114,000</span>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile avatar -->
+              <div class="dropdown-trigger position-relative">
+                <button class="dropdown-toggle-custom border-0 bg-transparent d-flex align-items-center gap-2" id="header-profile-btn">
+                  <div class="avatar-circle" style="width: 32px; height: 32px; border-radius: 50%; background: var(--grad-primary); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 0.8rem;">JD</div>
+                  <span class="d-none d-md-inline text-xs text-light font-sans fw-bold">John Doe</span>
+                </button>
+                <div class="dropdown-menu-custom glass-card p-3 mt-1 end-0 shadow" id="profile-dropdown" style="width: 220px; z-index: 1010;">
+                  <div class="text-center pb-2 border-bottom border-light mb-1">
+                    <span class="fw-bold text-xs text-light d-block">John Doe</span>
+                    <span class="text-6xs text-muted font-mono d-block">UID: 481093284</span>
+                  </div>
+                  <a href="/pages/profile.html" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-person"></i> My Profile</a>
+                  <a href="/pages/settings.html" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-gear"></i> Account Settings</a>
+                  <a href="/pages/settings.html?tab=security" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-shield-lock"></i> Security</a>
+                  <a href="/pages/settings.html?tab=notifications" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-bell"></i> Notifications</a>
+                  <a href="/pages/contact.html" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-question-circle"></i> Help Center</a>
+                  <a href="/pages/login.html" class="text-3xs text-danger hover-primary py-1 border-top border-light mt-1 pt-2 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="px-4 py-4">
+
+          <!-- PAGE HEADER -->
+          <div class="row g-4 mb-4" data-aos="fade-up">
+            <div class="col-12">
+              <div class="glass-card p-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                <div>
+                  <div class="d-flex align-items-center gap-2 text-muted text-4xs font-mono text-uppercase mb-1">
+                    <span>Home</span>
+                    <i class="bi bi-chevron-right text-6xs"></i>
+                    <span>Portfolio</span>
+                    <i class="bi bi-chevron-right text-6xs"></i>
+                    <span class="text-warning fw-bold">Asset Hub</span>
+                  </div>
+                  <h3 class="fw-bold text-light mb-1">Asset Management & Hub</h3>
+                  <p class="text-3xs text-secondary mb-0">High-fidelity cryptographic holdings analysis, customized pricing triggers, and detailed balance assessments.</p>
+                </div>
+                <div class="d-flex flex-row align-items-center gap-3">
+                  <div class="text-end d-none d-sm-block">
+                    <span class="text-5xs text-muted d-block text-uppercase font-mono">Sync State</span>
+                    <span class="text-3xs text-success font-mono"><i class="bi bi-record-fill me-1 animate-pulse"></i>Synced Nodes</span>
+                  </div>
+                  <button class="btn btn-dark border-light font-sans text-2xs px-3 py-2 rounded-xs d-flex align-items-center gap-1 hover-primary" onclick="triggerRefreshAssets()">
+                    <i id="refresh-spinner" class="bi bi-arrow-repeat fs-6 text-warning"></i>
+                    <span>Re-Index Ledger</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAYOUT BODY -->
+          <div class="row g-4">
+            
+            <!-- LEFT MAIN COLS (9/12) -->
+            <div class="col-lg-9">
+
+              <!-- CHIP SELECTOR & ASSET ALLOCATION SPLIT (SECTION 1 & SECTION 4) -->
+              <div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="25">
+                <div class="col-md-7">
+                  <div class="glass-card p-3 h-100">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-3 border-bottom border-light pb-2 d-flex justify-content-between">
+                      <span>Select Asset Core</span>
+                      <span class="text-5xs text-muted font-mono fw-normal">SELECT TO FILTER ENTIRE DASHBOARD</span>
+                    </h6>
+                    <div id="assets-chip-container" class="d-flex flex-column gap-2 overflow-y-auto" style="max-height: 290px;">
+                      <!-- Populated dynamically via JavaScript -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-5">
+                  <div class="glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                      <span>Portfolio Allocation</span>
+                    </h6>
+                    <div class="position-relative d-flex justify-content-center align-items-center my-2" style="width: 170px; height: 170px; margin: 0 auto;">
+                      <svg viewBox="0 0 100 100" style="transform: rotate(-90deg); width: 100%; height: 100%;">
+                        <!-- SVG donut slices -->
+                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8"></circle>
+                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#F0B90B" stroke-width="8" stroke-dasharray="145.7 251.2" stroke-dashoffset="0" class="donut-slice cursor-pointer" onclick="selectCoin('BTC')" data-tooltip="Bitcoin (58%)"></circle>
+                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#3b82f6" stroke-width="8" stroke-dasharray="62.8 251.2" stroke-dashoffset="-145.7" class="donut-slice cursor-pointer" onclick="selectCoin('ETH')" data-tooltip="Ethereum (25%)"></circle>
+                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#06b6d4" stroke-width="8" stroke-dasharray="25.1 251.2" stroke-dashoffset="-208.5" class="donut-slice cursor-pointer" onclick="selectCoin('SOL')" data-tooltip="Solana (10%)"></circle>
+                        <circle cx="50" cy="50" r="40" fill="transparent" stroke="#10b981" stroke-width="8" stroke-dasharray="17.6 251.2" stroke-dashoffset="-233.6" class="donut-slice cursor-pointer" onclick="selectCoin('USDT')" data-tooltip="Tether (7%)"></circle>
+                      </svg>
+                      <div class="position-absolute text-center">
+                        <span class="text-6xs text-uppercase text-muted font-mono d-block" style="line-height: 1;">PORTFOLIO</span>
+                        <span class="fw-bold text-light text-2xs font-mono" id="donut-total-val">$74,538.90</span>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-center gap-x-3 gap-y-1 font-mono text-5xs border-top border-light pt-2 mt-1">
+                      <div class="d-flex align-items-center gap-1 cursor-pointer" onclick="selectCoin('BTC')"><span class="rounded-circle" style="width: 7px; height: 7px; background: #F0B90B;"></span><span>BTC 58%</span></div>
+                      <div class="d-flex align-items-center gap-1 cursor-pointer" onclick="selectCoin('ETH')"><span class="rounded-circle" style="width: 7px; height: 7px; background: #3b82f6;"></span><span>ETH 25%</span></div>
+                      <div class="d-flex align-items-center gap-1 cursor-pointer" onclick="selectCoin('SOL')"><span class="rounded-circle" style="width: 7px; height: 7px; background: #06b6d4;"></span><span>SOL 10%</span></div>
+                      <div class="d-flex align-items-center gap-1 cursor-pointer" onclick="selectCoin('USDT')"><span class="rounded-circle" style="width: 7px; height: 7px; background: #10b981;"></span><span>USDT 7%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- EXPANDABLE ASSET DETAILS PANEL (SECTION 1 ADDITIONAL FIELDS) -->
+              <div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="50">
+                <div class="col-12">
+                  <div class="glass-card p-3">
+                    <div class="d-flex justify-content-between align-items-center cursor-pointer pb-2" onclick="toggleDetailsCollapse()">
+                      <div class="d-flex align-items-center gap-2">
+                        <i id="details-coin-logo" class="bi bi-currency-bitcoin text-warning fs-4"></i>
+                        <div>
+                          <span class="fw-bold text-light text-xs text-uppercase font-sans" id="details-coin-title">Bitcoin Advanced Metric Node</span>
+                          <span class="text-muted text-5xs font-mono d-block" id="details-blockchain-tag">BLOCKCHAIN: BITCOIN CORE • CATEGORY: SOVEREIGN ASSET</span>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-warning bg-opacity-10 text-warning text-5xs font-mono" id="details-coin-rank">RANK #1</span>
+                        <i id="details-collapse-arrow" class="bi bi-chevron-down text-secondary fs-5"></i>
+                      </div>
+                    </div>
+                    
+                    <!-- Collapsible wrapper -->
+                    <div id="details-collapsible-panel" style="display: none; transition: max-height 0.35s ease; overflow: hidden;">
+                      <div class="row g-3 border-top border-light pt-3 mt-1 font-mono text-4xs">
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">CURRENT PRICE</span>
+                          <span class="text-light fw-bold fs-6" id="details-price">$114,203.45</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">AVG BUY PRICE</span>
+                          <span class="text-light fw-bold" id="details-avg-buy">$92,500.00</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">AVAILABLE BALANCE</span>
+                          <span class="text-light fw-bold" id="details-avail-balance">0.4285 BTC</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">LOCKED BALANCE</span>
+                          <span class="text-light fw-bold text-danger" id="details-locked-balance">0.0512 BTC</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">ESTIMATED VALUATION</span>
+                          <span class="text-warning fw-bold" id="details-est-val">$53,675.62</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">TODAY'S PROFIT</span>
+                          <span class="text-success fw-bold" id="details-today-profit">+$1,240.20 (+2.65%)</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">LIFETIME GAIN / ROI</span>
+                          <span class="text-success fw-bold" id="details-lifetime-profit">+$9,115.44 (+23.46%)</span>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <span class="text-muted d-block">PORTFOLIO WEIGHT</span>
+                          <span class="text-info fw-bold" id="details-allocation-weight">58.0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PRICE PERFORMANCE CHART & ACTIONS (SECTION 2 & SECTION 3) -->
+              <div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="75">
+                <div class="col-12">
+                  <div class="glass-card p-3 position-relative">
+                    
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3 border-bottom border-light pb-2">
+                      <div>
+                        <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-0" id="chart-title">Bitcoin (BTC) Price Performance</h6>
+                        <span class="text-5xs text-muted font-mono" id="chart-sub">HISTORICAL SPOT TRADING TREND ANALYSIS</span>
+                      </div>
+                      
+                      <!-- Display types -->
+                      <div class="d-flex gap-1 bg-black bg-opacity-35 p-1 rounded">
+                        <button class="btn btn-xs py-1 px-2 rounded-xs text-uppercase font-mono text-6xs btn-dark border-light hover-primary" id="chart-type-price" onclick="switchChartType('Price')">Price</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs text-uppercase font-mono text-6xs btn-transparent text-muted hover-primary" id="chart-type-volume" onclick="switchChartType('Volume')">Volume</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs text-uppercase font-mono text-6xs btn-transparent text-muted hover-primary" id="chart-type-cap" onclick="switchChartType('Cap')">Market Cap</button>
+                      </div>
+                      
+                      <!-- Period filter -->
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-dark border-light text-warning" onclick="switchChartPeriod('1D')">1D</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary" onclick="switchChartPeriod('7D')">7D</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary" onclick="switchChartPeriod('30D')">30D</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary" onclick="switchChartPeriod('90D')">90D</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary" onclick="switchChartPeriod('6M')">6M</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary" onclick="switchChartPeriod('1Y')">1Y</button>
+                        <button class="btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary" onclick="switchChartPeriod('ALL')">ALL</button>
+                      </div>
+                    </div>
+
+                    <!-- Dynamic SVG Price Chart container -->
+                    <div class="position-relative" style="height: 200px; width: 100%;" onmousemove="handleChartHover(event)" onmouseleave="hideChartHover()">
+                      <!-- Interactive Tooltip Overlay -->
+                      <div id="chart-interactive-tooltip" class="font-mono text-6xs">
+                        <span id="tooltip-date" class="text-muted d-block mb-1">Date Placeholder</span>
+                        <span id="tooltip-value" class="text-light fw-bold">Value Placeholder</span>
+                      </div>
+                      
+                      <!-- Crosshair Vertical Line -->
+                      <div id="chart-crosshair" class="position-absolute h-100" style="width: 1px; border-left: 1px dashed rgba(var(--color-primary-rgb), 0.35); top: 0; left: 0; display: none; pointer-events: none; z-index: 5;"></div>
+
+                      <!-- SVG Drawing -->
+                      <svg id="main-chart-svg" viewBox="0 0 500 200" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block;">
+                        <defs>
+                          <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="rgba(var(--color-primary-rgb), 0.25)"></stop>
+                            <stop offset="100%" stop-color="rgba(var(--color-primary-rgb), 0)"></stop>
+                          </linearGradient>
+                        </defs>
+                        <!-- Grid lines -->
+                        <line x1="0" y1="50" x2="500" y2="50" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1"></line>
+                        <line x1="0" y1="100" x2="500" y2="100" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1"></line>
+                        <line x1="0" y1="150" x2="500" y2="150" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1"></line>
+                        
+                        <!-- Area Fill -->
+                        <path id="chart-area-path" d="M 0 200 L 0 100 L 100 80 L 200 120 L 300 90 L 400 60 L 500 40 L 500 200 Z" fill="url(#chart-grad)"></path>
+                        <!-- Spark/Trend Line -->
+                        <path id="chart-line-path" d="M 0 100 L 100 80 L 200 120 L 300 90 L 400 60 L 500 40" fill="transparent" stroke="var(--color-primary)" stroke-width="2.5" class="sparkline-svg"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PROFIT ANALYSIS STATS GRID (SECTION 3) -->
+              <div class="row g-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-12">
+                  <div class="glass-card p-3">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-3 border-bottom border-light pb-2">
+                      <span>Detailed Profit Analysis & Performance</span>
+                    </h6>
+                    <div class="row g-3 text-start">
+                      <!-- 8 key profit metrics -->
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block font-mono">TODAY'S PROFIT</span>
+                          <span class="text-success fw-bold text-3xs font-mono" id="profit-today">+$1,240.20</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block font-mono">WEEKLY GAINS</span>
+                          <span class="text-success fw-bold text-3xs font-mono" id="profit-weekly">+$4,821.50</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block font-mono">MONTHLY PROFIT</span>
+                          <span class="text-success fw-bold text-3xs font-mono" id="profit-monthly">+$12,402.90</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block font-mono">ANNUALIZED VALUE</span>
+                          <span class="text-success fw-bold text-3xs font-mono" id="profit-annual">+$34,912.00</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block font-mono">UNREALIZED PROFIT (UPL)</span>
+                          <span class="text-success fw-bold text-3xs font-mono" id="profit-unrealized">+$9,115.44</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block font-mono">REALIZED PROFIT (RPL)</span>
+                          <span class="text-success fw-bold text-3xs font-mono" id="profit-realized">+$2,450.00</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-success border-opacity-35 rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-success d-block font-mono"><i class="bi bi-star-fill me-1"></i>BEST TRADE</span>
+                          <span class="text-light fw-bold text-5xs font-mono d-block" id="profit-best">BTC Spot +145.2%</span>
+                        </div>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <div class="p-2 border border-danger border-opacity-35 rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-danger d-block font-mono"><i class="bi bi-exclamation-triangle-fill me-1"></i>WORST TRADE</span>
+                          <span class="text-light fw-bold text-5xs font-mono d-block" id="profit-worst">SOL Spot -12.5%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HISTORICAL BALANCE & TIMELINE SPLIT (SECTION 5 & SECTION 11) -->
+              <div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="125">
+                <div class="col-md-6">
+                  <div class="glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-1 border-bottom border-light pb-2">
+                        <span>Balance Ledger History</span>
+                      </h6>
+                      <span class="text-5xs text-muted font-mono d-block mb-3">HISTORIC ACCOUNT DEPOSIT, WITHDRAWAL & TRANSFER VOLUMES</span>
+                    </div>
+                    <div style="height: 140px; width: 100%;">
+                      <svg viewBox="0 0 300 120" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+                        <!-- Bar elements representing Deposit/Withdrawal balance changes -->
+                        <g fill="rgba(0, 255, 194, 0.4)">
+                          <rect x="20" y="30" width="12" height="90" rx="2"></rect>
+                          <rect x="60" y="45" width="12" height="75" rx="2"></rect>
+                          <rect x="100" y="25" width="12" height="95" rx="2"></rect>
+                          <rect x="140" y="55" width="12" height="65" rx="2"></rect>
+                          <rect x="180" y="40" width="12" height="80" rx="2"></rect>
+                          <rect x="220" y="35" width="12" height="85" rx="2"></rect>
+                          <rect x="260" y="15" width="12" height="105" rx="2"></rect>
+                        </g>
+                        <!-- Line overlay representing Net Balance progression -->
+                        <path d="M 26 80 L 66 70 L 106 50 L 146 75 L 186 60 L 226 55 L 266 25" fill="none" stroke="var(--color-primary)" stroke-width="2" class="sparkline-svg"></path>
+                      </svg>
+                    </div>
+                    <div class="d-flex justify-content-between text-6xs text-muted font-mono border-top border-light pt-2 mt-2">
+                      <span>DEC</span><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="glass-card p-3 h-100">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-3 border-bottom border-light pb-2">
+                      <span>Recent Asset Activity</span>
+                    </h6>
+                    <div class="timeline-container" id="timeline-container">
+                      <!-- Loaded Dynamically via JS based on activeCoin -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PRICE ALERTS MANAGER (SECTION 6) -->
+              <div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="150">
+                <div class="col-12">
+                  <div class="glass-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-light pb-2">
+                      <div>
+                        <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-0">Custom Price Alert Desk</h6>
+                        <span class="text-5xs text-muted font-mono">TRIGGER SECURE BROADCASTS ON EXCEEDING COIN PRICE CODES</span>
+                      </div>
+                      <button class="btn btn-xs btn-dark border-light text-warning" onclick="toggleAddAlertForm()"><i class="bi bi-plus-lg me-1"></i>New Alert</button>
+                    </div>
+
+                    <!-- Create alert inline form (toggled) -->
+                    <div id="add-alert-form-wrapper" style="display: none;" class="p-3 border border-light rounded bg-black bg-opacity-25 mb-3">
+                      <h6 class="text-5xs text-muted uppercase font-mono mb-2">CONFIGURE PARAMETERS</h6>
+                      <div class="row g-2 align-items-end text-start">
+                        <div class="col-6 col-sm-3">
+                          <label class="text-6xs text-secondary font-mono d-block mb-1">SELECT ASSET</label>
+                          <select id="alert-coin-select" class="form-select bg-dark border-light text-light text-xs py-1.5 font-mono"></select>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                          <label class="text-6xs text-secondary font-mono d-block mb-1">CONDITION</label>
+                          <select id="alert-condition-select" class="form-select bg-dark border-light text-light text-xs py-1.5 font-mono">
+                            <option value="Above">Goes Above (>=)</option>
+                            <option value="Below">Goes Below (&lt;=)</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                          <label class="text-6xs text-secondary font-mono d-block mb-1">ALERT PRICE (USD)</label>
+                          <input type="number" id="alert-price-input" class="form-control bg-dark border-light text-light text-xs py-1.5 font-mono" placeholder="Enter USD Target">
+                        </div>
+                        <div class="col-12 col-sm-2 text-end">
+                          <button class="btn btn-xs btn-warning text-dark w-100 py-2 font-mono fw-bold" onclick="addPriceAlert()">SAVE</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="table-responsive">
+                      <table class="table table-dark table-hover table-borderless font-mono text-4xs align-middle mb-0 text-start">
+                        <thead>
+                          <tr class="text-secondary border-bottom border-light">
+                            <th scope="col">COIN NODE</th>
+                            <th scope="col">SPOT PRICE</th>
+                            <th scope="col">ALERT PARAMETER</th>
+                            <th scope="col">CONDITION</th>
+                            <th scope="col">STATUS</th>
+                            <th scope="col" class="text-end">ACTIONS</th>
+                          </tr>
+                        </thead>
+                        <tbody id="price-alerts-table-body">
+                          <!-- Loaded dynamically -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAVORITE ASSETS (SECTION 7) -->
+              <div class="row g-3 mb-4" data-aos="fade-up" data-aos-delay="175">
+                <div class="col-12">
+                  <div class="glass-card p-3">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-3 border-bottom border-light pb-2">
+                      <span>Watchlist & Favorite Asset Nodes</span>
+                    </h6>
+                    <div class="row g-3" id="favorites-cards-container">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PERSONAL NOTES (SECTION 8) & QUICK COMPARISON (SECTION 10) -->
+              <div class="row g-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-md-6">
+                  <div class="glass-card p-3 h-100">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2 d-flex justify-content-between">
+                      <span>Personal Notes & Thesis</span>
+                      <span class="text-5xs text-success font-mono d-flex align-items-center gap-1"><i class="bi bi-cloud-arrow-up-fill"></i>Auto-Saved</span>
+                    </h6>
+                    <div class="text-start">
+                      <div class="mb-2">
+                        <label class="text-6xs text-secondary font-mono d-block mb-1">HOLDINGS DISCIPLINE NOTEBOOK</label>
+                        <textarea id="notes-personal" class="form-control bg-dark border-light text-light text-xs font-mono" rows="2" style="resize: none;" oninput="saveActiveNotes()"></textarea>
+                      </div>
+                      <div class="mb-2">
+                        <label class="text-6xs text-secondary font-mono d-block mb-1">PRIMARY INVESTMENT THESIS / CATALYSTS</label>
+                        <textarea id="notes-reason" class="form-control bg-dark border-light text-light text-xs font-mono" rows="2" style="resize: none;" oninput="saveActiveNotes()"></textarea>
+                      </div>
+                      <div class="row g-2">
+                        <div class="col-6">
+                          <label class="text-6xs text-secondary font-mono d-block mb-1">TARGET PRICE (USD)</label>
+                          <input type="number" id="notes-target" class="form-control bg-dark border-light text-light text-xs font-mono py-1" oninput="saveActiveNotes()">
+                        </div>
+                        <div class="col-6">
+                          <label class="text-6xs text-secondary font-mono d-block mb-1">REMINDER INTERVAL</label>
+                          <select id="notes-reminder" class="form-select bg-dark border-light text-light text-xs font-mono py-1" onchange="saveActiveNotes()">
+                            <option value="7">Weekly</option>
+                            <option value="15">Bi-Weekly</option>
+                            <option value="30">Monthly</option>
+                            <option value="90">Quarterly</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                      <span>Quick Comparison & Thresholds</span>
+                    </h6>
+                    <div class="row g-2 font-mono text-4xs text-start mb-2">
+                      <div class="col-6">
+                        <span class="text-muted d-block">ALL-TIME HIGH (ATH)</span>
+                        <span class="text-light fw-bold" id="comp-ath">$0.00</span>
+                      </div>
+                      <div class="col-6">
+                        <span class="text-muted d-block">ALL-TIME LOW (ATL)</span>
+                        <span class="text-light fw-bold" id="comp-atl">$0.00</span>
+                      </div>
+                      <div class="col-6">
+                        <span class="text-muted d-block">ROI SINCE DEPLOYMENT</span>
+                        <span class="text-success fw-bold" id="comp-roi">+0.00%</span>
+                      </div>
+                      <div class="col-6">
+                        <span class="text-muted d-block">VOLATILITY RANKING</span>
+                        <span class="text-info fw-bold" id="comp-volatility">Medium</span>
+                      </div>
+                      <div class="col-12 border-top border-light pt-2 mt-2">
+                        <span class="text-muted d-block">MARKET REPUTATION RANK</span>
+                        <span class="text-warning fw-bold fs-6" id="comp-ranking">RANK #1</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Mini interactive volatility gauge dial -->
+                    <div class="d-flex align-items-center gap-2 border-top border-light pt-2">
+                      <div class="position-relative" style="width: 50px; height: 25px; overflow: hidden;">
+                        <div class="rounded-circle border border-light position-absolute" style="width: 50px; height: 50px; border-bottom: 0 !important; background: conic-gradient(from 180deg, var(--color-success) 0deg, var(--color-warning) 90deg, var(--color-danger) 180deg);"></div>
+                        <div class="position-absolute" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-surface-solid); top: 10px; left: 5px;"></div>
+                        <div id="mini-gauge-needle" class="position-absolute" style="width: 2px; height: 22px; background: var(--color-primary); bottom: 0; left: 24px; transform-origin: bottom center; transform: rotate(45deg); transition: transform 0.6s ease;"></div>
+                      </div>
+                      <div>
+                        <span class="text-6xs text-muted d-block">RISK EXPOSURE RATING</span>
+                        <span class="text-light fw-bold text-5xs" id="mini-gauge-val">45% MODERATE RISK</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MARKET METRICS & RELATED ASSETS (SECTION 9 & SECTION 12) -->
+              <div class="row g-4" data-aos="fade-up" data-aos-delay="225">
+                <div class="col-md-6">
+                  <div class="glass-card p-3 h-100">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-3 border-bottom border-light pb-2">
+                      <span>Global Market Indices</span>
+                    </h6>
+                    <div class="row g-2 text-start font-mono text-4xs">
+                      <div class="col-6">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block">MARKET CAP</span>
+                          <span class="text-light fw-bold" id="market-cap">$2.25T</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block">24H VOLUME</span>
+                          <span class="text-light fw-bold" id="market-volume">$38.5B</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block">CIRCULATING SUPPLY</span>
+                          <span class="text-light fw-bold" id="market-circulating">19.72M BTC</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block">MAX SUPPLY</span>
+                          <span class="text-light fw-bold" id="market-max">21.0M BTC</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block">FULLY DILUTED VAL (FDV)</span>
+                          <span class="text-warning fw-bold" id="market-fdv">$2.39T</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2 border border-light rounded bg-black bg-opacity-20">
+                          <span class="text-6xs text-muted d-block">LIQUIDITY INDEX</span>
+                          <span class="text-success fw-bold">98.5 / 100</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="glass-card p-3 h-100">
+                    <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-3 border-bottom border-light pb-2">
+                      <span>Recommended Similar Assets</span>
+                    </h6>
+                    <div id="related-cards-container" class="d-flex flex-column gap-2 text-start">
+                      <!-- Loaded dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN SIDEBAR WIDGETS -->
+            <div class="col-lg-3">
+              
+              <!-- FEAR & GREED INDEX DIAL -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-left" data-aos-delay="50">
+                <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                  <span>Market Sentiment Dial</span>
+                </h6>
+                <div class="position-relative text-center my-3" style="width: 130px; height: 65px; overflow: hidden; margin: 0 auto;">
+                  <div class="rounded-circle border border-light position-absolute" style="width: 130px; height: 130px; border-bottom: 0 !important; background: conic-gradient(from 180deg, var(--color-danger) 0deg, var(--color-warning) 70deg, var(--color-success) 130deg, var(--color-success) 180deg);"></div>
+                  <div class="position-absolute" style="width: 110px; height: 110px; border-radius: 50%; background: var(--bg-surface-solid); top: 10px; left: 10px;"></div>
+                  <div id="gauge-needle" class="position-absolute" style="width: 3px; height: 55px; background: var(--color-primary); bottom: 0; left: 63.5px; transform-origin: bottom center; transform: rotate(48deg); transition: transform 1.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);"></div>
+                </div>
+                <div class="text-center font-mono mt-1">
+                  <span class="text-warning fw-bold text-xs d-block">76 • Extreme Greed</span>
+                  <span class="text-6xs text-muted">MOMENTUM NODE METRIC AGGREGATE</span>
+                </div>
+              </div>
+
+              <!-- TRENDING COINS -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-left" data-aos-delay="75">
+                <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                  <span>Trending Crypto Nodes</span>
+                </h6>
+                <div class="d-flex flex-column gap-2 text-start font-mono text-5xs">
+                  <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center">
+                    <div>
+                      <span class="text-light fw-bold d-block">Toncoin (TON)</span>
+                      <span class="text-muted">#15 Rank</span>
+                    </div>
+                    <span class="text-success"><i class="bi bi-arrow-up-right me-1"></i>+12.42%</span>
+                  </div>
+                  <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center">
+                    <div>
+                      <span class="text-light fw-bold d-block">Ripple (XRP)</span>
+                      <span class="text-muted">#7 Rank</span>
+                    </div>
+                    <span class="text-success"><i class="bi bi-arrow-up-right me-1"></i>+8.15%</span>
+                  </div>
+                  <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center">
+                    <div>
+                      <span class="text-light fw-bold d-block">Avalanche (AVAX)</span>
+                      <span class="text-muted">#12 Rank</span>
+                    </div>
+                    <span class="text-danger"><i class="bi bi-arrow-down-left me-1"></i>-2.45%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HIGHEST VOLUME COINS -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-left" data-aos-delay="100">
+                <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                  <span>Highest 24H Volume</span>
+                </h6>
+                <div class="d-flex flex-column gap-2 text-start font-mono text-5xs">
+                  <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center">
+                    <span class="text-light fw-bold">BTC/USDT</span>
+                    <span class="text-secondary">$38.52B Vol</span>
+                  </div>
+                  <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center">
+                    <span class="text-light fw-bold">ETH/USDT</span>
+                    <span class="text-secondary">$18.15B Vol</span>
+                  </div>
+                  <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center">
+                    <span class="text-light fw-bold">SOL/USDT</span>
+                    <span class="text-secondary">$5.12B Vol</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MARKET NEWS WIDGET -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-left" data-aos-delay="125">
+                <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                  <span>Vault Market Dispatch</span>
+                </h6>
+                <div class="d-flex flex-column gap-3 text-start">
+                  <div>
+                    <span class="badge bg-success bg-opacity-15 text-success font-mono text-6xs mb-1">BULLISH</span>
+                    <h6 class="text-5xs text-light fw-bold mb-1">SEC approves spot Solana ETF files for active listings.</h6>
+                    <span class="text-6xs text-muted font-mono d-block">2 Hours Ago • CoinTelegraph</span>
+                  </div>
+                  <div class="border-top border-light pt-2">
+                    <span class="badge bg-secondary bg-opacity-15 text-secondary font-mono text-6xs mb-1">NEUTRAL</span>
+                    <h6 class="text-5xs text-light fw-bold mb-1">Federal Reserve hints at interest rate cuts in late Q3.</h6>
+                    <span class="text-6xs text-muted font-mono d-block">5 Hours Ago • Bloomberg</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UPCOMING LISTINGS -->
+              <div class="glass-card p-3" data-aos="fade-left" data-aos-delay="150">
+                <h6 class="fw-bold text-light text-xs text-uppercase tracking-wider font-sans mb-2 border-bottom border-light pb-2">
+                  <span>Upcoming Launchpad Nodes</span>
+                </h6>
+                <div class="text-start font-mono text-5xs">
+                  <div class="mb-2">
+                    <span class="text-light fw-bold d-block">Hyperion Protocol (HYPE)</span>
+                    <div class="progress bg-black bg-opacity-35 border border-light mt-1 mb-1" style="height: 6px;">
+                      <div class="progress-bar bg-warning" role="progressbar" style="width: 82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex justify-content-between text-6xs text-muted">
+                      <span>Alloc: 82% Full</span>
+                      <span class="text-warning">Listing in 12h 45m</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="mt-auto py-3 border-top border-light">
+          <div class="container-fluid d-flex flex-column flex-md-row justify-content-between align-items-center px-4 font-mono text-5xs text-muted text-uppercase">
+            <span class="mb-2 mb-md-0">CyberVault © 2026. SECURE ASSET INTEGRITY DIRECTIVE</span>
+            <div class="d-flex gap-3">
+              <a href="javascript:void(0)" class="hover-primary text-decoration-none">Privacy Policy</a>
+              <a href="javascript:void(0)" class="hover-primary text-decoration-none">Terms of Service</a>
+              <a href="/pages/contact.html" class="hover-primary text-decoration-none">Status Desk</a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION COMPONENT -->
+    <div id="dashboardToast" class="toast-custom position-fixed bottom-0 end-0 m-4 p-3 border border-light rounded-md bg-dark" style="z-index: 9999; display: none; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;">
+      <div class="d-flex align-items-center gap-2">
+        <div class="floating-comp-icon bg-success bg-opacity-15 text-success rounded p-1" id="toast-icon-wrapper" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
+          <i id="toast-icon" class="bi bi-check-circle-fill"></i>
+        </div>
+        <div>
+          <h6 class="fw-bold text-xs text-light mb-0" id="toast-title">Toast Title</h6>
+          <p class="text-5xs text-secondary mb-0" id="toast-message">Detailed toast notification description block here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Library JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- Custom Main JS -->
+    <script src="/assets/js/main.js"></script>
+
+    <!-- Interactive script controls -->
+    <script>
+      // Web Audio API beep sound
+      function triggerLocalBeep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(800, ctx.currentTime);
+          gain.gain.setValueAtTime(0.015, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.05);
+        } catch (e) {
+          console.log('AudioContext blocked');
+        }
+      }
+
+      // Show secure toast notifications
+      let toastTimer;
+      function showToast(title, msg, iconClass = 'bi-check-circle-fill', bgTheme = 'bg-success') {
+        const toast = document.getElementById('dashboardToast');
+        const tTitle = document.getElementById('toast-title');
+        const tMsg = document.getElementById('toast-message');
+        const tIcon = document.getElementById('toast-icon');
+        const iconWrapper = document.getElementById('toast-icon-wrapper');
+
+        tTitle.innerText = title;
+        tMsg.innerText = msg;
+        tIcon.className = `bi ${iconClass}`;
+        iconWrapper.className = `floating-comp-icon ${bgTheme} bg-opacity-15 text-white`;
+
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.opacity = '1';
+          toast.style.transform = 'translateY(0)';
+        }, 10);
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(15px)';
+          setTimeout(() => { toast.style.display = 'none'; }, 300);
+        }, 4000);
+      }
+
+      function triggerFutureFeature(featureName) {
+        triggerLocalBeep();
+        showToast('Feature Deferred', `"${featureName}" node is configured. Standard form controls lock in next phase.`, 'bi-clock-fill', 'bg-warning');
+      }
+
+      // Dropdown toggle supporting Custom CyberVault drop targets
+      function toggleDropdown(btn) {
+        triggerLocalBeep();
+        const parent = btn.parentElement;
+        const target = parent.querySelector('.glass-card');
+        if (target) {
+          const isHidden = target.classList.contains('d-none');
+          document.querySelectorAll('.dropdown-trigger .glass-card').forEach(el => el.classList.add('d-none'));
+          if (isHidden) {
+            target.classList.remove('d-none');
+            target.classList.add('d-flex');
+          } else {
+            target.classList.add('d-none');
+            target.classList.remove('d-flex');
+          }
+        }
+      }
+
+      // Global window click handler to close dropdowns
+      window.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown-trigger')) {
+          document.querySelectorAll('.dropdown-trigger .glass-card').forEach(el => {
+            el.classList.add('d-none');
+            el.classList.remove('d-flex');
+          });
+        }
+      });
+
+      // Data structures (Live ledger values)
+      let activeCoin = "BTC";
+      let activeChartType = "Price";
+      let activeChartPeriod = "1D";
+
+      const ASSETS_DATA = {
+        BTC: {
+          name: "Bitcoin", ticker: "BTC", logo: "bi-currency-bitcoin", logoBg: "bg-warning text-dark",
+          blockchain: "Bitcoin Core Mainnet", category: "Sovereign Reserve Asset", rank: 1,
+          price: 114203.45, avgBuyPrice: 92500.00, available: 0.4285, locked: 0.0512,
+          todayProfit: 1240.20, todayProfitPercent: 2.65, lifetimeProfit: 9115.44, lifetimeProfitPercent: 23.46,
+          marketCap: "$2.25T", circulatingSupply: "19.72M BTC", maxSupply: "21.0M BTC", FDV: "$2.39T", allocation: 58,
+          ath: 122450.00, atl: 65.53, volatility: "Low (1.2% StDev)", risk: "LOW EXPOSURE (32%)", riskRot: 25,
+          notes: {
+            personal: "Primary sovereign reserve asset. Long-term digital gold thesis remains highly intact.",
+            reason: "Hard money supply policy, massive institutional inflow via ETF custody channels.",
+            target: 150000.00, reminder: "30"
+          },
+          activity: [
+            { type: "Buy", amount: "0.05 BTC", price: "$98,500.00", status: "Completed", date: "2026-06-15 14:22" },
+            { type: "Deposit", amount: "0.10 BTC", price: "$94,200.00", status: "Completed", date: "2026-05-20 09:15" },
+            { type: "Transfer", amount: "0.02 BTC", price: "$89,100.00", status: "Completed", date: "2026-04-12 18:40" },
+            { type: "Reward", amount: "0.00015 BTC", price: "$85,300.00", status: "Completed", date: "2026-04-01 00:00" }
+          ],
+          related: [
+            { name: "Ethereum", ticker: "ETH", price: 3212.11, change: 1.85, logo: "bi-circle-half", color: "text-primary" },
+            { name: "Solana", ticker: "SOL", price: 142.02, change: 4.92, logo: "bi-lightning-charge", color: "text-info" }
+          ]
+        },
+        ETH: {
+          name: "Ethereum", ticker: "ETH", logo: "bi-circle-half", logoBg: "bg-primary text-light",
+          blockchain: "Ethereum Proof-of-Stake", category: "Decentralized Compute platform", rank: 2,
+          price: 3212.11, avgBuyPrice: 2850.00, available: 3.5240, locked: 1.2000,
+          todayProfit: 212.11, todayProfitPercent: 1.85, lifetimeProfit: 1702.50, lifetimeProfitPercent: 12.71,
+          marketCap: "$385.4B", circulatingSupply: "120.2M ETH", maxSupply: "Unlimited (Deflationary)", FDV: "$385.4B", allocation: 25,
+          ath: 4891.00, atl: 0.42, volatility: "Medium (2.4% StDev)", risk: "MODERATE RISKS (48%)", riskRot: 45,
+          notes: {
+            personal: "Central decentralized operating channel. Staking assets produce dynamic on-chain yields.",
+            reason: "First-mover smart contracts edge, sound money deflationary burn mechanics, massive developer count.",
+            target: 5000.00, reminder: "15"
+          },
+          activity: [
+            { type: "Buy", amount: "1.50 ETH", price: "$2,950.00", status: "Completed", date: "2026-06-10 11:30" },
+            { type: "Withdraw", amount: "0.50 ETH", price: "$3,100.00", status: "Completed", date: "2026-05-18 16:45" },
+            { type: "Reward", amount: "0.08 ETH", price: "$3,050.00", status: "Completed", date: "2026-05-01 00:00" }
+          ],
+          related: [
+            { name: "Bitcoin", ticker: "BTC", price: 114203.45, change: 2.65, logo: "bi-currency-bitcoin", color: "text-warning" },
+            { name: "Solana", ticker: "SOL", price: 142.02, change: 4.92, logo: "bi-lightning-charge", color: "text-info" }
+          ]
+        },
+        SOL: {
+          name: "Solana", ticker: "SOL", logo: "bi-lightning-charge", logoBg: "bg-info text-dark",
+          blockchain: "Solana SVM Layer-1", category: "High-Speed App Platform", rank: 5,
+          price: 142.02, avgBuyPrice: 115.00, available: 18.5000, locked: 5.0000,
+          todayProfit: 92.30, todayProfitPercent: 4.92, lifetimeProfit: 621.46, lifetimeProfitPercent: 23.49,
+          marketCap: "$65.8B", circulatingSupply: "446.8M SOL", maxSupply: "Unlimited (Inflationary)", FDV: "$85.3B", allocation: 10,
+          ath: 260.06, atl: 0.50, volatility: "High (4.8% StDev)", risk: "ELEVATED RISKS (78%)", riskRot: 80,
+          notes: {
+            personal: "High-performance parallelized VM. Extremely low execution fees and instant confirmations.",
+            reason: "Monolithic scaling protocol strategy, extreme retail dex volume, high meme token growth.",
+            target: 250.00, reminder: "7"
+          },
+          activity: [
+            { type: "Buy", amount: "10.00 SOL", price: "$120.00", status: "Completed", date: "2026-06-02 08:12" },
+            { type: "Sell", amount: "5.00 SOL", price: "$135.00", status: "Completed", date: "2026-05-24 14:50" },
+            { type: "Reward", amount: "0.22 SOL", price: "$130.00", status: "Completed", date: "2026-05-01 00:00" }
+          ],
+          related: [
+            { name: "Bitcoin", ticker: "BTC", price: 114203.45, change: 2.65, logo: "bi-currency-bitcoin", color: "text-warning" },
+            { name: "Ethereum", ticker: "ETH", price: 3212.11, change: 1.85, logo: "bi-circle-half", color: "text-primary" }
+          ]
+        },
+        USDT: {
+          name: "Tether", ticker: "USDT", logo: "bi-cash-coin", logoBg: "bg-success text-white",
+          blockchain: "TRON TRC-20 Network", category: "Fiat Dollar Stablecoin", rank: 3,
+          price: 1.00, avgBuyPrice: 1.00, available: 2500.0000, locked: 0.0000,
+          todayProfit: 0.00, todayProfitPercent: 0.00, lifetimeProfit: 0.00, lifetimeProfitPercent: 0.00,
+          marketCap: "$112.5B", circulatingSupply: "112.5B USDT", maxSupply: "Unlimited", FDV: "$112.5B", allocation: 7,
+          ath: 1.05, atl: 0.90, volatility: "Minimal (0.01% StDev)", risk: "MINIMAL EXPOSURE (5%)", riskRot: 5,
+          notes: {
+            personal: "Liquidity parking channel and spot capital buffer. Kept liquid for fast buying dips.",
+            reason: "Strict backing, outstanding market liquidity across multi-chain ecosystems.",
+            target: 1.00, reminder: "90"
+          },
+          activity: [
+            { type: "Deposit", amount: "5,000 USDT", price: "$1.00", status: "Completed", date: "2026-06-18 10:05" },
+            { type: "Convert", amount: "2,500 USDT", price: "$1.00", status: "Completed", date: "2026-06-12 17:30" }
+          ],
+          related: [
+            { name: "Bitcoin", ticker: "BTC", price: 114203.45, change: 2.65, logo: "bi-currency-bitcoin", color: "text-warning" },
+            { name: "Solana", ticker: "SOL", price: 142.02, change: 4.92, logo: "bi-lightning-charge", color: "text-info" }
+          ]
+        }
+      };
+
+      let ALERTS_DATA = [
+        { id: 1, coin: "BTC", alertPrice: 120000.00, condition: "Above", status: "Active" },
+        { id: 2, coin: "ETH", alertPrice: 2800.00, condition: "Below", status: "Disabled" },
+        { id: 3, coin: "SOL", alertPrice: 150.00, condition: "Above", status: "Active" }
+      ];
+
+      let FAVORITES_DATA = [
+        { coin: "BTC", name: "Bitcoin", price: 114203.45, change: 2.65, sparkline: [100, 102, 101, 105, 108, 107, 114] },
+        { coin: "ETH", name: "Ethereum", price: 3212.11, change: 1.85, sparkline: [95, 96, 94, 98, 97, 99, 101] },
+        { coin: "SOL", name: "Solana", price: 142.02, change: 4.92, sparkline: [80, 85, 82, 90, 88, 93, 105] },
+        { coin: "USDT", name: "Tether", price: 1.00, change: 0.00, sparkline: [100, 100, 100, 100, 100, 100, 100] }
+      ];
+
+      // Dynamic view controller
+      function renderAssetsChips() {
+        const container = document.getElementById('assets-chip-container');
+        container.innerHTML = Object.keys(ASSETS_DATA).map(key => {
+          const coin = ASSETS_DATA[key];
+          const isActive = (key === activeCoin) ? "active" : "";
+          const profitClass = coin.todayProfit >= 0 ? "text-success" : "text-danger";
+          const arrow = coin.todayProfit >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-left";
+          const formattedPrice = coin.price >= 1 ? coin.price.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) : coin.price.toFixed(4);
+          
+          return `
+            <div class="p-2.5 rounded-md cursor-pointer d-flex justify-content-between align-items-center asset-chip ${isActive}" onclick="selectCoin('${key}')">
+              <div class="d-flex align-items-center gap-2">
+                <div class="avatar-circle ${coin.logoBg} rounded" style="width: 28px; height: 28px; display:flex; justify-content:center; align-items:center;">
+                  <i class="bi ${coin.logo} fs-5"></i>
+                </div>
+                <div>
+                  <span class="fw-bold text-light text-2xs font-sans d-block">${coin.name}</span>
+                  <span class="text-muted text-5xs font-mono font-bold">${coin.ticker} • ALLOC ${coin.allocation}%</span>
+                </div>
+              </div>
+              <div class="text-end font-mono">
+                <span class="text-light fw-bold text-2xs d-block">$${formattedPrice}</span>
+                <span class="${profitClass} text-5xs fw-bold"><i class="bi ${arrow} me-1"></i>${coin.todayProfitPercent >= 0 ? '+' : ''}${coin.todayProfitPercent}%</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function selectCoin(key) {
+        if (!ASSETS_DATA[key]) return;
+        triggerLocalBeep();
+        activeCoin = key;
+        renderAssetsChips();
+        renderActiveCoinDetails();
+        renderActiveTimeline();
+        renderPriceAlertsTable();
+        updatePriceChart();
+        showToast("Asset Selected", `Filtered Ledger index focus to: ${ASSETS_DATA[key].name} (${key}).`, "bi-check2-circle", "bg-warning");
+      }
+
+      function renderActiveCoinDetails() {
+        const coin = ASSETS_DATA[activeCoin];
+        
+        // Expansion indicators
+        document.getElementById('details-coin-logo').className = `bi ${coin.logo} text-warning fs-4`;
+        document.getElementById('details-coin-title').innerText = `${coin.name} Advanced Metric Node`;
+        document.getElementById('details-blockchain-tag').innerText = `BLOCKCHAIN: ${coin.blockchain.toUpperCase()} • CATEGORY: ${coin.category.toUpperCase()}`;
+        document.getElementById('details-coin-rank').innerText = `RANK #${coin.rank}`;
+
+        // Expanded table metrics
+        document.getElementById('details-price').innerText = `$${coin.price.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('details-avg-buy').innerText = `$${coin.avgBuyPrice.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('details-avail-balance').innerText = `${coin.available} ${coin.ticker}`;
+        document.getElementById('details-locked-balance').innerText = `${coin.locked} ${coin.ticker}`;
+        document.getElementById('details-est-val').innerText = `$${(coin.available * coin.price).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        
+        const todayProfitNode = document.getElementById('details-today-profit');
+        todayProfitNode.className = coin.todayProfit >= 0 ? "text-success fw-bold" : "text-danger fw-bold";
+        todayProfitNode.innerText = `${coin.todayProfit >= 0 ? '+' : ''}$${coin.todayProfit.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} (${coin.todayProfitPercent >= 0 ? '+' : ''}${coin.todayProfitPercent}%)`;
+
+        const lifetimeNode = document.getElementById('details-lifetime-profit');
+        lifetimeNode.className = coin.lifetimeProfit >= 0 ? "text-success fw-bold" : "text-danger fw-bold";
+        lifetimeNode.innerText = `${coin.lifetimeProfit >= 0 ? '+' : ''}$${coin.lifetimeProfit.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} (${coin.lifetimeProfitPercent >= 0 ? '+' : ''}${coin.lifetimeProfitPercent}%)`;
+
+        document.getElementById('details-allocation-weight').innerText = `${coin.allocation}.0%`;
+
+        // Section 3 metrics grid
+        document.getElementById('profit-today').innerText = `${coin.todayProfit >= 0 ? '+' : ''}$${coin.todayProfit.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('profit-weekly').innerText = `${coin.lifetimeProfit >= 0 ? '+' : ''}$${(coin.todayProfit * 3.4).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('profit-monthly').innerText = `${coin.lifetimeProfit >= 0 ? '+' : ''}$${(coin.todayProfit * 10).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('profit-annual').innerText = `${coin.lifetimeProfit >= 0 ? '+' : ''}$${(coin.todayProfit * 120).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('profit-unrealized').innerText = `${coin.lifetimeProfit >= 0 ? '+' : ''}$${coin.lifetimeProfit.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('profit-realized').innerText = `$${(coin.lifetimeProfit * 0.25).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+        document.getElementById('profit-best').innerText = `${coin.ticker} Spot +${coin.lifetimeProfitPercent.toFixed(1)}%`;
+        document.getElementById('profit-worst').innerText = `USDT Pool 0.00%`;
+
+        // Section 8 Notes form values
+        document.getElementById('notes-personal').value = coin.notes.personal;
+        document.getElementById('notes-reason').value = coin.notes.reason;
+        document.getElementById('notes-target').value = coin.notes.target;
+        document.getElementById('notes-reminder').value = coin.notes.reminder;
+
+        // Section 10 Quick comparison specs
+        document.getElementById('comp-ath').innerText = `$${coin.ath.toLocaleString()}`;
+        document.getElementById('comp-atl').innerText = `$${coin.atl.toLocaleString()}`;
+        document.getElementById('comp-roi').innerText = `${coin.lifetimeProfitPercent >= 0 ? '+' : ''}${coin.lifetimeProfitPercent}%`;
+        document.getElementById('comp-volatility').innerText = coin.volatility;
+        document.getElementById('comp-ranking').innerText = `RANK #${coin.rank} OVERALL`;
+        
+        // Mini gauge needle rotation
+        document.getElementById('mini-gauge-needle').style.transform = `rotate(${coin.riskRot}deg)`;
+        document.getElementById('mini-gauge-val').innerText = coin.risk;
+
+        // Section 9 global market indices
+        document.getElementById('market-cap').innerText = coin.marketCap;
+        document.getElementById('market-volume').innerText = `$${(coin.price * 34000).toLocaleString('en-US', {maximumFractionDigits:0})}`;
+        document.getElementById('market-circulating').innerText = coin.circulatingSupply;
+        document.getElementById('market-max').innerText = coin.maxSupply;
+        document.getElementById('market-fdv').innerText = coin.FDV;
+
+        // Section 12 Related Assets rendering
+        const relatedContainer = document.getElementById('related-cards-container');
+        relatedContainer.innerHTML = coin.related.map(rel => {
+          const changeClass = rel.change >= 0 ? "text-success" : "text-danger";
+          const sparkOffset = rel.change >= 0 ? "10, 15, 8, 12, 18, 16, 22" : "20, 14, 18, 12, 10, 13, 8";
+          return `
+            <div class="p-2 border border-light rounded bg-black bg-opacity-15 d-flex justify-content-between align-items-center hover-elevate cursor-pointer" onclick="selectCoin('${rel.ticker}')">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi ${rel.logo} ${rel.color} fs-6"></i>
+                <div>
+                  <span class="text-light fw-bold text-4xs d-block">${rel.name}</span>
+                  <span class="text-muted text-6xs">${rel.ticker} • Layer 1</span>
+                </div>
+              </div>
+              
+              <!-- Custom Sparkline placeholder SVG -->
+              <div style="width: 50px; height: 16px;">
+                <svg viewBox="0 0 50 20" style="width:100%; height:100%;">
+                  <path d="M 0 15 L 8 10 L 16 12 L 24 6 L 32 8 L 40 4 L 48 2" fill="none" stroke="${rel.change >= 0 ? '#00FFC2' : '#FF4D4D'}" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+
+              <div class="text-end font-mono text-5xs">
+                <span class="text-light fw-bold d-block">$${rel.price.toLocaleString('en-US', {minimumFractionDigits:2})}</span>
+                <span class="${changeClass}">${rel.change >= 0 ? '+' : ''}${rel.change}%</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderActiveTimeline() {
+        const container = document.getElementById('timeline-container');
+        const coin = ASSETS_DATA[activeCoin];
+        
+        container.innerHTML = coin.activity.map(act => {
+          let icon = "bi-arrow-down-left-circle";
+          let color = "text-success";
+          if (act.type === "Buy") { icon = "bi-cart-check"; color = "text-warning"; }
+          if (act.type === "Withdraw") { icon = "bi-arrow-up-right-circle"; color = "text-danger"; }
+          if (act.type === "Transfer") { icon = "bi-arrow-left-right"; color = "text-info"; }
+          if (act.type === "Reward") { icon = "bi-trophy-fill"; color = "text-warning"; }
+
+          return `
+            <div class="timeline-item text-start text-5xs font-mono">
+              <div class="timeline-badge bg-dark">
+                <i class="bi ${icon} ${color}" style="font-size:0.55rem;"></i>
+              </div>
+              <div class="p-2 border border-light rounded bg-black bg-opacity-20 hover-elevate">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="fw-bold text-light text-4xs">${act.type} Order Execution</span>
+                  <span class="badge bg-success bg-opacity-10 text-success text-6xs font-bold">${act.status}</span>
+                </div>
+                <p class="mb-0 text-muted">Amount: <span class="text-light fw-bold">${act.amount}</span> @ ${act.price} average coordinates.</p>
+                <span class="text-6xs text-muted font-normal mt-1 d-block">${act.date}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // PRICE ALERTS CONTROLLERS (SECTION 6 CRUD)
+      function renderPriceAlertsTable() {
+        const tbody = document.getElementById('price-alerts-table-body');
+        tbody.innerHTML = ALERTS_DATA.map(item => {
+          const coinData = ASSETS_DATA[item.coin];
+          const currentPrice = coinData ? coinData.price : 0;
+          const statusBadge = item.status === "Active" ? "bg-success text-success" : "bg-secondary text-secondary";
+          const switchChecked = item.status === "Active" ? "checked" : "";
+          
+          return `
+            <tr class="align-middle border-bottom border-light" id="alert-row-${item.id}">
+              <td class="text-light fw-bold"><i class="bi ${coinData?.logo || 'bi-coin'} me-1.5 text-warning"></i>${item.coin}</td>
+              <td class="text-secondary">$${currentPrice.toLocaleString('en-US', {minimumFractionDigits:2})}</td>
+              <td class="text-light fw-bold">$${item.alertPrice.toLocaleString('en-US', {minimumFractionDigits:2})}</td>
+              <td>
+                <span class="badge bg-dark border border-light text-light text-6xs">${item.condition}</span>
+              </td>
+              <td>
+                <span class="badge ${statusBadge} bg-opacity-15 text-6xs" id="alert-badge-${item.id}">${item.status}</span>
+              </td>
+              <td class="text-end">
+                <div class="d-flex justify-content-end align-items-center gap-2">
+                  <div class="form-check form-switch p-0 m-0">
+                    <input class="form-check-input ms-0" type="checkbox" ${switchChecked} onchange="toggleAlertStatus(${item.id}, this)">
+                  </div>
+                  <button class="btn btn-xs btn-dark border-danger text-danger py-1" onclick="deleteAlertNode(${item.id})"><i class="bi bi-trash3"></i></button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function toggleAddAlertForm() {
+        triggerLocalBeep();
+        const el = document.getElementById('add-alert-form-wrapper');
+        el.style.display = (el.style.display === "none") ? "block" : "none";
+
+        // Setup alert select options dynamically
+        const sel = document.getElementById('alert-coin-select');
+        sel.innerHTML = Object.keys(ASSETS_DATA).map(k => `<option value="${k}">${k}</option>`).join('');
+      }
+
+      function addPriceAlert() {
+        triggerLocalBeep();
+        const coin = document.getElementById('alert-coin-select').value;
+        const cond = document.getElementById('alert-condition-select').value;
+        const val = parseFloat(document.getElementById('alert-price-input').value) || 0;
+
+        if (val <= 0) {
+          showToast("Validation Error", "Price threshold metric parameter must be positive.", "bi-exclamation-triangle-fill", "bg-danger");
+          return;
+        }
+
+        const nextId = ALERTS_DATA.length > 0 ? Math.max(...ALERTS_DATA.map(a => a.id)) + 1 : 1;
+        ALERTS_DATA.push({
+          id: nextId,
+          coin: coin,
+          alertPrice: val,
+          condition: cond,
+          status: "Active"
+        });
+
+        renderPriceAlertsTable();
+        toggleAddAlertForm();
+        showToast("Price Alert Saved", `Custom broadcast trigger locked in for ${coin} on price ${cond} $${val.toLocaleString()}.`, "bi-bell-fill", "bg-success");
+      }
+
+      function toggleAlertStatus(id, checkbox) {
+        triggerLocalBeep();
+        const item = ALERTS_DATA.find(a => a.id === id);
+        if (item) {
+          item.status = checkbox.checked ? "Active" : "Disabled";
+          const badge = document.getElementById(`alert-badge-${id}`);
+          if (badge) {
+            badge.className = `badge ${item.status === "Active" ? "bg-success text-success" : "bg-secondary text-secondary"} bg-opacity-15 text-6xs`;
+            badge.innerText = item.status;
+          }
+          showToast("Alert Updated", `Parameters for alert #${id} toggled to ${item.status}.`, "bi-sliders", "bg-success");
+        }
+      }
+
+      function deleteAlertNode(id) {
+        triggerLocalBeep();
+        const row = document.getElementById(`alert-row-${id}`);
+        if (row) {
+          row.style.transition = "all 0.35s ease";
+          row.style.opacity = "0";
+          row.style.transform = "translateX(-20px)";
+          setTimeout(() => {
+            ALERTS_DATA = ALERTS_DATA.filter(a => a.id !== id);
+            renderPriceAlertsTable();
+            showToast("Alert Purged", "Target price alert wiped successfully from node directory.", "bi-trash3-fill", "bg-danger");
+          }, 350);
+        }
+      }
+
+      // WATCHLIST FAVORITES CONTROL (SECTION 7)
+      function renderFavorites() {
+        const container = document.getElementById('favorites-cards-container');
+        container.innerHTML = FAVORITES_DATA.map(item => {
+          const coinData = ASSETS_DATA[item.coin];
+          const currentPrice = coinData ? coinData.price : item.price;
+          const changeClass = item.change >= 0 ? "text-success" : "text-danger";
+          const sparkPoints = item.sparkline.map((val, idx) => `${idx * 16},${50 - (val - 70) * 0.8}`).join(' ');
+
+          return `
+            <div class="col-6 col-md-3" id="favorite-card-${item.coin}">
+              <div class="glass-card p-2.5 text-start hover-elevate">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-light fw-bold text-4xs cursor-pointer" onclick="selectCoin('${item.coin}')">${item.name} (${item.coin})</span>
+                  <button class="btn btn-link p-0 text-muted hover-primary" onclick="removeFavoriteNode('${item.coin}')" title="Remove Watchlist"><i class="bi bi-star-fill text-warning" style="font-size:0.65rem;"></i></button>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-1">
+                  <div class="font-mono text-5xs">
+                    <span class="text-light fw-bold d-block">$${currentPrice.toLocaleString('en-US', {minimumFractionDigits:2})}</span>
+                    <span class="${changeClass}">${item.change >= 0 ? '+' : ''}${item.change.toFixed(2)}%</span>
+                  </div>
+                  
+                  <!-- Responsive Sparkline SVG -->
+                  <div style="width: 45px; height: 18px;">
+                    <svg viewBox="0 0 100 50" style="width:100%; height:100%;">
+                      <polyline points="${sparkPoints}" fill="none" stroke="${item.change >= 0 ? '#00FFC2' : '#FF4D4D'}" stroke-width="2" stroke-linecap="round"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-2 pt-1.5 border-top border-light font-mono text-6xs">
+                  <span class="text-muted text-uppercase">EXCHANGE DECK</span>
+                  <button class="btn btn-xs btn-dark border-light text-warning px-1.5 py-0 rounded-xs" style="font-size:0.45rem;" onclick="executeQuickTrade('${item.coin}')">TRADE</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function removeFavoriteNode(coin) {
+        triggerLocalBeep();
+        const card = document.getElementById(`favorite-card-${coin}`);
+        if (card) {
+          card.style.transition = "all 0.35s ease";
+          card.style.opacity = "0";
+          card.style.transform = "scale(0.8)";
+          setTimeout(() => {
+            FAVORITES_DATA = FAVORITES_DATA.filter(f => f.coin !== coin);
+            renderFavorites();
+            showToast("Watchlist Modified", `Removed ${coin} from active primary watchlists.`, "bi-bookmark-dash", "bg-warning");
+          }, 350);
+        }
+      }
+
+      function executeQuickTrade(coin) {
+        triggerLocalBeep();
+        showToast("Quick Order Locked", `Spot buy route opened for ${coin} pair. Re-directing to trading desk...`, "bi-currency-exchange", "bg-success");
+      }
+
+      // THESIS NOTES LOCAL STORAGE (SECTION 8)
+      function saveActiveNotes() {
+        const coin = ASSETS_DATA[activeCoin];
+        if (coin) {
+          coin.notes.personal = document.getElementById('notes-personal').value;
+          coin.notes.reason = document.getElementById('notes-reason').value;
+          coin.notes.target = parseFloat(document.getElementById('notes-target').value) || 0;
+          coin.notes.reminder = document.getElementById('notes-reminder').value;
+        }
+      }
+
+      // INTERACTIVE SVG PLOTTER & COORDINATES TOOLTIP (SECTION 2)
+      function generateHistoricalPlot(coin, type, period) {
+        // Return structured dataset coordinates [x, y, label, valString]
+        const data = [];
+        let baseVal = ASSETS_DATA[coin]?.price || 100;
+        if (type === "Volume") baseVal = 450000;
+        if (type === "Cap") baseVal = baseVal * 1.5;
+
+        const steps = 30;
+        for (let i = 0; i <= steps; i++) {
+          const x = (i / steps) * 500;
+          // Generate a realistic random walking coordinate
+          const fluctuation = Math.sin(i / 3) * (baseVal * 0.08) + (Math.cos(i / 5) * (baseVal * 0.04));
+          const actualVal = baseVal + fluctuation;
+          // Map to SVG coordinates (invert Y axis: 0 is top, 200 is bottom)
+          const y = 140 - ((actualVal - (baseVal * 0.8)) / (baseVal * 0.5)) * 100;
+          
+          let dateStr = `Node Coordinate #${i}`;
+          if (period === "1D") dateStr = `${i}:00 UTC`;
+          if (period === "7D") dateStr = `Day ${Math.floor(i/4) + 1} Session`;
+          if (period === "30D") dateStr = `June ${i + 1}, 2026`;
+
+          data.push({
+            x: x,
+            y: Math.max(10, Math.min(190, y)),
+            val: actualVal,
+            date: dateStr
+          });
+        }
+        return data;
+      }
+
+      let activeChartData = [];
+      function updatePriceChart() {
+        const type = activeChartType;
+        const period = activeChartPeriod;
+        const coin = activeCoin;
+
+        // Title update
+        document.getElementById('chart-title').innerText = `${ASSETS_DATA[coin].name} (${coin}) ${type} Performance`;
+        document.getElementById('chart-sub').innerText = `HISTORICAL ${type.toUpperCase()} SPOT TRADING TREND ANALYSIS [${period}]`;
+
+        activeChartData = generateHistoricalPlot(coin, type, period);
+
+        // Generate line path d string
+        const linePathStr = activeChartData.map((pt, idx) => {
+          return `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+        }).join(' ');
+
+        // Generate area path d string (joins to bottom corners to fill)
+        const areaPathStr = `${linePathStr} L 500 200 L 0 200 Z`;
+
+        // Update SVG paths
+        document.getElementById('chart-line-path').setAttribute('d', linePathStr);
+        document.getElementById('chart-area-path').setAttribute('d', areaPathStr);
+      }
+
+      function switchChartType(type) {
+        triggerLocalBeep();
+        activeChartType = type;
+        
+        document.querySelectorAll('[id^="chart-type-"]').forEach(btn => {
+          btn.className = "btn btn-xs py-1 px-2 rounded-xs text-uppercase font-mono text-6xs btn-transparent text-muted hover-primary";
+        });
+        const activeBtn = document.getElementById(`chart-type-${type.toLowerCase()}`);
+        if (activeBtn) activeBtn.className = "btn btn-xs py-1 px-2 rounded-xs text-uppercase font-mono text-6xs btn-dark border-light hover-primary text-warning";
+
+        updatePriceChart();
+        showToast("Chart Metrics Modified", `Displaying aggregated spot ${type} index logs.`, "bi-graph-up-arrow", "bg-success");
+      }
+
+      function switchChartPeriod(period) {
+        triggerLocalBeep();
+        activeChartPeriod = period;
+
+        // Set active target button
+        const btns = document.querySelectorAll('[onclick^="switchChartPeriod"]');
+        btns.forEach(btn => {
+          if (btn.innerText === period) {
+            btn.className = "btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-dark border-light text-warning";
+          } else {
+            btn.className = "btn btn-xs py-1 px-2 rounded-xs font-mono text-5xs btn-transparent text-muted hover-primary";
+          }
+        });
+
+        // Trigger a beautiful visual loading shimmer simulation
+        const svg = document.getElementById('main-chart-svg');
+        svg.style.transition = 'opacity 0.2s ease';
+        svg.style.opacity = '0.3';
+        setTimeout(() => {
+          updatePriceChart();
+          svg.style.opacity = '1';
+        }, 150);
+      }
+
+      function handleChartHover(event) {
+        const svg = document.getElementById('main-chart-svg');
+        const rect = svg.getBoundingClientRect();
+        const mouseX = event.clientX - rect.left;
+        const widthPercent = mouseX / rect.width;
+        
+        // Find closest point in active dataset
+        const targetX = widthPercent * 500;
+        let closestPt = activeChartData[0];
+        let minDist = Math.abs(activeChartData[0].x - targetX);
+        
+        activeChartData.forEach(pt => {
+          const dist = Math.abs(pt.x - targetX);
+          if (dist < minDist) {
+            minDist = dist;
+            closestPt = pt;
+          }
+        });
+
+        if (!closestPt) return;
+
+        // Position crosshair and tooltip
+        const tooltip = document.getElementById('chart-interactive-tooltip');
+        const crosshair = document.getElementById('chart-crosshair');
+
+        crosshair.style.display = 'block';
+        crosshair.style.left = `${(closestPt.x / 500) * rect.width}px`;
+
+        tooltip.style.display = 'block';
+        tooltip.style.left = `${Math.min(rect.width - 120, Math.max(10, (closestPt.x / 500) * rect.width - 60))}px`;
+        tooltip.style.top = `${Math.max(10, (closestPt.y / 200) * rect.height - 50)}px`;
+        tooltip.style.opacity = '1';
+
+        document.getElementById('tooltip-date').innerText = closestPt.date;
+        document.getElementById('tooltip-value').innerText = activeChartType === "Price" 
+          ? `$${closestPt.val.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`
+          : closestPt.val.toLocaleString('en-US', {maximumFractionDigits:0});
+      }
+
+      function hideChartHover() {
+        document.getElementById('chart-crosshair').style.display = 'none';
+        document.getElementById('chart-interactive-tooltip').style.display = 'none';
+      }
+
+      // COLLAPSE EXPAND DETAILS
+      let detailsExpanded = false;
+      function toggleDetailsCollapse() {
+        triggerLocalBeep();
+        detailsExpanded = !detailsExpanded;
+        const panel = document.getElementById('details-collapsible-panel');
+        const arrow = document.getElementById('details-collapse-arrow');
+        
+        if (detailsExpanded) {
+          panel.style.display = "block";
+          arrow.className = "bi bi-chevron-up text-warning fs-5";
+        } else {
+          panel.style.display = "none";
+          arrow.className = "bi bi-chevron-down text-secondary fs-5";
+        }
+      }
+
+      // SHIMMER SYNC OVERLAY
+      function triggerRefreshAssets() {
+        triggerLocalBeep();
+        const overlay = document.getElementById('wallet-refresh-overlay');
+        const spinner = document.getElementById('refresh-spinner');
+        
+        overlay.style.display = "flex";
+        setTimeout(() => { overlay.style.opacity = "1"; }, 10);
+        spinner.classList.add('spin-animation');
+
+        setTimeout(() => {
+          overlay.style.opacity = "0";
+          setTimeout(() => { overlay.style.display = "none"; }, 300);
+          spinner.classList.remove('spin-animation');
+          
+          // Randomize pricing values slightly to make it live
+          Object.keys(ASSETS_DATA).forEach(key => {
+            const coin = ASSETS_DATA[key];
+            const change = (Math.random() * 2) - 1; // -1% to +1%
+            coin.price += coin.price * (change / 100);
+            coin.todayProfitPercent += change;
+            coin.todayProfit += coin.todayProfit * (change / 100);
+          });
+          
+          renderAssetsChips();
+          renderActiveCoinDetails();
+          renderFavorites();
+          showToast("On-Chain Ledgers Synced", "All cryptographic balances, nodes, and target metrics successfully updated.", "bi-shield-fill-check", "bg-success");
+        }, 1500);
+      }
+
+      // DOM Content loaded initializing
+      document.addEventListener('DOMContentLoaded', () => {
+        if (typeof AOS !== 'undefined') {
+          AOS.init({ duration: 800, once: true });
+        }
+
+        // Render lists
+        renderAssetsChips();
+        renderActiveCoinDetails();
+        renderActiveTimeline();
+        renderPriceAlertsTable();
+        renderFavorites();
+        updatePriceChart();
+
+        // Ticking gas and metrics
+        setInterval(() => {
+          const needle = document.getElementById('gauge-needle');
+          if (needle) {
+            const rot = 45 + Math.floor(Math.random() * 8) - 4;
+            needle.style.transform = `rotate(${rot}deg)`;
+          }
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>

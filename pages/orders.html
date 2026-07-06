@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders Hub & Execution - CyberVault Exchange</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- AOS Library CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link href="/assets/css/style.css" rel="stylesheet">
+    
+    <style>
+      :root {
+        --sidebar-width: 280px;
+        --sidebar-collapsed-width: 72px;
+        --glow-strength: 0px 0px 15px rgba(240, 185, 11, 0.12);
+      }
+      body {
+        background-color: var(--bg-app);
+        overflow-x: hidden;
+      }
+      .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+        position: relative;
+      }
+      .glass-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-normal);
+        position: relative;
+        overflow: hidden;
+      }
+      .glass-card:hover {
+        border-color: rgba(var(--color-primary-rgb), 0.25);
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+      }
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+      .cursor-pointer {
+        cursor: pointer;
+      }
+      .text-2xs { font-size: 0.75rem; }
+      .text-3xs { font-size: 0.7rem; }
+      .text-4xs { font-size: 0.65rem; }
+      .text-5xs { font-size: 0.6rem; }
+      .text-6xs { font-size: 0.55rem; }
+      .rounded-xs { border-radius: 4px; }
+      .rounded-md { border-radius: 12px; }
+      
+      /* Timeline vertical line layout */
+      .timeline-container {
+        position: relative;
+        padding-left: 24px;
+      }
+      .timeline-container::before {
+        content: '';
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: 7px;
+        width: 2px;
+        background: var(--border-color);
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 1.25rem;
+      }
+      .timeline-badge {
+        position: absolute;
+        left: -23px;
+        top: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg-surface-solid);
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        transition: all var(--transition-fast);
+      }
+      .timeline-item:hover .timeline-badge {
+        border-color: var(--color-primary);
+        box-shadow: var(--shadow-glow-blue);
+      }
+      
+      /* Spline chart mock styles */
+      .spline-path {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: drawPath 3s forwards ease-in-out;
+      }
+      @keyframes drawPath {
+        to { stroke-dashoffset: 0; }
+      }
+
+      /* Hover states for interactive tables */
+      .table-custom tbody tr {
+        transition: all var(--transition-fast);
+      }
+      .table-custom tbody tr:hover {
+        background-color: rgba(var(--color-primary-rgb), 0.03) !important;
+      }
+
+      /* Dynamic pulse */
+      .pulse-indicator {
+        animation: pulseSlow 2s infinite;
+      }
+      @keyframes pulseSlow {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+
+      /* Active state for custom filters */
+      .filter-pill {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        transition: all var(--transition-fast);
+      }
+      .filter-pill:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--border-color-hover);
+      }
+      .filter-pill.active {
+        background: rgba(var(--color-primary-rgb), 0.1);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        box-shadow: var(--shadow-glow-blue);
+      }
+
+      /* Details expansion card transition */
+      .order-details-pane {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        opacity: 0;
+      }
+      .order-details-pane.open {
+        max-height: 600px;
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Dynamic Shimmer Refresh Cover overlay -->
+    <div id="orders-refresh-overlay" class="skeleton-overlay" style="display: none; opacity: 0; transition: opacity 0.3s ease; z-index: 9999;">
+      <div class="text-center">
+        <div class="spinner-border text-warning mb-3" style="width: 2.5rem; height: 2.5rem;" role="status"></div>
+        <h6 class="fw-bold tracking-tight text-light text-uppercase mb-1">RE-SYNCHRONIZING SECURE ORDER BOOK</h6>
+        <p class="text-4xs text-muted font-mono mb-0">QUERYING MEMPOOLS & BLOCKCHAIN LEDGER RETRIEVAL PIPELINE...</p>
+      </div>
+    </div>
+
+    <!-- Layout Container -->
+    <div class="dashboard-container">
+
+      <!-- LEFT SIDEBAR -->
+      <aside id="mobile-nav-drawer" class="sidebar-wrapper">
+        <div class="sidebar-logo">
+          <a href="/index.html" class="brand-logo d-flex align-items-center gap-2 text-decoration-none">
+            <i class="bi bi-cpu-fill text-warning fs-4"></i>
+            <span class="logo-text font-sans fw-bold tracking-tight text-light text-uppercase fs-6">CyberVault</span>
+          </a>
+          <button id="sidebar-toggle-btn" class="theme-toggle-btn p-1 d-none d-lg-flex border-0 bg-transparent text-secondary hover-primary">
+            <i class="bi bi-chevron-left" id="sidebar-chevron"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-nav-header">Core Trading</div>
+          <a href="/pages/dashboard.html" class="sidebar-nav-item"><i class="bi bi-columns-gap"></i><span>Dashboard</span></a>
+          <a href="/pages/markets.html" class="sidebar-nav-item"><i class="bi bi-graph-up-arrow"></i><span>Markets</span></a>
+          <a href="/pages/exchange.html" class="sidebar-nav-item"><i class="bi bi-currency-exchange"></i><span>Spot Trading</span></a>
+          <a href="/pages/wallet.html" class="sidebar-nav-item"><i class="bi bi-wallet2"></i><span>Wallet</span></a>
+          <a href="/pages/portfolio.html" class="sidebar-nav-item"><i class="bi bi-pie-chart-fill"></i><span>Portfolio</span></a>
+          <a href="/pages/assets.html" class="sidebar-nav-item"><i class="bi bi-coin"></i><span>Assets</span></a>
+          <a href="/pages/orders.html" class="sidebar-nav-item active"><i class="bi bi-card-checklist text-warning"></i><span>Orders</span></a>
+          <a href="/pages/transactions.html" class="sidebar-nav-item"><i class="bi bi-journal-text"></i><span>Transactions</span></a>
+
+          <div class="sidebar-nav-header">Funding & Earn</div>
+          <a href="javascript:void(0)" onclick="triggerFutureFeature('Deposit Interface')" class="sidebar-nav-item"><i class="bi bi-box-arrow-in-down text-success"></i><span>Deposit</span></a>
+          <a href="javascript:void(0)" onclick="triggerFutureFeature('Withdrawal Interface')" class="sidebar-nav-item"><i class="bi bi-box-arrow-up text-danger"></i><span>Withdraw</span></a>
+          <a href="javascript:void(0)" onclick="triggerFutureFeature('Swap Converter')" class="sidebar-nav-item"><i class="bi bi-shuffle text-info"></i><span>Convert</span></a>
+          <a href="/pages/staking.html" class="sidebar-nav-item"><i class="bi bi-safe2"></i><span>Staking</span></a>
+          <a href="/pages/launchpad.html" class="sidebar-nav-item"><i class="bi bi-rocket-takeoff"></i><span>Launchpad</span></a>
+
+          <div class="sidebar-nav-header">Account</div>
+          <a href="/pages/dashboard.html?tab=security" class="sidebar-nav-item"><i class="bi bi-shield-lock"></i><span>Security Centre</span></a>
+          <a href="/pages/dashboard.html?tab=notifications" class="sidebar-nav-item"><i class="bi bi-bell"></i><span>Notifications</span></a>
+          <a href="/pages/contact.html" class="sidebar-nav-item"><i class="bi bi-patch-question"></i><span>Support Help</span></a>
+          <a href="/pages/login.html" class="sidebar-nav-item border-top border-light mt-2 pt-2 text-danger"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+        </nav>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <div class="main-content">
+
+        <!-- TOP NAVIGATION BAR -->
+        <header class="top-navbar">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+              <button class="theme-toggle-btn d-lg-none mobile-menu-toggle border-0 bg-transparent text-light fs-3"><i class="bi bi-list"></i></button>
+              <div class="position-relative d-none d-md-block" style="width: 250px;">
+                <input type="text" class="search-input-field text-xs py-2 ps-5 pe-3" id="top-search-field" placeholder="Search orders, tickets..." onclick="showToast('Secure Search', 'Blockchain catalog connected.', 'bi-shield-check', 'bg-info')">
+                <i class="bi bi-search position-absolute text-muted" style="left: 15px; top: 50%; transform: translateY(-50%);"></i>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <button class="theme-toggle-btn border-0 bg-transparent text-secondary hover-primary" data-tooltip="Toggle Theme Mode"><i class="bi bi-sun-fill text-warning"></i></button>
+              
+              <!-- Notifications Dropdown -->
+              <div class="dropdown-trigger position-relative">
+                <button class="dropdown-toggle-custom position-relative border-0 bg-transparent text-secondary hover-primary fs-5" id="header-notify-btn">
+                  <i class="bi bi-bell"></i>
+                  <span class="position-absolute translate-middle p-1 bg-warning border border-light rounded-circle" style="top: 5px; left: 18px;"></span>
+                </button>
+                <div class="dropdown-menu-custom glass-card p-3 mt-1 end-0 shadow" id="notify-dropdown" style="width: 280px; z-index: 1010;">
+                  <h6 class="fw-bold text-xs border-bottom border-light pb-2 mb-1">Execution Status Feed</h6>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="p-2 rounded bg-black bg-opacity-20 border border-light">
+                      <span class="text-6xs text-success d-block">Just Now • Order Filled</span>
+                      <p class="text-4xs mb-0 text-light">Limit buy order for <span class="text-warning">0.25 BTC</span> executed at <span class="text-success">$112,450</span>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile avatar -->
+              <div class="dropdown-trigger position-relative">
+                <button class="dropdown-toggle-custom border-0 bg-transparent d-flex align-items-center gap-2" id="header-profile-btn">
+                  <div class="avatar-circle" style="width: 32px; height: 32px; border-radius: 50%; background: var(--grad-primary); display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 0.8rem;">JD</div>
+                  <span class="d-none d-md-inline text-xs text-light font-sans fw-bold">John Doe</span>
+                </button>
+                <div class="dropdown-menu-custom glass-card p-3 mt-1 end-0 shadow" id="profile-dropdown" style="width: 220px; z-index: 1010;">
+                  <div class="text-center pb-2 border-bottom border-light mb-1">
+                    <span class="fw-bold text-xs text-light d-block">John Doe</span>
+                    <span class="text-6xs text-muted font-mono d-block">UID: 481093284</span>
+                  </div>
+                  <a href="/pages/profile.html" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-person"></i> My Profile</a>
+                  <a href="/pages/settings.html" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-gear"></i> Account Settings</a>
+                  <a href="/pages/settings.html?tab=security" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-shield-lock"></i> Security</a>
+                  <a href="/pages/settings.html?tab=notifications" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-bell"></i> Notifications</a>
+                  <a href="/pages/contact.html" class="text-3xs text-secondary hover-primary py-1 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-question-circle"></i> Help Center</a>
+                  <a href="/pages/login.html" class="text-3xs text-danger hover-primary py-1 border-top border-light mt-1 pt-2 d-flex align-items-center gap-2 text-decoration-none"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="px-4 py-4">
+
+          <!-- PAGE HEADER -->
+          <div class="row g-4 mb-4" data-aos="fade-up">
+            <div class="col-12">
+              <div class="glass-card p-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                <div>
+                  <div class="d-flex align-items-center gap-2 text-muted text-4xs font-mono text-uppercase mb-1">
+                    <span>Home</span>
+                    <i class="bi bi-chevron-right text-6xs"></i>
+                    <span>Spot Trading</span>
+                    <i class="bi bi-chevron-right text-6xs"></i>
+                    <span class="text-warning fw-bold">Orders Hub</span>
+                  </div>
+                  <h3 class="fw-bold text-light mb-1">Orders Management</h3>
+                  <p class="text-3xs text-secondary mb-0">Track live orders matching state, browse detailed historical logs, and process multi-channel execution audits.</p>
+                </div>
+                <div class="d-flex flex-row flex-wrap align-items-center gap-3">
+                  <div class="text-end d-none d-sm-block">
+                    <span class="text-5xs text-muted d-block text-uppercase font-mono">Book Sync Status</span>
+                    <span class="text-3xs text-success font-mono d-flex align-items-center gap-1">
+                      <i class="bi bi-record-fill text-success pulse-indicator"></i>Synced Node Network
+                    </span>
+                  </div>
+                  <div class="text-end d-none d-md-block border-start border-light ps-3">
+                    <span class="text-5xs text-muted d-block text-uppercase font-mono">Last Synchronized</span>
+                    <span class="text-3xs text-light font-mono" id="last-updated-time">2026-07-05 05:09:46</span>
+                  </div>
+                  <button class="btn btn-dark border-light font-sans text-2xs px-3 py-2 rounded-xs d-flex align-items-center gap-1 hover-primary" onclick="triggerOrdersRefresh()">
+                    <i id="refresh-spinner" class="bi bi-arrow-repeat fs-6 text-warning"></i>
+                    <span>Quick Refresh</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ORDER SUMMARY KPI CARDS -->
+          <div class="row g-3 mb-4" data-aos="fade-up" data-aos-delay="20">
+            <!-- 1. Open Orders -->
+            <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+              <div class="glass-card p-3 d-flex flex-column h-100">
+                <span class="text-5xs text-muted text-uppercase font-mono mb-1">Open Orders</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-4 fw-bold text-warning font-mono" id="counter-open-orders">5</span>
+                  <span class="badge bg-warning bg-opacity-10 text-warning text-6xs rounded-xs">Live</span>
+                </div>
+                <span class="text-6xs text-muted mt-auto">Awaiting execution</span>
+              </div>
+            </div>
+            <!-- 2. Filled Orders -->
+            <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+              <div class="glass-card p-3 d-flex flex-column h-100">
+                <span class="text-5xs text-muted text-uppercase font-mono mb-1">Filled Orders</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-4 fw-bold text-success font-mono" id="counter-filled-orders">241</span>
+                  <span class="badge bg-success bg-opacity-10 text-success text-6xs rounded-xs">+18 Today</span>
+                </div>
+                <span class="text-6xs text-muted mt-auto">100% matched fills</span>
+              </div>
+            </div>
+            <!-- 3. Cancelled Orders -->
+            <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+              <div class="glass-card p-3 d-flex flex-column h-100">
+                <span class="text-5xs text-muted text-uppercase font-mono mb-1">Cancelled Orders</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-4 fw-bold text-secondary font-mono" id="counter-cancelled-orders">14</span>
+                  <span class="badge bg-secondary bg-opacity-15 text-secondary text-6xs rounded-xs">Manual</span>
+                </div>
+                <span class="text-6xs text-muted mt-auto">Revoked or expired</span>
+              </div>
+            </div>
+            <!-- 4. Pending Orders -->
+            <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+              <div class="glass-card p-3 d-flex flex-column h-100">
+                <span class="text-5xs text-muted text-uppercase font-mono mb-1">Pending Orders</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-4 fw-bold text-info font-mono" id="counter-pending-orders">2</span>
+                  <span class="badge bg-info bg-opacity-10 text-info text-6xs rounded-xs">Escrow</span>
+                </div>
+                <span class="text-6xs text-muted mt-auto">Awaiting confirmation</span>
+              </div>
+            </div>
+            <!-- 5. Partially Filled -->
+            <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+              <div class="glass-card p-3 d-flex flex-column h-100">
+                <span class="text-5xs text-muted text-uppercase font-mono mb-1">Partially Filled</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-4 fw-bold text-light font-mono" id="counter-partial-orders">1</span>
+                  <span class="badge bg-light bg-opacity-10 text-light text-6xs rounded-xs font-mono">40%</span>
+                </div>
+                <span class="text-6xs text-muted mt-auto">Active partial match</span>
+              </div>
+            </div>
+            <!-- 6. Total Order Value -->
+            <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+              <div class="glass-card p-3 d-flex flex-column h-100">
+                <span class="text-5xs text-muted text-uppercase font-mono mb-1">Total Value</span>
+                <div class="d-flex align-items-center gap-1">
+                  <span class="fs-4 fw-bold text-light font-mono" style="letter-spacing: -0.5px;">$412,890</span>
+                  <span class="text-6xs text-success font-mono"><i class="bi bi-caret-up-fill"></i>0.8%</span>
+                </div>
+                <span class="text-6xs text-muted mt-auto">On-chain locked balance</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAYOUT CONTAINER GRID -->
+          <div class="row g-4">
+
+            <!-- LEFT MAIN COLS (9/12) -->
+            <div class="col-lg-9">
+
+              <!-- FILTER BAR -->
+              <div class="glass-card p-4 mb-4" data-aos="fade-up" data-aos-delay="40">
+                <div class="d-flex align-items-center justify-content-between border-bottom border-light pb-3 mb-3">
+                  <h6 class="fw-bold text-light text-uppercase text-2xs mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-funnel text-warning"></i> Advanced Filtering Console
+                  </h6>
+                  <button class="btn btn-xs btn-outline-danger font-mono text-5xs text-uppercase py-1" onclick="resetAllFilters()">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+                  </button>
+                </div>
+
+                <div class="row g-3">
+                  <!-- Search Order -->
+                  <div class="col-md-4">
+                    <label class="text-5xs text-muted text-uppercase font-mono d-block mb-1">Search ID or Instrument</label>
+                    <div class="position-relative">
+                      <input type="text" class="search-input-field text-3xs w-100 py-2 ps-4 pe-3" id="filter-search-input" placeholder="e.g. ORD-9284 or BTC" onkeyup="filterOrdersTable()">
+                      <i class="bi bi-search position-absolute text-muted" style="left: 12px; top: 50%; transform: translateY(-50%);"></i>
+                    </div>
+                  </div>
+
+                  <!-- Trading Pair -->
+                  <div class="col-6 col-md-2">
+                    <label class="text-5xs text-muted text-uppercase font-mono d-block mb-1">Trading Instrument</label>
+                    <select class="form-select text-3xs py-2 bg-dark border-light text-light" id="filter-pair-select" onchange="filterOrdersTable()">
+                      <option value="ALL">All Pairs</option>
+                      <option value="BTC/USDT">BTC/USDT</option>
+                      <option value="ETH/USDT">ETH/USDT</option>
+                      <option value="SOL/USDT">SOL/USDT</option>
+                      <option value="ADA/USDT">ADA/USDT</option>
+                    </select>
+                  </div>
+
+                  <!-- Status Select -->
+                  <div class="col-6 col-md-2">
+                    <label class="text-5xs text-muted text-uppercase font-mono d-block mb-1">Execution Status</label>
+                    <select class="form-select text-3xs py-2 bg-dark border-light text-light" id="filter-status-select" onchange="filterOrdersTable()">
+                      <option value="ALL">All Status</option>
+                      <option value="Open">Open</option>
+                      <option value="Partially Filled">Partially Filled</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Filled">Filled</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                  </div>
+
+                  <!-- Date Range -->
+                  <div class="col-md-4">
+                    <label class="text-5xs text-muted text-uppercase font-mono d-block mb-1">Creation Horizon</label>
+                    <select class="form-select text-3xs py-2 bg-dark border-light text-light" id="filter-date-select" onchange="filterOrdersTable()">
+                      <option value="ALL">Lifetime Ledger</option>
+                      <option value="TODAY">Today (Last 24 Hours)</option>
+                      <option value="WEEK">Weekly Log (7 Days)</option>
+                      <option value="MONTH">Monthly Cycle (30 Days)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Custom Order Protocol Pills -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-3 border-top border-light">
+                  <span class="text-5xs text-muted text-uppercase font-mono me-2">Execution Protocol:</span>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs active" data-type="ALL" onclick="setOrderProtocol(this)">All Methods</button>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs" data-type="Limit" onclick="setOrderProtocol(this)">Limit</button>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs" data-type="Market" onclick="setOrderProtocol(this)">Market</button>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs" data-type="Stop Limit" onclick="setOrderProtocol(this)">Stop Limit</button>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs" data-type="OCO" onclick="setOrderProtocol(this)">OCO (UI-Only)</button>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs" data-type="TWAP" onclick="setOrderProtocol(this)">TWAP (UI-Only)</button>
+                  <button class="btn btn-xs filter-pill px-3 py-1 rounded-xs text-4xs" data-type="VWAP" onclick="setOrderProtocol(this)">VWAP (UI-Only)</button>
+                </div>
+              </div>
+
+              <!-- BULK ACTIONS CONTROL & ACTIVE COUNTER -->
+              <div class="glass-card p-3 mb-4 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3" data-aos="fade-up" data-aos-delay="50">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="floating-comp-icon bg-warning bg-opacity-10 text-warning rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+                    <i class="bi bi-stack"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold text-xs text-light mb-0">Bulk Order Execution Engine</h6>
+                    <p class="text-5xs text-secondary mb-0 font-mono" id="bulk-selection-count">0 of 6 orders selected for processing</p>
+                  </div>
+                </div>
+                <div class="d-flex flex-row flex-wrap align-items-center gap-2">
+                  <button class="btn btn-xs btn-outline-danger py-2 px-3 text-5xs text-uppercase font-mono disabled" id="btn-bulk-cancel" onclick="triggerBulkAction('cancel')">
+                    <i class="bi bi-trash me-1"></i> Cancel Selected
+                  </button>
+                  <button class="btn btn-xs btn-outline-warning py-2 px-3 text-5xs text-uppercase font-mono" onclick="triggerBulkAction('export')">
+                    <i class="bi bi-download me-1"></i> Export Ledger (.CSV)
+                  </button>
+                  <button class="btn btn-xs btn-outline-light py-2 px-3 text-5xs text-uppercase font-mono disabled" id="btn-bulk-duplicate" onclick="triggerBulkAction('duplicate')">
+                    <i class="bi bi-files me-1"></i> Duplicate
+                  </button>
+                  <button class="btn btn-xs btn-outline-secondary py-2 px-3 text-5xs text-uppercase font-mono disabled" id="btn-bulk-archive" onclick="triggerBulkAction('archive')">
+                    <i class="bi bi-archive me-1"></i> Archive Logs
+                  </button>
+                </div>
+              </div>
+
+              <!-- OPEN ACTIVE ORDERS TABLE -->
+              <div class="glass-card mb-4" data-aos="fade-up" data-aos-delay="60">
+                <div class="p-3 border-bottom border-light d-flex align-items-center justify-content-between bg-black bg-opacity-20">
+                  <h6 class="fw-bold text-light text-uppercase text-2xs mb-0 d-flex align-items-center gap-2">
+                    <span class="badge bg-warning p-1 rounded-circle pulse-indicator" style="width: 8px; height: 8px; display: inline-block;"></span> Active Spot Mempool Orders
+                  </h6>
+                  <span class="text-5xs text-muted font-mono text-uppercase">Standard Ledger Access</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-dark table-borderless align-middle mb-0 table-custom text-3xs" id="open-orders-table">
+                    <thead>
+                      <tr class="text-muted font-mono border-bottom border-light text-uppercase" style="font-size: 0.6rem;">
+                        <th class="ps-3" style="width: 40px;">
+                          <input type="checkbox" class="form-check-input bg-dark border-light cursor-pointer" id="select-all-orders" onchange="toggleSelectAll(this)">
+                        </th>
+                        <th>Order ID</th>
+                        <th>Instrument</th>
+                        <th>Side</th>
+                        <th>Type</th>
+                        <th>Target Price</th>
+                        <th>Total Size</th>
+                        <th>Execution</th>
+                        <th>Awaiting</th>
+                        <th>State</th>
+                        <th>Created At</th>
+                        <th class="text-end pe-3">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- BTC Limit Buy -->
+                      <tr data-id="ORD-9284" data-pair="BTC/USDT" data-side="BUY" data-type="Limit" data-date="TODAY">
+                        <td class="ps-3">
+                          <input type="checkbox" class="form-check-input bg-dark border-light cursor-pointer row-checkbox" onchange="updateBulkCounter()">
+                        </td>
+                        <td class="font-mono text-light fw-bold cursor-pointer" onclick="inspectOrder('ORD-9284')">ORD-9284</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-currency-bitcoin text-warning fs-6"></i>
+                            <span class="fw-bold text-light">BTC/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="badge bg-success bg-opacity-10 text-success text-5xs px-2 py-1 rounded-xs fw-bold">BUY</span></td>
+                        <td><span class="text-secondary">Limit</span></td>
+                        <td class="font-mono text-light">$112,450.00</td>
+                        <td class="font-mono text-light">0.2500 BTC</td>
+                        <td style="min-width: 100px;">
+                          <div class="d-flex align-items-center gap-1">
+                            <div class="progress bg-secondary bg-opacity-20 w-100" style="height: 4px; border-radius: 2px;">
+                              <div class="progress-bar bg-warning" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-mono text-5xs text-secondary">40%</span>
+                          </div>
+                        </td>
+                        <td class="font-mono text-secondary">0.1500 BTC</td>
+                        <td><span class="badge bg-warning bg-opacity-10 text-warning text-5xs px-2 py-1 rounded-xs font-mono">Partially Filled</span></td>
+                        <td class="font-mono text-muted">2026-07-05 11:24:02</td>
+                        <td class="text-end pe-3">
+                          <div class="d-flex justify-content-end gap-1">
+                            <button class="btn btn-xs btn-dark border-light text-warning" onclick="inspectOrder('ORD-9284')" data-tooltip="View Details"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-info" onclick="modifyOrder('ORD-9284')" data-tooltip="Modify Terms"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-danger" onclick="cancelOrder('ORD-9284')" data-tooltip="Cancel Order"><i class="bi bi-x-lg"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-secondary" onclick="duplicateOrder('ORD-9284')" data-tooltip="Duplicate Order"><i class="bi bi-files"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                      
+                      <!-- ETH Stop Limit Sell -->
+                      <tr data-id="ORD-8371" data-pair="ETH/USDT" data-side="SELL" data-type="Stop Limit" data-date="TODAY">
+                        <td class="ps-3">
+                          <input type="checkbox" class="form-check-input bg-dark border-light cursor-pointer row-checkbox" onchange="updateBulkCounter()">
+                        </td>
+                        <td class="font-mono text-light fw-bold cursor-pointer" onclick="inspectOrder('ORD-8371')">ORD-8371</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-database text-info fs-6"></i>
+                            <span class="fw-bold text-light">ETH/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="badge bg-danger bg-opacity-10 text-danger text-5xs px-2 py-1 rounded-xs fw-bold">SELL</span></td>
+                        <td><span class="text-secondary">Stop Limit</span></td>
+                        <td class="font-mono text-light">$3,420.00</td>
+                        <td class="font-mono text-light">2.5000 ETH</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <div class="progress bg-secondary bg-opacity-20 w-100" style="height: 4px; border-radius: 2px;">
+                              <div class="progress-bar bg-danger" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-mono text-5xs text-secondary">0%</span>
+                          </div>
+                        </td>
+                        <td class="font-mono text-secondary">2.5000 ETH</td>
+                        <td><span class="badge bg-warning bg-opacity-10 text-warning text-5xs px-2 py-1 rounded-xs font-mono">Open</span></td>
+                        <td class="font-mono text-muted">2026-07-05 09:12:44</td>
+                        <td class="text-end pe-3">
+                          <div class="d-flex justify-content-end gap-1">
+                            <button class="btn btn-xs btn-dark border-light text-warning" onclick="inspectOrder('ORD-8371')" data-tooltip="View Details"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-info" onclick="modifyOrder('ORD-8371')" data-tooltip="Modify Terms"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-danger" onclick="cancelOrder('ORD-8371')" data-tooltip="Cancel Order"><i class="bi bi-x-lg"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-secondary" onclick="duplicateOrder('ORD-8371')" data-tooltip="Duplicate Order"><i class="bi bi-files"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- SOL Limit Buy -->
+                      <tr data-id="ORD-7491" data-pair="SOL/USDT" data-side="BUY" data-type="Limit" data-date="TODAY">
+                        <td class="ps-3">
+                          <input type="checkbox" class="form-check-input bg-dark border-light cursor-pointer row-checkbox" onchange="updateBulkCounter()">
+                        </td>
+                        <td class="font-mono text-light fw-bold cursor-pointer" onclick="inspectOrder('ORD-7491')">ORD-7491</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-coin text-success fs-6"></i>
+                            <span class="fw-bold text-light">SOL/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="badge bg-success bg-opacity-10 text-success text-5xs px-2 py-1 rounded-xs fw-bold">BUY</span></td>
+                        <td><span class="text-secondary">Limit</span></td>
+                        <td class="font-mono text-light">$142.50</td>
+                        <td class="font-mono text-light">15.0000 SOL</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <div class="progress bg-secondary bg-opacity-20 w-100" style="height: 4px; border-radius: 2px;">
+                              <div class="progress-bar bg-warning" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-mono text-5xs text-secondary">0%</span>
+                          </div>
+                        </td>
+                        <td class="font-mono text-secondary">15.0000 SOL</td>
+                        <td><span class="badge bg-warning bg-opacity-10 text-warning text-5xs px-2 py-1 rounded-xs font-mono">Open</span></td>
+                        <td class="font-mono text-muted">2026-07-05 08:34:12</td>
+                        <td class="text-end pe-3">
+                          <div class="d-flex justify-content-end gap-1">
+                            <button class="btn btn-xs btn-dark border-light text-warning" onclick="inspectOrder('ORD-7491')" data-tooltip="View Details"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-info" onclick="modifyOrder('ORD-7491')" data-tooltip="Modify Terms"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-danger" onclick="cancelOrder('ORD-7491')" data-tooltip="Cancel Order"><i class="bi bi-x-lg"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-secondary" onclick="duplicateOrder('ORD-7491')" data-tooltip="Duplicate Order"><i class="bi bi-files"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ADA Limit Sell -->
+                      <tr data-id="ORD-6391" data-pair="ADA/USDT" data-side="SELL" data-type="Limit" data-date="WEEK">
+                        <td class="ps-3">
+                          <input type="checkbox" class="form-check-input bg-dark border-light cursor-pointer row-checkbox" onchange="updateBulkCounter()">
+                        </td>
+                        <td class="font-mono text-light fw-bold cursor-pointer" onclick="inspectOrder('ORD-6391')">ORD-6391</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-gear-fill text-primary fs-6"></i>
+                            <span class="fw-bold text-light">ADA/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="badge bg-danger bg-opacity-10 text-danger text-5xs px-2 py-1 rounded-xs fw-bold">SELL</span></td>
+                        <td><span class="text-secondary">Limit</span></td>
+                        <td class="font-mono text-light">$0.4500</td>
+                        <td class="font-mono text-light">1,000 ADA</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <div class="progress bg-secondary bg-opacity-20 w-100" style="height: 4px; border-radius: 2px;">
+                              <div class="progress-bar bg-danger" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-mono text-5xs text-secondary">0%</span>
+                          </div>
+                        </td>
+                        <td class="font-mono text-secondary">1,000 ADA</td>
+                        <td><span class="badge bg-info bg-opacity-10 text-info text-5xs px-2 py-1 rounded-xs font-mono">Pending</span></td>
+                        <td class="font-mono text-muted">2026-07-03 14:15:22</td>
+                        <td class="text-end pe-3">
+                          <div class="d-flex justify-content-end gap-1">
+                            <button class="btn btn-xs btn-dark border-light text-warning" onclick="inspectOrder('ORD-6391')" data-tooltip="View Details"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-info" onclick="modifyOrder('ORD-6391')" data-tooltip="Modify Terms"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-danger" onclick="cancelOrder('ORD-6391')" data-tooltip="Cancel Order"><i class="bi bi-x-lg"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-secondary" onclick="duplicateOrder('ORD-6391')" data-tooltip="Duplicate Order"><i class="bi bi-files"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- BTC Market Buy -->
+                      <tr data-id="ORD-5412" data-pair="BTC/USDT" data-side="BUY" data-type="Market" data-date="WEEK">
+                        <td class="ps-3">
+                          <input type="checkbox" class="form-check-input bg-dark border-light cursor-pointer row-checkbox" onchange="updateBulkCounter()">
+                        </td>
+                        <td class="font-mono text-light fw-bold cursor-pointer" onclick="inspectOrder('ORD-5412')">ORD-5412</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-currency-bitcoin text-warning fs-6"></i>
+                            <span class="fw-bold text-light">BTC/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="badge bg-success bg-opacity-10 text-success text-5xs px-2 py-1 rounded-xs fw-bold">BUY</span></td>
+                        <td><span class="text-secondary">Market</span></td>
+                        <td class="font-mono text-light">Market (Est. $112,410)</td>
+                        <td class="font-mono text-light">0.0500 BTC</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <div class="progress bg-secondary bg-opacity-20 w-100" style="height: 4px; border-radius: 2px;">
+                              <div class="progress-bar bg-warning" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-mono text-5xs text-secondary">0%</span>
+                          </div>
+                        </td>
+                        <td class="font-mono text-secondary">0.0500 BTC</td>
+                        <td><span class="badge bg-info bg-opacity-10 text-info text-5xs px-2 py-1 rounded-xs font-mono">Pending</span></td>
+                        <td class="font-mono text-muted">2026-07-02 18:22:11</td>
+                        <td class="text-end pe-3">
+                          <div class="d-flex justify-content-end gap-1">
+                            <button class="btn btn-xs btn-dark border-light text-warning" onclick="inspectOrder('ORD-5412')" data-tooltip="View Details"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-info" onclick="modifyOrder('ORD-5412')" data-tooltip="Modify Terms"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-danger" onclick="cancelOrder('ORD-5412')" data-tooltip="Cancel Order"><i class="bi bi-x-lg"></i></button>
+                            <button class="btn btn-xs btn-dark border-light text-secondary" onclick="duplicateOrder('ORD-5412')" data-tooltip="Duplicate Order"><i class="bi bi-files"></i></button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- EXPANDED DETAILED ORDER INSPECTOR PANEL -->
+              <div id="inspector-wrapper-card" class="glass-card p-4 mb-4" style="display: none;" data-aos="zoom-in">
+                <div class="d-flex align-items-center justify-content-between border-bottom border-light pb-3 mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-zoom-in text-warning fs-5"></i>
+                    <div>
+                      <h6 class="fw-bold text-light text-uppercase text-2xs mb-0">High-Fidelity Order Inspector</h6>
+                      <p class="text-5xs text-muted mb-0 font-mono">Auditing Ticket: <span id="inspect-id-badge" class="text-warning">ORD-9284</span></p>
+                    </div>
+                  </div>
+                  <button class="btn-close btn-close-white fs-6" onclick="closeInspector()"></button>
+                </div>
+
+                <div class="row g-4">
+                  <!-- Section 1: Core Order Properties -->
+                  <div class="col-md-4 border-end border-light">
+                    <h6 class="fw-bold text-5xs text-muted text-uppercase font-mono mb-2">Order Properties</h6>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Instrument Pair</span>
+                        <span class="text-4xs text-light fw-bold font-mono" id="inspect-pair">BTC/USDT</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Execution Side</span>
+                        <span class="badge bg-success bg-opacity-10 text-success text-5xs px-2" id="inspect-side">BUY</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Order Type</span>
+                        <span class="text-4xs text-light font-mono" id="inspect-type">Limit Order</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Execution Price</span>
+                        <span class="text-4xs text-light font-mono fw-bold text-warning" id="inspect-price">$112,450.00</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Order UUID Hash</span>
+                        <span class="text-5xs text-secondary font-mono">0x28f9d...0a31</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Estimated Value</span>
+                        <span class="text-4xs text-success font-mono fw-bold" id="inspect-est-value">$28,112.50</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Section 2: Execution Status and Router -->
+                  <div class="col-md-4 border-end border-light">
+                    <h6 class="fw-bold text-5xs text-muted text-uppercase font-mono mb-2">Execution Pipeline</h6>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Total Size</span>
+                        <span class="text-4xs text-light font-mono" id="inspect-amount">0.2500 BTC</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Executed Size</span>
+                        <span class="text-4xs text-success font-mono" id="inspect-executed">0.1000 BTC</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Remaining Balance</span>
+                        <span class="text-4xs text-warning font-mono" id="inspect-remaining">0.1500 BTC</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Matching Latency</span>
+                        <span class="text-4xs text-light font-mono">14.2 ms (Optimal)</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Routing Index</span>
+                        <span class="text-5xs text-muted font-mono">Direct Node: US-EAST-01</span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <span class="text-4xs text-secondary">Maker/Taker Tier</span>
+                        <span class="text-4xs text-light font-mono">VIP Tier 3 (Maker: 0.015%)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Section 3: Fee Breakdown and Timeline -->
+                  <div class="col-md-4">
+                    <h6 class="fw-bold text-5xs text-muted text-uppercase font-mono mb-2">On-Chain Timeline</h6>
+                    <div class="timeline-container text-4xs">
+                      <div class="timeline-item pb-1">
+                        <span class="timeline-badge"></span>
+                        <span class="text-light fw-bold">Order Created</span>
+                        <span class="text-6xs text-muted d-block font-mono">11:24:02 - Handshake Success</span>
+                      </div>
+                      <div class="timeline-item pb-1">
+                        <span class="timeline-badge"></span>
+                        <span class="text-light fw-bold">Routed to Mempool</span>
+                        <span class="text-6xs text-muted d-block font-mono">11:24:03 - Consensus Blocked</span>
+                      </div>
+                      <div class="timeline-item">
+                        <span class="timeline-badge border-warning text-warning"></span>
+                        <span class="text-warning fw-bold">Partially Filled (40%)</span>
+                        <span class="text-6xs text-muted d-block font-mono">11:24:10 - 0.1 BTC Filled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HISTORICAL ORDER REGISTRY TABLE -->
+              <div class="glass-card mb-4" data-aos="fade-up" data-aos-delay="70">
+                <div class="p-3 border-bottom border-light d-flex align-items-center justify-content-between bg-black bg-opacity-20">
+                  <h6 class="fw-bold text-light text-uppercase text-2xs mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-clock-history text-secondary"></i> Executed Order Registry (Last 30 Days)
+                  </h6>
+                  <span class="text-5xs text-muted font-mono text-uppercase">Archived Database Logs</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-dark table-borderless align-middle mb-0 table-custom text-3xs" id="historical-orders-table">
+                    <thead>
+                      <tr class="text-muted font-mono border-bottom border-light text-uppercase" style="font-size: 0.6rem;">
+                        <th class="ps-3">Order ID</th>
+                        <th>Instrument</th>
+                        <th>Type</th>
+                        <th>Execution Price</th>
+                        <th>Total Volume</th>
+                        <th>Fee Paid</th>
+                        <th>Realized Profit</th>
+                        <th>Outcome</th>
+                        <th class="pe-3">Cleared Time</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- History 1 -->
+                      <tr data-pair="ETH/USDT" data-type="Market" data-date="MONTH">
+                        <td class="ps-3 font-mono text-secondary">ORD-7291</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-database text-info fs-6"></i>
+                            <span class="fw-bold text-light">ETH/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="text-secondary">Market</span></td>
+                        <td class="font-mono text-light">$3,425.50</td>
+                        <td class="font-mono text-light">1.2000 ETH</td>
+                        <td class="font-mono text-secondary">0.00018 ETH ($0.61)</td>
+                        <td><span class="text-success font-mono">+$12.45</span></td>
+                        <td><span class="badge bg-success bg-opacity-10 text-success text-5xs px-2 py-1 rounded-xs font-mono">Filled</span></td>
+                        <td class="font-mono text-muted pe-3">2026-07-04 18:12:44</td>
+                      </tr>
+
+                      <!-- History 2 -->
+                      <tr data-pair="BTC/USDT" data-type="Limit" data-date="MONTH">
+                        <td class="ps-3 font-mono text-secondary">ORD-6120</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-currency-bitcoin text-warning fs-6"></i>
+                            <span class="fw-bold text-light">BTC/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="text-secondary">Limit</span></td>
+                        <td class="font-mono text-light">$112,000.00</td>
+                        <td class="font-mono text-light">0.1000 BTC</td>
+                        <td class="font-mono text-secondary">0.000015 BTC ($1.68)</td>
+                        <td><span class="text-success font-mono">+$42.10</span></td>
+                        <td><span class="badge bg-success bg-opacity-10 text-success text-5xs px-2 py-1 rounded-xs font-mono">Filled</span></td>
+                        <td class="font-mono text-muted pe-3">2026-07-03 11:20:02</td>
+                      </tr>
+
+                      <!-- History 3 -->
+                      <tr data-pair="SOL/USDT" data-type="Stop Limit" data-date="MONTH">
+                        <td class="ps-3 font-mono text-secondary">ORD-5192</td>
+                        <td>
+                          <div class="d-flex align-items-center gap-1">
+                            <i class="bi bi-coin text-success fs-6"></i>
+                            <span class="fw-bold text-light">SOL/USDT</span>
+                          </div>
+                        </td>
+                        <td><span class="text-secondary">Stop Limit</span></td>
+                        <td class="font-mono text-light">$145.00</td>
+                        <td class="font-mono text-light">20.0000 SOL</td>
+                        <td class="font-mono text-secondary">--</td>
+                        <td><span class="text-secondary font-mono">$0.00</span></td>
+                        <td><span class="badge bg-secondary bg-opacity-15 text-secondary text-5xs px-2 py-1 rounded-xs font-mono">Cancelled</span></td>
+                        <td class="font-mono text-muted pe-3">2026-07-01 09:15:32</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- ANALYTICS PLOTS & GRAPH CONTAINERS -->
+              <div class="row g-4" data-aos="fade-up" data-aos-delay="80">
+                <!-- Plot 1: Volume Spline -->
+                <div class="col-md-6">
+                  <div class="glass-card p-4 h-100">
+                    <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-3">Order Flow Volume</h6>
+                    <div class="d-flex justify-content-between mb-3 text-4xs font-mono text-secondary">
+                      <span>Total Executed Value: $1.24M</span>
+                      <span class="text-success"><i class="bi bi-caret-up-fill"></i>14.2% MoM</span>
+                    </div>
+                    <!-- Inline SVG Chart representing Spline Chart for Volume -->
+                    <div class="position-relative" style="height: 180px;">
+                      <svg viewBox="0 0 400 150" class="w-100 h-100">
+                        <defs>
+                          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <!-- Grid lines -->
+                        <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2,2"/>
+                        <line x1="0" y1="75" x2="400" y2="75" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2,2"/>
+                        <line x1="0" y1="120" x2="400" y2="120" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2,2"/>
+                        <!-- Spline Line Area -->
+                        <path d="M 0 110 Q 50 130 100 80 T 200 40 T 300 90 T 400 30 L 400 150 L 0 150 Z" fill="url(#chartGrad)" />
+                        <!-- Spline Stroke -->
+                        <path class="spline-path" d="M 0 110 Q 50 130 100 80 T 200 40 T 300 90 T 400 30" fill="none" stroke="var(--color-primary)" stroke-width="2" />
+                      </svg>
+                      <div class="position-absolute bottom-0 start-0 w-100 d-flex justify-content-between px-1 text-6xs font-mono text-muted">
+                        <span>Jun 1</span>
+                        <span>Jun 8</span>
+                        <span>Jun 15</span>
+                        <span>Jun 22</span>
+                        <span>Jun 30</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Plot 2: Ratio Gauge and Success Rate -->
+                <div class="col-md-6">
+                  <div class="glass-card p-4 h-100">
+                    <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-3">Order Success Metrics</h6>
+                    <div class="row g-3 h-100 align-items-center">
+                      <div class="col-6">
+                        <span class="text-5xs text-muted text-uppercase font-mono d-block mb-1">Buy vs Sell Execution</span>
+                        <!-- Custom ratio bars -->
+                        <div class="d-flex flex-column gap-2">
+                          <div>
+                            <div class="d-flex justify-content-between text-6xs font-mono mb-1">
+                              <span class="text-success">BUYING FLOW</span>
+                              <span class="text-light">58%</span>
+                            </div>
+                            <div class="progress bg-secondary bg-opacity-20" style="height: 6px; border-radius: 3px;">
+                              <div class="progress-bar bg-success" style="width: 58%;"></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div class="d-flex justify-content-between text-6xs font-mono mb-1">
+                              <span class="text-danger">SELLING FLOW</span>
+                              <span class="text-light">42%</span>
+                            </div>
+                            <div class="progress bg-secondary bg-opacity-20" style="height: 6px; border-radius: 3px;">
+                              <div class="progress-bar bg-danger" style="width: 42%;"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-6 text-center">
+                        <span class="text-5xs text-muted text-uppercase font-mono d-block mb-2">Completion Rate</span>
+                        <div class="position-relative d-inline-block">
+                          <!-- Minimal SVG circle progress -->
+                          <svg width="80" height="80" viewBox="0 0 36 36" class="circular-chart" style="transform: rotate(-90deg);">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2.5" />
+                            <path class="circle" stroke-dasharray="94.5, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" />
+                          </svg>
+                          <div class="position-absolute top-50 start-50 translate-middle">
+                            <span class="fw-bold text-xs text-light font-mono">94.5%</span>
+                          </div>
+                        </div>
+                        <span class="text-6xs text-muted d-block mt-1">Completion optimization high</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN SIDEBAR WIDGETS (3/12) -->
+            <div class="col-lg-3">
+
+              <!-- ORDER ANALYTICS STATIC STATS -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-up" data-aos-delay="40">
+                <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-3">Order Analytics Summary</h6>
+                <div class="d-flex flex-column gap-3">
+                  <div class="border-bottom border-light pb-2">
+                    <span class="text-5xs text-muted text-uppercase font-mono d-block">Largest Spot Execution</span>
+                    <span class="text-3xs text-light font-mono fw-bold">1.5200 BTC <span class="text-muted">($170,924.00)</span></span>
+                  </div>
+                  <div class="border-bottom border-light pb-2">
+                    <span class="text-5xs text-muted text-uppercase font-mono d-block">Smallest Spot Ticket</span>
+                    <span class="text-3xs text-light font-mono fw-bold">12.50 SOL <span class="text-muted">($1,781.25)</span></span>
+                  </div>
+                  <div class="border-bottom border-light pb-2">
+                    <span class="text-5xs text-muted text-uppercase font-mono d-block">Most Traded Pair</span>
+                    <span class="text-3xs text-warning font-mono fw-bold">BTC/USDT <span class="text-muted">(62% share)</span></span>
+                  </div>
+                  <div>
+                    <span class="text-5xs text-muted text-uppercase font-mono d-block">Average Match Velocity</span>
+                    <span class="text-3xs text-success font-mono fw-bold">14.2 milliseconds</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RECENT TIMELINE OF SYSTEM ACTIVITY -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-up" data-aos-delay="50">
+                <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-3">Matching Timeline</h6>
+                <div class="timeline-container text-4xs">
+                  <div class="timeline-item">
+                    <span class="timeline-badge border-warning"></span>
+                    <span class="text-light fw-bold">Order Created</span>
+                    <p class="text-6xs text-muted mb-0 font-mono">ORD-9284 SOL/USDT at 11:24</p>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-badge border-success"></span>
+                    <span class="text-success fw-bold">Consensus Filled</span>
+                    <p class="text-6xs text-muted mb-0 font-mono">ORD-8310 BTC/USDT matches at 10:45</p>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-badge border-danger"></span>
+                    <span class="text-danger fw-bold">Order Cancelled</span>
+                    <p class="text-6xs text-muted mb-0 font-mono">ORD-7221 ETH/USDT revoked by user at 09:12</p>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-badge border-warning"></span>
+                    <span class="text-light fw-bold">Order Modified</span>
+                    <p class="text-6xs text-muted mb-0 font-mono">ORD-5412 BTC price updated at 08:44</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RECENT TRADES FEED -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-up" data-aos-delay="60">
+                <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-3">Live Network Executions</h6>
+                <div class="d-flex flex-column gap-2" id="live-trades-feed">
+                  <!-- Trade 1 -->
+                  <div class="d-flex align-items-center justify-content-between p-2 rounded bg-black bg-opacity-20">
+                    <div>
+                      <span class="text-4xs fw-bold text-success font-mono">BTC/USDT BUY</span>
+                      <span class="text-6xs text-muted d-block font-mono">11:25:31 • Match #94821</span>
+                    </div>
+                    <div class="text-end font-mono text-3xs">
+                      <span class="text-light fw-bold">$112,410.50</span>
+                      <span class="text-muted d-block text-6xs">0.0245 BTC</span>
+                    </div>
+                  </div>
+                  <!-- Trade 2 -->
+                  <div class="d-flex align-items-center justify-content-between p-2 rounded bg-black bg-opacity-20">
+                    <div>
+                      <span class="text-4xs fw-bold text-danger font-mono">ETH/USDT SELL</span>
+                      <span class="text-6xs text-muted d-block font-mono">11:25:29 • Match #94820</span>
+                    </div>
+                    <div class="text-end font-mono text-3xs">
+                      <span class="text-light fw-bold">$3,425.10</span>
+                      <span class="text-muted d-block text-6xs">1.5000 ETH</span>
+                    </div>
+                  </div>
+                  <!-- Trade 3 -->
+                  <div class="d-flex align-items-center justify-content-between p-2 rounded bg-black bg-opacity-20">
+                    <div>
+                      <span class="text-4xs fw-bold text-success font-mono">SOL/USDT BUY</span>
+                      <span class="text-6xs text-muted d-block font-mono">11:25:12 • Match #94819</span>
+                    </div>
+                    <div class="text-end font-mono text-3xs">
+                      <span class="text-light fw-bold">$142.45</span>
+                      <span class="text-muted d-block text-6xs">35.45 SOL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TRADING GUIDES & TIPS -->
+              <div class="glass-card p-3 mb-4" data-aos="fade-up" data-aos-delay="70">
+                <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-2">Protocol Desk Tips</h6>
+                <div class="d-flex align-items-start gap-2 text-4xs text-secondary mb-2">
+                  <i class="bi bi-info-circle text-warning mt-1"></i>
+                  <p class="mb-0"><strong>Limit orders</strong> place your terms in the order book, securing maker rebate tiers instead of taker tariffs.</p>
+                </div>
+                <div class="d-flex align-items-start gap-2 text-4xs text-secondary">
+                  <i class="bi bi-shield-check text-success mt-1"></i>
+                  <p class="mb-0">Deploy <strong>Stop-Limit Orders</strong> on volatile pairs to protect collateral asset downside locks.</p>
+                </div>
+              </div>
+
+              <!-- EXCHANGE ANNOUNCEMENTS -->
+              <div class="glass-card p-3" data-aos="fade-up" data-aos-delay="80">
+                <h6 class="fw-bold text-light text-uppercase text-2xs border-bottom border-light pb-2 mb-2">Announcements</h6>
+                <div class="d-flex flex-column gap-2 font-sans text-4xs text-secondary">
+                  <div>
+                    <a href="/pages/contact.html" class="text-light fw-bold text-decoration-none hover-primary">Protocol Fee Rate Adjustment</a>
+                    <span class="text-6xs text-muted d-block font-mono">Effective 2026-07-10 00:00 UTC</span>
+                  </div>
+                  <div>
+                    <a href="/pages/contact.html" class="text-light fw-bold text-decoration-none hover-primary">New Sol/USDT Margin Listings</a>
+                    <span class="text-6xs text-muted d-block font-mono">Consensus execution live now</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </main>
+
+        <!-- FOOTER BLOCK -->
+        <footer class="mt-auto border-top border-light py-4 bg-black bg-opacity-35 text-center text-secondary text-5xs font-mono">
+          <div class="container-fluid d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 px-4">
+            <span>&copy; 2026 CyberVault Protocol. Secure Blockchain Settlement Engine.</span>
+            <div class="d-flex align-items-center gap-3">
+              <a href="/pages/contact.html" class="text-secondary text-decoration-none hover-primary">Priority Desk</a>
+              <a href="/pages/pricing.html" class="text-secondary text-decoration-none hover-primary">Tariff Rates</a>
+              <span class="text-success"><i class="bi bi-shield-fill-check"></i> Security Grade A+</span>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION COMPONENT -->
+    <div id="dashboardToast" class="toast-custom position-fixed bottom-0 end-0 m-4 p-3 border border-light rounded-md bg-dark" style="z-index: 9999; display: none; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;">
+      <div class="d-flex align-items-center gap-2">
+        <div class="floating-comp-icon bg-success bg-opacity-15 text-success rounded p-1" id="toast-icon-wrapper" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
+          <i id="toast-icon" class="bi bi-check-circle-fill"></i>
+        </div>
+        <div>
+          <h6 class="fw-bold text-xs text-light mb-0" id="toast-title">Toast Title</h6>
+          <p class="text-5xs text-secondary mb-0" id="toast-message">Detailed toast notification description block here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Library JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- Custom Main JS -->
+    <script src="/assets/js/main.js"></script>
+
+    <!-- Interactive script controls -->
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+
+      // Web Audio API beep sound
+      function triggerLocalBeep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(800, ctx.currentTime);
+          gain.gain.setValueAtTime(0.015, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.05);
+        } catch (e) {
+          console.log('AudioContext blocked');
+        }
+      }
+
+      // Show secure toast notifications
+      let toastTimer;
+      function showToast(title, msg, iconClass = 'bi-check-circle-fill', bgTheme = 'bg-success') {
+        const toast = document.getElementById('dashboardToast');
+        const tTitle = document.getElementById('toast-title');
+        const tMsg = document.getElementById('toast-message');
+        const tIcon = document.getElementById('toast-icon');
+        const iconWrapper = document.getElementById('toast-icon-wrapper');
+
+        tTitle.innerText = title;
+        tMsg.innerText = msg;
+        tIcon.className = `bi ${iconClass}`;
+        
+        // Remove old classes and apply the correct theme bg/text
+        iconWrapper.className = `floating-comp-icon ${bgTheme} bg-opacity-15 rounded p-1`;
+        if (bgTheme.includes('success')) {
+          iconWrapper.classList.add('text-success');
+        } else if (bgTheme.includes('warning')) {
+          iconWrapper.classList.add('text-warning');
+        } else if (bgTheme.includes('info')) {
+          iconWrapper.classList.add('text-info');
+        } else if (bgTheme.includes('danger')) {
+          iconWrapper.classList.add('text-danger');
+        } else {
+          iconWrapper.classList.add('text-light');
+        }
+
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.opacity = '1';
+          toast.style.transform = 'translateY(0)';
+        }, 10);
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(15px)';
+          setTimeout(() => {
+            toast.style.display = 'none';
+          }, 300);
+        }, 4000);
+      }
+
+      // Quick Refresh Simulation
+      function triggerOrdersRefresh() {
+        triggerLocalBeep();
+        const spinner = document.getElementById('refresh-spinner');
+        spinner.classList.add('spin-animation');
+        
+        const overlay = document.getElementById('orders-refresh-overlay');
+        overlay.style.display = 'flex';
+        setTimeout(() => { overlay.style.opacity = '1'; }, 10);
+
+        setTimeout(() => {
+          // Update timestamp
+          const now = new Date();
+          const year = now.getFullYear();
+          const month = String(now.getMonth() + 1).padStart(2, '0');
+          const day = String(now.getDate()).padStart(2, '0');
+          const hours = String(now.getHours()).padStart(2, '0');
+          const minutes = String(now.getMinutes()).padStart(2, '0');
+          const seconds = String(now.getSeconds()).padStart(2, '0');
+          document.getElementById('last-updated-time').innerText = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+
+          // Close overlay
+          overlay.style.opacity = '0';
+          setTimeout(() => { overlay.style.display = 'none'; }, 300);
+          spinner.classList.remove('spin-animation');
+
+          showToast('Ledger Synced', 'Spot order books refreshed from secure nodes.', 'bi-shield-check', 'bg-success');
+        }, 1500);
+      }
+
+      // Filter state variables
+      let currentProtocol = 'ALL';
+
+      // Set Order Protocol ( pills )
+      function setOrderProtocol(btn) {
+        triggerLocalBeep();
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+          pill.classList.remove('active');
+        });
+        btn.classList.add('active');
+        currentProtocol = btn.getAttribute('data-type');
+        filterOrdersTable();
+      }
+
+      // Filter table rows
+      function filterOrdersTable() {
+        const query = document.getElementById('filter-search-input').value.toLowerCase();
+        const selectedPair = document.getElementById('filter-pair-select').value;
+        const selectedStatus = document.getElementById('filter-status-select').value;
+        const selectedHorizon = document.getElementById('filter-date-select').value;
+
+        const rows = document.querySelectorAll('#open-orders-table tbody tr');
+
+        rows.forEach(row => {
+          const id = row.getAttribute('data-id').toLowerCase();
+          const pair = row.getAttribute('data-pair');
+          const type = row.getAttribute('data-type');
+          const date = row.getAttribute('data-date');
+          
+          // Determine row state status
+          const statusText = row.querySelector('td:nth-child(10)').innerText.trim();
+
+          const matchesQuery = !query || id.includes(query) || pair.toLowerCase().includes(query);
+          const matchesPair = selectedPair === 'ALL' || pair === selectedPair;
+          const matchesStatus = selectedStatus === 'ALL' || statusText.toLowerCase() === selectedStatus.toLowerCase() || (selectedStatus === 'Open' && statusText === 'Open');
+          const matchesHorizon = selectedHorizon === 'ALL' || date === selectedHorizon;
+          const matchesProtocol = currentProtocol === 'ALL' || type === currentProtocol || (currentProtocol === 'OCO' && type === 'Limit') || (currentProtocol === 'TWAP' && type === 'Limit') || (currentProtocol === 'VWAP' && type === 'Limit');
+
+          if (matchesQuery && matchesPair && matchesStatus && matchesHorizon && matchesProtocol) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      }
+
+      // Reset filters
+      function resetAllFilters() {
+        triggerLocalBeep();
+        document.getElementById('filter-search-input').value = '';
+        document.getElementById('filter-pair-select').value = 'ALL';
+        document.getElementById('filter-status-select').value = 'ALL';
+        document.getElementById('filter-date-select').value = 'ALL';
+        
+        const firstPill = document.querySelector('.filter-pill[data-type="ALL"]');
+        if (firstPill) {
+          document.querySelectorAll('.filter-pill').forEach(pill => pill.classList.remove('active'));
+          firstPill.classList.add('active');
+          currentProtocol = 'ALL';
+        }
+
+        filterOrdersTable();
+        showToast('Filters Cleared', 'Advanced query parameters have been cleared.', 'bi-info-circle-fill', 'bg-info');
+      }
+
+      // Select / Deselect All
+      function toggleSelectAll(masterCheckbox) {
+        triggerLocalBeep();
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        checkboxes.forEach(cb => {
+          cb.checked = masterCheckbox.checked;
+        });
+        updateBulkCounter();
+      }
+
+      // Update Bulk Counter & Controls
+      function updateBulkCounter() {
+        const checkboxes = document.querySelectorAll('.row-checkbox:checked');
+        const count = checkboxes.length;
+        const total = document.querySelectorAll('.row-checkbox').length;
+        
+        document.getElementById('bulk-selection-count').innerText = `${count} of ${total} orders selected for processing`;
+
+        const cancelBtn = document.getElementById('btn-bulk-cancel');
+        const duplicateBtn = document.getElementById('btn-bulk-duplicate');
+        const archiveBtn = document.getElementById('btn-bulk-archive');
+
+        if (count > 0) {
+          cancelBtn.classList.remove('disabled');
+          duplicateBtn.classList.remove('disabled');
+          archiveBtn.classList.remove('disabled');
+        } else {
+          cancelBtn.classList.add('disabled');
+          duplicateBtn.classList.add('disabled');
+          archiveBtn.classList.add('disabled');
+        }
+      }
+
+      // Trigger bulk operations
+      function triggerBulkAction(action) {
+        triggerLocalBeep();
+        const checkboxes = document.querySelectorAll('.row-checkbox:checked');
+        const count = checkboxes.length;
+
+        if (action === 'cancel') {
+          checkboxes.forEach(cb => {
+            const row = cb.closest('tr');
+            row.remove();
+          });
+          document.getElementById('select-all-orders').checked = false;
+          updateBulkCounter();
+          showToast('Orders Revoked', `Successfully cancelled ${count} selected order tickets.`, 'bi-trash-fill', 'bg-danger');
+        } else if (action === 'export') {
+          showToast('Ledger Exported', `CSV compilation complete. Downloading ledger file...`, 'bi-file-earmark-spreadsheet-fill', 'bg-success');
+        } else if (action === 'duplicate') {
+          showToast('Orders Duplicated', `Duplicated ${count} tickets to pending cache.`, 'bi-files', 'bg-info');
+        } else if (action === 'archive') {
+          showToast('Logs Archived', `Archived ${count} closed trades to backup cluster.`, 'bi-archive-fill', 'bg-secondary');
+        }
+      }
+
+      // Inspect specific order details
+      function inspectOrder(orderId) {
+        triggerLocalBeep();
+        const inspector = document.getElementById('inspector-wrapper-card');
+        const row = document.querySelector(`tr[data-id="${orderId}"]`);
+        
+        if (!row) return;
+
+        const pair = row.getAttribute('data-pair');
+        const side = row.getAttribute('data-side');
+        const type = row.getAttribute('data-type');
+        const price = row.querySelector('td:nth-child(6)').innerText;
+        const size = row.querySelector('td:nth-child(7)').innerText;
+        const remaining = row.querySelector('td:nth-child(9)').innerText;
+        const executed = row.querySelector('td:nth-child(8) span').innerText;
+
+        document.getElementById('inspect-id-badge').innerText = orderId;
+        document.getElementById('inspect-pair').innerText = pair;
+        document.getElementById('inspect-side').innerText = side;
+        document.getElementById('inspect-side').className = `badge ${side === 'BUY' ? 'bg-success' : 'bg-danger'} bg-opacity-10 ${side === 'BUY' ? 'text-success' : 'text-danger'} text-5xs px-2`;
+        document.getElementById('inspect-type').innerText = type + ' Order';
+        document.getElementById('inspect-price').innerText = price;
+        document.getElementById('inspect-amount').innerText = size;
+        document.getElementById('inspect-remaining').innerText = remaining;
+        
+        // Compute executed amount
+        document.getElementById('inspect-executed').innerText = (parseFloat(size) * (parseFloat(executed) / 100)).toFixed(4) + ' ' + pair.split('/')[0];
+
+        // Open Inspector card
+        inspector.style.display = 'block';
+        window.scrollTo({
+          top: inspector.offsetTop - 120,
+          behavior: 'smooth'
+        });
+
+        showToast('Ticket Opened', `Inspecting order credentials for ${orderId}`, 'bi-zoom-in', 'bg-info');
+      }
+
+      // Close Inspector
+      function closeInspector() {
+        triggerLocalBeep();
+        document.getElementById('inspector-wrapper-card').style.display = 'none';
+      }
+
+      // Cancel specific order
+      function cancelOrder(orderId) {
+        triggerLocalBeep();
+        const row = document.querySelector(`tr[data-id="${orderId}"]`);
+        if (row) {
+          row.style.transition = 'opacity 0.3s ease';
+          row.style.opacity = '0';
+          setTimeout(() => {
+            row.remove();
+            updateBulkCounter();
+            showToast('Order Cancelled', `Limit ticket ${orderId} has been successfully revoked.`, 'bi-trash', 'bg-danger');
+          }, 300);
+        }
+      }
+
+      // Duplicate specific order
+      function duplicateOrder(orderId) {
+        triggerLocalBeep();
+        showToast('Order Duplicated', `Duplicate draft for ${orderId} queued for execution approval.`, 'bi-files', 'bg-success');
+      }
+
+      // Modify specific order
+      function modifyOrder(orderId) {
+        triggerLocalBeep();
+        showToast('Action Restrained', `Pricing parameter modification restricted. Force manual cancellation instead.`, 'bi-slash-circle-fill', 'bg-warning');
+      }
+    </script>
+
+    <!-- Custom CSS helpers for quick refresh spin -->
+    <style>
+      .spin-animation {
+        animation: quickSpin 1.5s linear infinite;
+      }
+      @keyframes quickSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </body>
+</html>
